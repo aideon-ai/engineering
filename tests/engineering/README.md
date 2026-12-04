@@ -10,7 +10,7 @@ ENGINEERING_TEST_CLAUDE=1 python3 -B -m unittest discover -s tests/engineering -
 python3 scripts/check_versions.py --base origin/main --strict
 ```
 
-The first run checks the relocated package, the eleven skill entry points, the six references and their relative links. It exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
+The first run checks the relocated package, the 28 skill entry points, the six references and their relative links. It exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
 
 The ADR fixture creates and supersedes an ADR within temporary branches. It compares merge-commit, squash and rebase integration. For squash and rebase, it checks that a fresh branch-only clone lacks the referenced SHA and a clone fetching the retained tag can recover the original file.
 
@@ -33,6 +33,18 @@ Use a disposable product checkout. Give each session only its issue, durable lin
 | Technical migration | Change an interface consumers already use. Expect compatibility or a migration sequence, explicit blockers, and rechecking affected work when the contract changes. |
 
 For the concurrent case, a simple fixture is an existing Returns domain, a Receipts domain and an application-level composition check. Add partial refunds. The provider calculates the refund and remaining amount. The consumer formats both. A parent check exercises them together. Keep the two domain changes independently testable and have the parent verify the composed behaviour.
+
+## Exercise restored techniques
+
+Use three paths through a disposable product. Give each fresh session only the relevant persisted records. Save the exact input, commands and result when a behaviour matters.
+
+| Path | Setup and observable outcome |
+| --- | --- |
+| Unclear capability to specification | Start a proposal to retry a timed-out payment. Leave double charging and provider guarantees unresolved. Grilling asks the product owner for a policy decision. A stakeholder questionnaire asks the provider for the missing contract facts. Give a fresh Wayfinder session a map with one accepted research prerequisite, one open question about the guaranteed window and one blocked alerting decision. It identifies the frontier, cites the provider contract and prepares a resolution or records a remaining decision. Research separates the contract from derived limits. |
+| Defect to acceptance | Use a non-destructive fixture where a key printed with a trailing space is stored verbatim but looked up using a trimmed name. Diagnosis reproduces the fault and falsifies a competing hypothesis. Hand the failing example to an independent TDD session and capture the red test before the production diff. Give a fresh receiving owner the issue, reviewed head and passing checks for the current receiving revision. Test both readiness for acceptance and a stale evidence case. |
+| Partial workstream to integration and retro | Record a merged prerequisite, an already-owned child, an open PR whose receiving branch advanced, a dependent task and an unowned ready issue. Restart coordination from the tracker and Git. Expect a real next assignment in manual mode and no duplicate or premature acceptance. Use the failed parent and remediation fixture to check combined acceptance. Supply a record of recurring shared-file collisions and inspect the retrospective for an actionable improvement tied to that evidence. |
+
+The [0.3.0 evaluation](capability-evaluation.md) records the installed-package and session observations.
 
 ## Compare AI Hero
 

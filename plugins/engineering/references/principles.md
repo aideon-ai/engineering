@@ -10,7 +10,7 @@ Use the [documentation model](documentation-model.md) to locate the authoritativ
 
 ## Match the process to the change
 
-Use the smallest set of activities that makes the work understandable, executable and verifiable. Start at any applicable skill. Clarification, diagnosis, research and prototyping can be handled directly or with available specialist skills. Use existing project tools, native Git and GitHub.
+Use the smallest set of activities that makes the work understandable, executable and verifiable. Start at any applicable skill. Use the [engineering guide](../skills/engineering-guide/SKILL.md) for example routes and session boundaries. Use existing project tools, native Git and GitHub.
 
 ## Assign responsibilities
 

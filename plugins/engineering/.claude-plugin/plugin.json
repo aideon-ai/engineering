@@ -1,8 +1,8 @@
 {
   "name": "engineering",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Jolyon Suthers"
   },
-  "description": "Plan and deliver software changes through domain design, independently actionable work, review, verification and recursive Git integration."
+  "description": "Clarify, design, plan and deliver software changes through independent engineering sessions and recursive Git integration."
 }

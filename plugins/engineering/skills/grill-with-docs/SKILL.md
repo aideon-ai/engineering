@@ -1,0 +1,12 @@
+---
+name: grill-with-docs
+description: Challenge a proposal through a repository-grounded interview and persist agreed decisions and open questions.
+disable-model-invocation: true
+---
+
+# Grill with docs
+
+1. Locate the applicable glossary, requirements, public contracts and ADRs. Check claims about existing behaviour against callers, implementation and tests. Describe contradictions and ask which behaviour is intended. Use [domain language guidance](../design-domains/SKILL.md#domain-language) when a term or relationship is contested.
+2. Use [grilling](../grilling/SKILL.md) for the interview. Resolve facts from the sources where possible. Work through concrete examples and failure cases. Ask the user to decide consequential ambiguities with evidence and a recommended answer.
+3. Record confirmed decisions, assumptions still to validate, proposed terminology or ADR changes, and the baseline and evidence that support them. Use the existing decision issue or proposal, or prepare a [handoff](../handoff/SKILL.md) for the agreed destination. Apply proposed current-state changes through the [documentation model](../../references/documentation-model.md).
+4. Hand the record to [specify](../specify/SKILL.md) or [design-domains](../design-domains/SKILL.md). If consequential decisions span sessions and block one another, use [wayfinder](../wayfinder/SKILL.md).

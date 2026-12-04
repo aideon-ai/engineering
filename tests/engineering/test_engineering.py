@@ -15,11 +15,16 @@ PLUGIN = ROOT / "plugins" / "engineering"
 SKILLS = {
     "intake", "specify", "plan-epics", "plan-features", "define-stories",
     "plan-tasks", "design-domains", "implement", "code-review", "verify", "integrate",
+    "engineering-guide", "setup-engineering", "triage", "grilling", "grill-me",
+    "grill-with-docs", "wayfinder", "research", "prototype", "diagnosing-bugs",
+    "improve-codebase-architecture", "manage-workstream", "tdd", "handoff",
+    "writing-for-agents", "retro", "to-questionnaire",
 }
 REFERENCES = {
     "principles", "work-model", "domain-model", "documentation-model",
     "git-lifecycle", "verification",
 }
+FENCED_EXAMPLE = re.compile(r"^```[^\n]*\n.*?^```[ \t]*$", re.M | re.S)
 LINK = re.compile(r"]\(([^\s()]+)\)")
 
 
@@ -48,14 +53,17 @@ class PackageTest(unittest.TestCase):
         )
         for skill in skills:
             with self.subTest(skill=skill.parent.name):
-                self.assertRegex(skill.read_text(), rf"^---\nname: {skill.parent.name}\ndescription: .+\n---")
+                frontmatter = re.match(r"\A---\n(.+?)\n---\n", skill.read_text(), re.S)
+                self.assertIsNotNone(frontmatter)
+                self.assertRegex(frontmatter[1], rf"(?m)^name: {skill.parent.name}$")
+                self.assertRegex(frontmatter[1], r"(?m)^description: \S")
         for doc in package.rglob("*.md"):
-            for link in LINK.findall(doc.read_text()):
+            for link in LINK.findall(FENCED_EXAMPLE.sub("", doc.read_text())):
                 if "://" in link or link.startswith("mailto:"):
                     continue
                 path, _, fragment = link.partition("#")
                 target = (doc.parent / path).resolve() if path else doc.resolve()
-                with self.subTest(document=doc.name, link=link):
+                with self.subTest(document=doc.relative_to(package), link=link):
                     self.assertTrue(target.is_relative_to(package.resolve()))
                     self.assertTrue(target.is_file())
                     if fragment:

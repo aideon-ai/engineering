@@ -2,6 +2,12 @@
 
 A domain is a persistent unit of software with a coherent purpose, bounded responsibilities and public contracts. A module, package, library, subsystem or technical capability can be a domain. Domains may be vertical or horizontal and may contain smaller domains. Prefer deep modules that hide substantial complexity behind a small interface. A session should be able to understand and verify a domain without loading most of the application.
 
+## Module design vocabulary
+
+A **module** has an implementation and an **interface**. The interface includes everything a caller needs to use it correctly. **Depth** is how much behaviour a caller can reach through a small interface. Depth gives callers **leverage** and gives maintainers **locality**, with knowledge and ordinary changes concentrated in one place.
+
+A **seam** is a place where behaviour can vary without editing at that point. An **adapter** satisfies the interface at a seam. Keep seams used only by the implementation internal. Use the same public interface for a caller and for a test of public behaviour. Prefer a small interface, injected dependencies where behaviour needs to vary, and observable results where the caller needs them.
+
 ## Boundary decisions
 
 Inspect existing code, tests, callers and terminology. Identify responsibility ownership, what is excluded, dependencies and where changes currently spread. Choose boundaries that localise change and expose as few coordination points as practical. Keep an application-sized outcome decomposable into smaller domains.

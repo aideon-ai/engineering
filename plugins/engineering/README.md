@@ -9,7 +9,9 @@ claude plugin marketplace add fenrick/claude-skills
 claude plugin install engineering@jolyon-skills
 ```
 
-Select a skill by the work you need to do. In Claude Code, for example, invoke `/engineering:plan-tasks`. In other environments, supply the selected `SKILL.md` and keep the installed package readable so the agent can open its linked references. Skill links resolve from the skill file's directory. Claude Code sessions can also resolve their target from the installed plugin root.
+Select a skill by the work you need to do. In Claude Code, for example, invoke `/engineering:plan-tasks`. In other environments, supply the selected `SKILL.md` and keep the installed package readable so the agent can open its linked references. Skill links resolve from the skill file's directory. Allow the agent to read the installed plugin directory when the host restricts file access.
+
+Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose a route, or [setup](skills/setup-engineering/SKILL.md) to establish project conventions. The [product specification](PRODUCT.md) maps all 28 independently invocable skills.
 
 ## Design references
 
@@ -24,6 +26,4 @@ Select a skill by the work you need to do. In Claude Code, for example, invoke `
 
 The [evaluation guide](https://github.com/fenrick/claude-skills/tree/main/tests/engineering) lives in the source repository.
 
-## Credit
-
-Informed by Matt Pocock's [AI Hero skills](https://github.com/mattpocock/skills), particularly `writing-for-agents`, `domain-modeling`, `codebase-design`, `tdd`, `code-review` and `pr`. This package expresses the workflow in original instructions and has no runtime dependency on AI Hero.
+Engineering packages the skills and support files needed for standalone use. See [AI Hero provenance](UPSTREAM.md) and the [upstream MIT notice](LICENSE-AI-HERO).
