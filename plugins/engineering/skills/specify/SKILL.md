@@ -5,6 +5,6 @@ description: Write a persistent proposed specification for an intended product, 
 
 # Specify
 
-1. Read the request, existing issues, relevant current requirements and code. Identify a repository baseline revision and cite the source material that establishes the intent.
-2. Derive the additions, amendments and retirements in behaviour, quality attributes, responsibilities, interfaces or constraints. Record what is in scope, what awaits a decision and how to observe acceptance. If domain ownership or the contract remains unclear, route that part to [design-domains](../design-domains/SKILL.md).
-3. Persist the proposal using the [documentation model](../../references/documentation-model.md#proposed-specification). Return its location and the next useful activity once a fresh session can identify the baseline, intended change and criteria without the source conversation. Flag any unresolved decision that prevents planning.
+1. Read the request, relevant issues, current requirements and code. Pin the baseline revision. Separate the outcome and its source from suggested solutions and assumptions. Identify whose work changes, in what context, and which system obligations apply.
+2. Work through the [requirements reasoning checks](../../references/work-model.md#requirements-reasoning) at the depth the change needs. Challenge assumptions using contrasting scenarios, existing contracts and observable evidence. Resolve consequential ambiguity from sources or with the decision owner. Record remaining decisions with affected scope and what must wait. Use [design-domains](../design-domains/SKILL.md) for unsettled boundaries or contracts.
+3. Persist the proposal using the [documentation model](../../references/documentation-model.md#proposed-specification). Account for changed and preserved behaviour, scope, constraints and acceptance evidence. Return its location and the next activity a fresh session can start.

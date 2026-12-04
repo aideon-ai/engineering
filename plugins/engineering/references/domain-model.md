@@ -8,6 +8,18 @@ Inspect existing code, tests, callers and terminology. Identify responsibility o
 
 Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out, and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
 
+Apply these tests to the current boundary and viable alternatives using the same representative operation, failure and likely change.
+
+| Test | What to examine |
+| --- | --- |
+| Responsibility | State the purpose in one sentence. Trace who owns each rule and decision. Unrelated reasons to change suggest a split. |
+| Information hiding and depth | Walk through what callers must know, set up and coordinate. Identify decisions the interface can own and how much behaviour each exposed operation provides. |
+| Coupling and change isolation | Trace the likely change through interfaces, data and tests. Name the callers, packages and contracts that would need edits. |
+| Cognitive load | List the code, concepts and rules needed for an ordinary change. Check which knowledge stays inside the boundary. |
+| Verification and concurrency | Sketch a contract test with controlled dependencies and a parallel change in a neighbouring domain. Identify contracts, data, tools and files that require coordination. |
+
+Compare splitting responsibilities, combining coupled responsibilities or deepening an existing interface. Include migration and compatibility costs when they could change the choice. Record decisive examples and trade-offs.
+
 ## Interface contracts
 
 Document the owner, consumers, supported operations, semantics, guarantees, errors, relevant data or timing constraints and verification examples. Define compatibility and migration behaviour where consumers use different revisions. Prefer tests at the public seam. Agree the contract with affected owners before concurrent implementation depends on it. Where implementation reveals a design issue, revise the contract explicitly and revisit affected work using the [Git lifecycle](git-lifecycle.md#when-work-changes).

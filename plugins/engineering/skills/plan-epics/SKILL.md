@@ -5,6 +5,6 @@ description: Plan significant delivery outcomes from a substantial specification
 
 # Plan epics
 
-1. Read the proposal and current architecture. Identify meaningful outcomes a recipient can verify, such as a supported capability or a measurable migration result. Test each candidate by naming the evidence that could demonstrate completion at its scope.
-2. Set outcome scope, dependencies and definition of done using the [work model](../../references/work-model.md). If a smaller issue can capture the change, route directly to that level. If an Epic is already defined, decompose only where it clarifies ownership or the delivery outcome.
-3. Record the outcomes in the tracker or return actionable issue drafts. Each Epic should identify its relationship to the proposal, required predecessors, expected parent verification and which child work is independently actionable.
+1. Use the proposal and current architecture to identify delivery increments that have a measurable outcome. For each candidate, name who can use or evaluate it and what evidence would demonstrate the result.
+2. Sequence outcomes by hard dependencies and uncertainty. Find the assumption, migration or compatibility risk with the largest effect on later work. Put the smallest verifiable increment that resolves it early. Give transition states and any required recovery an acceptance point. Skip the Epic level when a smaller item captures the outcome.
+3. Record each Epic or return issue drafts using the [work model](../../references/work-model.md). Each outcome has a definition of done, prerequisites, independently actionable work and evidence that determines whether to proceed.

@@ -204,6 +204,76 @@ class LifecycleTest(unittest.TestCase):
         self.assertEqual(run(self.main, "git", "show", f"{initial}:docs/adr/0001.md"), "Checkout is denominated in USD.")
         self.assertEqual(run(self.main, "git", "branch", "--format=%(refname:short)"), "main")
 
+    def check_temporary_adr(self, strategy):
+        path = "docs/adr/0041.md"
+        original_text = "Use separate worktrees for Orders and Billing."
+        initial = self.commit(self.main, "Baseline", **{"README.md": "Checkout\n"})
+        epic = self.branch("temporary-epic", initial)
+        child = self.branch("temporary-child", "temporary-epic")
+        original = self.commit(child, "Record decision", **{path: original_text + "\n"})
+        self.merge(epic, "temporary-child")
+        (epic / path).unlink()
+        link = f"{original}:{path}"
+        self.commit(
+            epic,
+            "Supersede decision within the Epic",
+            **{"docs/adr/0042.md": f"Use a shared contract. Supersedes {link}.\n"},
+        )
+        self.commit(self.main, "Advance receiving branch", **{"CHANGELOG.md": "Latest\n"})
+
+        if strategy == "merge":
+            self.merge(self.main, "temporary-epic")
+        elif strategy == "squash":
+            run(self.main, "git", "merge", "--squash", "temporary-epic")
+            run(self.main, "git", "commit", "-qm", "Accept Epic as a squash")
+        else:
+            run(epic, "git", "rebase", "main")
+            run(self.main, "git", "merge", "--ff-only", "temporary-epic")
+
+        history = run(self.main, "git", "rev-list", "main").splitlines()
+        if strategy == "merge":
+            self.assertIn(original, history)
+        else:
+            self.assertNotIn(original, history)
+            # The superseding ADR names the original SHA. Keep that exact
+            # revision even if a rebase has replayed the file under a new SHA.
+            run(self.main, "git", "tag", "history/adr-0041", original)
+        created = run(self.main, "git", "log", "--diff-filter=A", "--format=%H", "main", "--", path)
+        if strategy == "squash":
+            self.assertEqual(created, "")
+        elif strategy == "rebase":
+            self.assertIn(created, history)
+            self.assertNotEqual(created, original)
+            self.assertEqual(run(self.main, "git", "show", f"{created}:{path}"), original_text)
+
+        for branch in ("temporary-child", "temporary-epic"):
+            run(self.main, "git", "worktree", "remove", str(self.root / branch))
+            run(self.main, "git", "branch", "-D", branch)
+        self.assertEqual(run(self.main, "git", "branch", "--format=%(refname:short)"), "main")
+
+        if strategy != "merge":
+            branch_only = self.root / "branch-only"
+            run(self.root, "git", "clone", "-q", "--no-local", "--no-tags", str(self.main), str(branch_only))
+            run(branch_only, "git", "cat-file", "-e", original, expected_status=1)
+
+        fresh = self.root / "fresh"
+        run(self.root, "git", "clone", "-q", "--no-local", str(self.main), str(fresh))
+        self.assertFalse((fresh / path).exists())
+        self.assertIn(link, (fresh / "docs/adr/0042.md").read_text())
+        self.assertIn(original, run(fresh, "git", "rev-list", "--all").splitlines())
+        self.assertEqual(run(fresh, "git", "show", link), original_text)
+        if strategy != "merge":
+            self.assertEqual(run(fresh, "git", "rev-parse", "history/adr-0041"), original)
+
+    def test_temporary_adr_survives_merge_commit(self):
+        self.check_temporary_adr("merge")
+
+    def test_temporary_adr_survives_squash_with_retained_ref(self):
+        self.check_temporary_adr("squash")
+
+    def test_temporary_adr_original_sha_survives_rebase_with_retained_ref(self):
+        self.check_temporary_adr("rebase")
+
 
 if __name__ == "__main__":
     unittest.main()

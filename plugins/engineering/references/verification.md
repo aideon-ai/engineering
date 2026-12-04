@@ -22,6 +22,12 @@ A fresh reviewer or verifier starts with the issue, PR or revision, named receiv
 
 Choose checks from the outcome and risks, including negative cases and measurable quality constraints where relevant. Use existing tooling. Prefer observing behaviour at a public interface when that is the behaviour being verified.
 
+## Developer testing loop
+
+Choose one behaviour and its public seam using the issue and contract. Derive the expected result from a requirement, worked example or known regression. Use controlled dependencies at the seam where needed.
+
+Fix broken test setup before relying on a baseline result. If the new check already passes, establish what it demonstrates before editing the code. Make the smallest scoped change that passes, then repeat for the next behaviour. Refactor with checks green and rerun affected checks after structural changes. Keep wider restructuring independently reviewable. If test-first is infeasible, record why and run the closest useful behavioural check.
+
 ## Evidence validity
 
 Record the examined commit, relevant receiving revision or candidate merge revision, criteria and contract versions where needed, environment, command or check link, and observed result. Be explicit about which criteria pass, fail or remain unverified. Include a repro for material failures. Use a durable PR check, PR review or issue record where possible.

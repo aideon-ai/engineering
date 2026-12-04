@@ -17,6 +17,7 @@ The first release consists of Markdown skills and references packaged as one ind
 | Work needs decomposition | Create only the levels that clarify the outcome or make implementation independently actionable. Capture dependencies and evidence requirements in the issues. |
 | An issue is actionable | Implement and test in an isolated worktree. Submit a PR to the declared receiving branch. Evidence-only issues use an evidence handoff. |
 | A PR is ready | Review the implementation and verify the outcome against the applicable issues and contracts. Record findings and the revision examined. |
+| A PR has current review and verification evidence | The receiving owner uses [integrate](skills/integrate/SKILL.md#accept-a-pr) to accept a standalone, child or parent PR and confirm the issue disposition. |
 | Child changes are ready | Accept and merge into the parent as they become ready, then verify the combined outcome. Submit the parent PR to its own receiving branch for the next round of review and acceptance. |
 
 A small defect can start with one Task and a regression check. A cross-domain change can start with a contract, then proceed as concurrent domain Tasks and progressively integrated parent acceptance. Current documentation travels with the affected change and becomes authoritative on the receiving branch after acceptance and merge.
@@ -35,7 +36,7 @@ A small defect can start with one Task and a regression check. A cross-domain ch
 | [implement](skills/implement/SKILL.md) | A PR with developer evidence, or a findings handoff for evidence-only work. |
 | [code-review](skills/code-review/SKILL.md) | Independent findings on repository standards, change intent and architectural constraints. |
 | [verify](skills/verify/SKILL.md) | Independent evidence and a verdict against stated outcomes. |
-| [integrate](skills/integrate/SKILL.md) | Accepted child changes and a verified parent outcome, or actionable remediation. |
+| [integrate](skills/integrate/SKILL.md) | Acceptance of a standalone or stacked PR, a verified parent outcome, or actionable remediation. |
 
 ## Release acceptance
 

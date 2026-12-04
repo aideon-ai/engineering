@@ -5,6 +5,6 @@ description: Plan cohesive capability increments and their delivery dependencies
 
 # Plan features
 
-1. Read the intended outcome and the [domain model](../../references/domain-model.md). Trace each candidate capability to the domains and interfaces it depends on or changes. Use [design-domains](../design-domains/SKILL.md) where responsibilities, sizing or contracts need a decision.
-2. Define each increment's observable behaviour, affected domains, prerequisites, integration point and acceptance evidence. Use the [work model](../../references/work-model.md) to decide whether direct Stories or Tasks would be clearer.
-3. Record each useful Feature or return an actionable issue draft. Include references to the proposed change and relevant contracts, and identify which design decision must land before dependent implementation.
+1. Trace representative user or operator scenarios from the intended outcome to the domains and contracts they use. Group behaviour by capability and a common acceptance point. Use [design-domains](../design-domains/SKILL.md) if ownership or a contract is unsettled.
+2. For substantial work, compare grouping by capability or scenario with another viable split. Check which split keeps related rules together, permits useful independent acceptance and creates fewer cross-Feature dependencies. Split a candidate whose parts have distinct outcomes and can be accepted independently. Use the [work model](../../references/work-model.md) to assess whether direct Stories or Tasks suffice.
+3. Record each useful Feature or return an issue draft with supported behaviour, scope, cross-domain agreements, prerequisites and the inspection or test that proves the capability at its integration point.

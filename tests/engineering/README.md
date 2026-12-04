@@ -12,6 +12,8 @@ python3 scripts/check_versions.py --base origin/main --strict
 
 The first run checks the relocated package, the eleven skill entry points, the six references and their relative links. It exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
 
+The ADR fixture creates and supersedes an ADR within temporary branches. It compares merge-commit, squash and rebase integration. For squash and rebase, it checks that a fresh branch-only clone lacks the referenced SHA and a clone fetching the retained tag can recover the original file.
+
 The opt-in test stages the local marketplace in a temporary directory, installs Engineering through Claude Code from a separate product checkout, checks that Engineering is the only non-built-in plugin, removes the staging directory and verifies the installed copy. The production marketplace continues to install from GitHub.
 
 ## Exercise the skills in fresh sessions
@@ -36,6 +38,6 @@ For the concurrent case, a simple fixture is an existing Returns domain, a Recei
 
 Run the same small change and concurrent case with the equivalent installed AI Hero skills in a separate checkout. Hold the request and repository state fixed. Compare how much context implementers need, whether issues fit a domain, when composition is tested, how work is accepted, and whether the results can be reproduced in independent sessions.
 
-Record what actually ran, model and host versions, artefacts produced, failed checks, any intervention, and whether acceptance was tested on GitHub or on local Git. The deterministic checks establish packaging and Git mechanics. Session trials establish how reliably the instructions guide an agent.
+Record model and host versions, planning and implementation token use, reported cost and elapsed time for each phase. Record acceptance scope, checks, scope violations, interventions and rework against the unchanged handoff before comparing the cost per accepted outcome. The deterministic checks establish packaging and Git mechanics. Session trials establish how reliably the instructions guide an agent.
 
-See the [initial evaluation](initial-evaluation.md) for observed outcomes and changes to the instructions.
+See the [initial evaluation](initial-evaluation.md) and [0.2.0 follow-up](follow-up-evaluation.md) for observed outcomes and changes to the instructions.

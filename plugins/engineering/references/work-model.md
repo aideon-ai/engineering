@@ -16,10 +16,16 @@ Skip levels that add no useful decision or boundary. A parent may have both inte
 1. Identify the parent outcome and where it can be verified.
 2. Inspect the [domain model](domain-model.md) and repository contracts. Use a Feature for a cohesive delivery increment, even when multiple Features share a domain or a Feature spans domains.
 3. Keep an ordinary implementation Task within one domain or defined technical package. Give it a meaningful result that can be tested within that boundary. Split changes across domains, settle shared contracts first and specify where the combined result will be verified.
-4. Record prerequisite work and the point at which each dependency is ready. Assign shared scaffolding and configuration to one owner and identify which Tasks depend on it. Contract readiness, implementation readiness and merge order may differ.
+4. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Record who can start immediately, what each blocker supplies and the safe merge order.
 5. Stop when an issue can be implemented or verified without the planning session. Group changes whose independent tracking adds no value.
 
 Integration and verification can be Tasks when separate ownership, dependencies or evidence warrant tracking. The [Git lifecycle](git-lifecycle.md) distinguishes integration changes from the parent's acceptance of child PRs.
+
+## Requirements reasoning
+
+1. Start with the role or system obligation, operating context and underlying need. Trace related requirements, existing behaviour and constraints. Distinguish source-backed rules from assumptions and identify a decision owner for consequential gaps.
+2. Work a success case and relevant boundaries, exceptions and recovery. For each, identify the triggering condition, applicable business rule, visible result or side effect and behaviour to preserve. Include permissions, retries and duplicate effects where they matter. Check conflicting rules by applying them to the same scenario.
+3. Tie criteria to observable evidence. For quality requirements, name the measure, threshold, operating conditions and check. Leave thresholds open with a decision owner if they lack a source. Compare coverage against the parent outcome and identify decisions that prevent implementation or acceptance. Preserve design freedom unless a constraint is part of the requirement.
 
 ## Issue handoff
 
