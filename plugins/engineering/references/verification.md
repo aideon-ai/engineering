@@ -1,0 +1,29 @@
+# Verification
+
+## What is being assessed
+
+| Activity | Question | Output |
+| --- | --- | --- |
+| Developer testing | How does the author know the change behaves as intended? | Scoped checks and results supplied with the change. |
+| Independent code review | Does the diff implement the intended change and respect repository standards and architectural contracts? | Findings tied to locations, scope and revision. |
+| Independent verification | Does the examined state meet the stated requirements, acceptance criteria and definition of done? | Evidence and verdict by criterion. |
+| Acceptance | Is the evidence sufficient to accept this outcome into its receiving branch or close the evidence-only issue? | The receiving owner's decision and closure record under the [Git lifecycle](git-lifecycle.md). |
+
+A fresh reviewer or verifier starts with the issue, PR or revision, named receiving branch, relevant parent criteria and affected contracts. Inspect code, existing evidence and applicable project checks. Run targeted checks where needed. Keep findings separate from proposed fixes. Route fixes to the author or into remediation work.
+
+## Verification scope
+
+| Scope | Typical evidence |
+| --- | --- |
+| Task | Domain-local behavioural and regression checks, unit tests and scoped constraints. |
+| Story | Requirement and behavioural checks, contract tests and relevant integration tests. |
+| Feature | Capability behaviour, domain composition and interface compatibility. |
+| Epic | Combined outcomes across capabilities, end-to-end behaviour and quality requirements. |
+
+Choose checks from the outcome and risks, including negative cases and measurable quality constraints where relevant. Use existing tooling. Prefer observing behaviour at a public interface when that is the behaviour being verified.
+
+## Evidence validity
+
+Record the examined commit, relevant receiving revision or candidate merge revision, criteria and contract versions where needed, environment, command or check link, and observed result. Be explicit about which criteria pass, fail or remain unverified. Include a repro for material failures. Use a durable PR check, PR review or issue record where possible.
+
+When the head, base, contract, requirement or relevant environment changes, determine what the change invalidates. Record why any retained evidence still applies to the new candidate. Refresh affected checks and evidence before acceptance. If applicability cannot be established, rerun the check or leave the criterion unverified.

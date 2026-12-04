@@ -1,0 +1,17 @@
+# Domain model
+
+A domain is a persistent unit of software with a coherent purpose, bounded responsibilities and public contracts. A module, package, library, subsystem or technical capability can be a domain. Domains may be vertical or horizontal and may contain smaller domains. Prefer deep modules that hide substantial complexity behind a small interface. A session should be able to understand and verify a domain without loading most of the application.
+
+## Boundary decisions
+
+Inspect existing code, tests, callers and terminology. Identify responsibility ownership, what is excluded, dependencies and where changes currently spread. Choose boundaries that localise change and expose as few coordination points as practical. Keep an application-sized outcome decomposable into smaller domains.
+
+Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out, and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
+
+## Interface contracts
+
+Document the owner, consumers, supported operations, semantics, guarantees, errors, relevant data or timing constraints and verification examples. Define compatibility and migration behaviour where consumers use different revisions. Prefer tests at the public seam. Agree the contract with affected owners before concurrent implementation depends on it. Where implementation reveals a design issue, revise the contract explicitly and revisit affected work using the [Git lifecycle](git-lifecycle.md#when-work-changes).
+
+## Domain documentation
+
+Make purpose, boundaries, terminology, interfaces, requirements, dependencies, significant decisions and verification discoverable starting near the relevant code. Use the [documentation model](documentation-model.md) to decide what to colocate and what to link. Document only the information that needs a durable record.

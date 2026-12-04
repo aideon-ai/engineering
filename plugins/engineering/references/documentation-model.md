@@ -1,0 +1,27 @@
+# Documentation model
+
+## Authoritative records
+
+| Record | Holds |
+| --- | --- |
+| Repository at a named revision | Current requirements, architecture, contracts, code and tests for that revision. Accepted changes become authoritative on the receiving branch when merged. |
+| Proposed specification | A structured description of an intended change against a named baseline. |
+| Delivery issue | The work, dependencies and conditions for accepting the change. |
+| PR | The proposed diff, review, evidence and merge trace. |
+| Git history | Earlier repository states and the path to historical documents. |
+
+## Proposed specification
+
+Keep the proposed specification in a GitHub issue or a durable development artefact linked from it. Give subsequent sessions access to the baseline repository and revision, source material or decision records, intended requirements and design changes, constraints, scope, acceptance criteria and open decisions. Include only the depth needed to plan from it. Update the durable proposal when decisions change. Move accepted content to its canonical current-state home through the applicable PR and remove obsolete development artefacts.
+
+## Current-state documentation
+
+Follow useful repository conventions. Put domain-specific knowledge with the software it describes where practical. Use a root map for discovery and shared concepts. Link to the canonical contract, requirement, glossary entry or ADR where needed. Avoid parallel trees that mirror code without helping navigation.
+
+Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement and leave it unavailable for reuse. Use the repository's identity scheme, or agree stable identifiers for new tracked requirements. An issue records the change, so current docs can describe the resulting requirement without a change narrative. Keep glossary entries for terms with defined local meanings, including familiar words used in a precise way. Comments explain relevant constraints or intent in the current implementation.
+
+## Architectural decisions and history
+
+Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source issues or PRs. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
+
+Choose the last revision containing the file that is reachable from retained history. Retrieve it with `git show <revision>:<path>` or a GitHub permalink. If a squash or rebase would discard the only relevant revision, preserve the required revision in an agreed durable ref before removing the temporary branch. Check reachability from the long-lived branch or ref and test retrieval after integration.
