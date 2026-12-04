@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
 
-Use the [domain model](../../references/domain-model.md#boundary-decisions) and the [deepening techniques](../design-domains/DEEPENING.md). Read the relevant glossary and ADRs through the project’s documentation map. Use the established domain terms in examples.
+Use the [domain model](../../references/domain-model.md#boundary-decisions) and the [deepening techniques](../design-domains/DEEPENING.md).
 
 ## Process
 
@@ -19,7 +19,7 @@ Use the [domain model](../../references/domain-model.md#boundary-decisions) and 
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first.
+[Find the applicable domain glossary and ADRs](../../references/documentation-model.md#discover-domain-documentation). Use established domain terms in examples.
 
 Trace a few ordinary changes and failures through the codebase. A fresh reviewer can explore a bounded area if delegation is authorised. Record where you experience friction:
 

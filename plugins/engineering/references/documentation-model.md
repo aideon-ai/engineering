@@ -21,6 +21,10 @@ Follow useful repository conventions. Put domain-specific knowledge with the sof
 
 Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement and leave it unavailable for reuse. Use the repository's identity scheme, or agree stable identifiers for new tracked requirements. An issue records the change, so current docs can describe the resulting requirement without a change narrative. Keep glossary entries for terms with defined local meanings, including familiar words used in a precise way. Comments explain relevant constraints or intent in the current implementation.
 
+### Discover domain documentation
+
+Start with the issue's links and the repository's guidance or documentation map. Find the glossary, requirements, public contracts and ADRs applicable to the affected domain at the relevant revision. Check domain-local records and follow links to shared or neighbouring records where the work crosses a boundary. Where a record is missing, inspect the code and tests for observed behaviour and flag any uncertainty about the intended behaviour.
+
 ## Architectural decisions and history
 
 Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source issues or PRs. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.

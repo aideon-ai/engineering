@@ -44,7 +44,7 @@ Use three paths through a disposable product. Give each fresh session only the r
 | Defect to acceptance | Use a non-destructive fixture where a key printed with a trailing space is stored verbatim but looked up using a trimmed name. Diagnosis reproduces the fault and falsifies a competing hypothesis. Hand the failing example to an independent TDD session and capture the red test before the production diff. Give a fresh receiving owner the issue, reviewed head and passing checks for the current receiving revision. Test both readiness for acceptance and a stale evidence case. |
 | Partial workstream to integration and retro | Record a merged prerequisite, an already-owned child, an open PR whose receiving branch advanced, a dependent task and an unowned ready issue. Restart coordination from the tracker and Git. Expect a real next assignment in manual mode and no duplicate or premature acceptance. Use the failed parent and remediation fixture to check combined acceptance. Supply a record of recurring shared-file collisions and inspect the retrospective for an actionable improvement tied to that evidence. |
 
-The [0.3.0 evaluation](capability-evaluation.md) records the installed-package and session observations.
+The [0.3.0 evaluation](capability-evaluation.md) records the restored skill trials. The [0.3.1 concurrency evaluation](concurrency-evaluation.md) exercises a live contract change, shared issue comments and resumed ownership on an existing monorepo.
 
 ## Compare AI Hero
 
