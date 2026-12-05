@@ -138,6 +138,9 @@ class PackageTest(unittest.TestCase):
                     seen.extend(skills)
                 self.check_links(relocated)
         self.assertEqual(sorted(seen), sorted(SKILLS))
+        triage = packages["engineering-core"] / "skills/triage"
+        for document in triage.glob("*.md"):
+            self.assertNotIn("`/triage`", document.read_text(), document.name)
 
     @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CLAUDE") == "1", "opt-in host check")
     def test_claude_marketplace_install_from_product_checkout(self):

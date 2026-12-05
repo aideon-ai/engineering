@@ -39,7 +39,7 @@ State transitions: an unlabeled issue normally goes to `needs-triage` first; fro
 
 ## Invocation
 
-The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
+The maintainer invokes this skill and describes the desired outcome. Use the request to select the next action.
 
 - "Show me anything that needs my attention"
 - "Let's look at the linked request" (work item or change request)
