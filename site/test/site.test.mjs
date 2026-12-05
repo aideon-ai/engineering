@@ -12,6 +12,7 @@ const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.json': 'application/json',
+  '.woff2': 'font/woff2',
 };
 const loadJSON = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 let server;
@@ -84,11 +85,37 @@ test('the catalogue and commands agree with the marketplace', async () => {
     for (const skill of skills) {
       await page.goto(origin + base + `skills/${skill}/`);
       assert.equal(await page.getByText(`/${installed}:${skill}`, { exact: true }).count(), 1);
+      assert.equal(await page.getByRole('link', { name: 'Add the marketplace' }).getAttribute('href'),
+        base + 'plugins/#complete-installation');
+      const packaged = page.getByRole('link', { name: 'Packaged agent instructions' });
+      if (installed === plugin) {
+        assert.ok((await packaged.getAttribute('href')).endsWith(`/dist/plugins/${plugin}/skills/${skill}/SKILL.md`));
+      } else {
+        assert.equal(await packaged.count(), 0);
+      }
       for (const name of ['When to skip', 'Inputs', 'Outputs', 'Provenance']) {
         assert.equal(await page.getByRole('heading', { name, exact: true }).count(), 1);
       }
     }
   }
+  await page.close();
+});
+
+test('the homepage leads to installation and setup for the current package layout', async () => {
+  const marketplace = await loadJSON('../../.claude-plugin/marketplace.json');
+  const modular = marketplace.plugins.length > 1;
+  const page = await browser.newPage();
+  await page.goto(origin + base);
+  assert.equal(await page.locator('.delivery-example li').count(), 3);
+  assert.equal(await page.getByRole('link', { name: 'Choose a workflow', exact: true }).getAttribute('href'),
+    base + 'workflows/');
+  await page.getByRole('link', { name: 'Install Engineering', exact: true }).click();
+  const guidance = modular ? 'use the specialist package' : 'use the complete Engineering package';
+  assert.equal(await page.getByText(guidance, { exact: false }).count(), 1);
+  await page.getByRole('link', { name: 'configure the repository' }).click();
+  assert.equal(new URL(page.url()).pathname, base + 'getting-started/');
+  assert.equal(await page.getByRole('link', { name: 'setup-engineering' }).getAttribute('href'),
+    base + 'skills/setup-engineering/');
   await page.close();
 });
 
@@ -111,9 +138,11 @@ test('Pagefind finds skills and workflows under the Pages base path', async () =
 test('representative pages meet automated accessibility checks', async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
-  for (const [route, width] of [['', 1280], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390]]) {
+  for (const [route, width] of [['', 1280], ['', 320], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390]]) {
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: width < 500 ? 'dark' : 'light' });
     await page.goto(origin + base + route);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route);
     // Expressive Code sets keyboard focus after measuring actual overflow.
     await page.waitForFunction(() => [...document.querySelectorAll('.expressive-code pre')].every(
       (block) => block.scrollWidth <= block.clientWidth || block.tabIndex === 0,

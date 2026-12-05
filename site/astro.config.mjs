@@ -7,6 +7,12 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [starlight({
     title: 'Aideon Engineering',
+    customCss: [
+      '@fontsource-variable/geist/wght.css',
+      '@fontsource-variable/geist-mono/wght.css',
+      '@fontsource-variable/newsreader/standard.css',
+      './src/styles/aideon.css',
+    ],
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en-AU' } },
     components: { Search: './src/components/Search.astro' },

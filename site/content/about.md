@@ -9,3 +9,5 @@ Version 0.5.0 adds techniques for requirements reasoning, test quality, staged m
 The [Engineering licence](https://github.com/aideon-ai/engineering/blob/main/LICENSE) covers original material under the [MIT terms](https://opensource.org/license/mit). The [AI Hero MIT notice](https://github.com/aideon-ai/engineering/blob/main/plugins/engineering/LICENSE-AI-HERO) applies to incorporated upstream material.
 
 Use the [repository issue tracker](https://github.com/aideon-ai/engineering/issues) to report a problem or propose a change. For behaviour changes, include the skill, its revision, a reproducible example and the expected outcome.
+
+[Typeface licence notices](/about/typeface-licences/)

@@ -1,13 +1,21 @@
-# Aideon Engineering
+# Engineering for independent agent sessions
 
-Design, plan, implement and verify software changes across independent agent sessions. Engineering provides 28 skills for repositories that use Git and an existing work tracker or shared work records.
+Use shared requirements to plan changes for independent sessions. Verify the combined result before merging.
 
-- [Get started](/getting-started/) to install Engineering and configure your repository.
-- [Choose a workflow](/workflows/) for a defect, feature, uncertain idea or migration.
-- [Find a skill](/skills/) by the work it takes on and the evidence it produces.
+## From a work item to an accepted change
 
-## Planning, delivery and acceptance
+To change a retry policy across two domains, give each session the same contract.
 
-Planning turns a proposed change into work items with explicit outcomes and acceptance criteria. Implementation sessions work from those records. Independent sessions review the change and verify its behaviour. The receiving owner accepts the work and integrates it at the appropriate level.
+<ol class="delivery-example">
+<li><strong>Specify the contract.</strong> Retry transient failures only.</li>
+<li><strong>Make changes by domain.</strong> Give each session a work item and a branch.</li>
+<li><strong>Verify the combined change.</strong> Check that both domains honour the contract before accepting the result.</li>
+</ol>
 
-Choose the activities that your change needs. A small defect may need only reproduction, a regression test and review. A cross-domain migration needs compatible contracts, separate consumer work and evidence that supports retirement of the old contract.
+[See the feature workflow](/workflows/build-a-feature/)
+
+## Start with the work
+
+[Fix a defect](/workflows/fix-a-defect/) with a reproducible failure and a regression test. [Shape an idea](/workflows/shape-an-idea/) when key decisions are open. [Migrate a system](/workflows/migrate-a-system/) when producers and consumers change independently.
+
+[Configure your repository](/getting-started/) or [browse the skill catalogue](/skills/).

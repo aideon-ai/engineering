@@ -25,10 +25,12 @@ def link(label, route):
     return f"[{label}]({url(route)})"
 
 
-def write(route, title, body):
+def write(route, title, body, **frontmatter):
     destination = OUTPUT / f"{route or 'index'}.md"
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(f"---\ntitle: {json.dumps(title)}\n---\n\n{body.strip()}\n", encoding="utf-8")
+    entries = {"title": title, **frontmatter}
+    metadata = "\n".join(f"{key}: {json.dumps(value)}" for key, value in entries.items())
+    destination.write_text(f"---\n{metadata}\n---\n\n{body.strip()}\n", encoding="utf-8")
 
 
 def read(source):
@@ -45,6 +47,8 @@ def rewrite(source, body, routes):
         if target.startswith("/"):
             return BASE + href
         path = (source.parent / target).resolve()
+        if path == PLUGIN / "README.md" and fragment == "install":
+            return url("plugins") + "#complete-installation"
         if path in routes:
             return url(routes[path]) + marker + fragment
         if not path.is_relative_to(ROOT) or not path.exists():
@@ -73,11 +77,17 @@ def catalogue():
                 "## Complete installation",
                 "```sh\nclaude plugin marketplace add aideon-ai/engineering\n"
                 "claude plugin install engineering@aideon-engineering\n```"]
-    if AVAILABLE == {"engineering"}:
+    bundled = AVAILABLE != {"engineering"}
+    if not bundled:
         packages.append("The current release installs all skills in one plugin. The groups below organise the skill catalogue.")
+        packages.append("On another agent host, use the complete Engineering package. "
+                        "Keep the skill and its linked files together.")
     else:
         packages.append("Install an individual plugin after adding the marketplace, or install the complete bundle. "
                         f"Use the [command migration map]({REPO}/docs/command-migration.md) after upgrading from 0.5.0.")
+        packages.append("On another agent host, use the specialist package that contains the skill. "
+                        "Keep the skill and its linked files together. The complete bundle lists dependencies.")
+    packages.append(f"After installation, [configure the repository]({url('getting-started')}).")
     for package, group in MAP.items():
         provider = package if package in AVAILABLE else "engineering"
         pairs = [(skill, link(title_of(skill), f"skills/{skill}")) for skill in group["skills"]]
@@ -92,13 +102,18 @@ def catalogue():
             sources = " and ".join(f"`{source}`" for source in upstream.split(" and "))
             provenance = "Original Engineering skill." if upstream == "—" else f"Adapted from {sources} in AI Hero."
             agent_file = f"{REPO}/plugins/engineering/skills/{skill}/SKILL.md"
+            source_links = f"[Canonical agent instructions]({agent_file})"
+            if bundled:
+                installed = f"{REPO}/dist/plugins/{provider}/skills/{skill}/SKILL.md"
+                source_links = f"[Packaged agent instructions]({installed}) · {source_links}"
             body = (
                 f"{use}\n\n## When to skip\n\n{skip}\n\n"
                 f"## Inputs\n\n{inputs}\n\n## Outputs\n\n{outputs}\n\n"
                 f"## Run the skill\n\n"
+                f"[Add the marketplace]({url('plugins')}#complete-installation) before installing the plugin.\n\n"
                 f"```sh\nclaude plugin install {provider}@aideon-engineering\n```\n\n"
-                f"Run `/{provider}:{skill}` in Claude Code. "
-                f"See [agent instructions]({agent_file}).\n\n"
+                f"Run `/{provider}:{skill}` in Claude Code.\n\n"
+                f"{source_links}\n\n"
                 f"## Related activities\n\n{links}.\n\n## Provenance\n\n{provenance} "
                 f"See the [source provenance record]({REPO}/plugins/engineering/UPSTREAM.md)."
             )
@@ -126,22 +141,37 @@ def main():
     }
     for page, route in routes.items():
         title, body = read(page)
-        body = rewrite(page, body, routes)
-        if route == "getting-started" and AVAILABLE != {"engineering"}:
-            body = body.replace("/engineering:setup-engineering", "/engineering-core:setup-engineering")
-            body = body.replace("/engineering:engineering-guide", "/engineering-core:engineering-guide")
+        page_links = routes
+        if route == "getting-started":
+            page_links = {**routes, PLUGIN / "skills/setup-engineering/SKILL.md": "skills/setup-engineering"}
+        body = rewrite(page, body, page_links)
         if route == "workflows":
             body += "\n\n## Worked routes\n"
             for path in sorted((SITE / "content/workflows").glob("*.md")):
                 text, _ = read(path)
                 body += f"\n- {link(text, routes[path])}"
-        write(route, title, body)
+        if route == "":
+            tagline, body = body.strip().split("\n\n", 1)
+            write(route, title, body, template="splash", hero={
+                "tagline": tagline,
+                "actions": [
+                    {"text": "Install Engineering", "link": url("plugins"), "variant": "primary"},
+                    {"text": "Choose a workflow", "link": url("workflows"), "variant": "secondary"},
+                ],
+            })
+        else:
+            write(route, title, body)
     template_links = [link(read(page)[0], route) for page, route in sorted(routes.items())
                       if route.startswith("templates/")]
     write("templates", "Templates and examples",
           "Use each template as an information contract. Include conditional fields when they apply.\n\n"
           + "\n".join(f"- {item}" for item in template_links))
     catalogue()
+    notices = []
+    for package, name in (("geist", "Geist"), ("geist-mono", "Geist Mono"), ("newsreader", "Newsreader")):
+        notice = (SITE / f"node_modules/@fontsource-variable/{package}/LICENSE").read_text(encoding="utf-8")
+        notices.append(f"## {name}\n\n```text\n{notice.strip()}\n```")
+    write("about/typeface-licences", "Typeface licences", "\n\n".join(notices))
 
 
 if __name__ == "__main__":

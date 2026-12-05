@@ -2,7 +2,9 @@
   "name": "engineering-docs",
   "private": true,
   "type": "module",
-  "engines": { "node": "26.14.0" },
+  "engines": {
+    "node": "26.14.0"
+  },
   "scripts": {
     "build": "python3 render.py && astro build",
     "test": "node --test test/site.test.mjs"
@@ -10,6 +12,9 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.0",
     "@astrojs/starlight": "0.43.2",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
     "astro": "7.4.14"
   },
   "devDependencies": {
