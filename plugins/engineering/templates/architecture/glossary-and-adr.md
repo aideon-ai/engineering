@@ -8,9 +8,11 @@
 | <Term> | <Concise definition in this domain> |
 ```
 
-Term and meaning are essential. Include a context qualifier, boundary translation or alias where a reader might otherwise use the term incorrectly.
+Term and meaning are essential. Link the applicable bounded context glossary. Include a context qualifier, boundary translation or alias where a reader might otherwise use the term incorrectly.
 
 ## ADR
+
+Use the [significance check](../../references/documentation-model.md#when-an-adr-helps) to decide whether the rationale needs a durable record.
 
 ```markdown
 # <ADR ID> · <decision>

@@ -37,8 +37,20 @@ Link the governing record from delivery work. Use the existing location when it 
 
 Start with the issue's links and the repository's guidance or documentation map. Find the glossary, requirements, public contracts and ADRs applicable to the affected domain at the relevant revision. Check domain-local records and follow links to shared or neighbouring records where the work crosses a boundary. Where a record is missing, inspect the code and tests for observed behaviour and flag any uncertainty about the intended behaviour.
 
+### Choose the document’s purpose
+
+Identify what the reader needs next. Use a tutorial for a guided first experience, a how-to for a known task, reference for authoritative facts, and explanation for reasoning or trade-offs. Split conflicting purposes where that helps discovery. Link existing canonical records when a guide or example needs their facts.
+
 ## Architectural decisions and history
+
+Assess [ADR significance](#when-an-adr-helps) before recording a decision.
 
 Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
 
+### Retrieve a retired record
+
 Choose the last revision containing the file that is reachable from retained history. Retrieve it with `git show <revision>:<path>` or a permanent commit-and-path link on the configured host. If a squash or rebase would leave the old revision outside retained history, preserve the exact revision in an agreed durable ref before removing the temporary branch. Verify reachability and file retrieval from a fresh fetch after integration and cleanup.
+
+### When an ADR helps
+
+Ask whether the decision will be hard to reverse, whether future readers would otherwise find its rationale surprising, and whether realistic alternatives had material trade-offs. Record the decision when the answers show that future work needs the rationale. Routine changes can link the governing records from the work item.

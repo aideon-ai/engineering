@@ -21,7 +21,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 **Choose the seam before writing the test.** Use the issue, contract and existing public checks to establish it. Resolve a genuine interface decision with the responsible owner before changing the contract.
 
-For each candidate seam, identify what it catches and what it misses. Pick the smallest existing public seam that observes the intended behaviour.
+For each candidate seam, identify what it catches and what it misses. Pick the smallest existing public seam that observes the intended behaviour. Use [test design](TEST-DESIGN.md) when a shared contract needs coordinated checks or a consequential assertion needs a negative control.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), consult [design-domains](../design-domains/SKILL.md) and the [interface contract guidance](../../references/domain-model.md#interface-contracts).
 

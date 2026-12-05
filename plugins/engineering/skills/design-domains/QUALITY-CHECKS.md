@@ -10,7 +10,7 @@ Trace the same scenario through the current design and each viable alternative. 
 
 1. State the architectural invariant precisely. Identify what would violate it and whether current tools could detect that violation economically.
 2. Prefer a deterministic check for meaningful invariants. Use existing tooling at the right level.
-   
+
    | Invariant | Example check |
    | --- | --- |
    | Consumers use only declared public interfaces | Package exports or an import restriction |

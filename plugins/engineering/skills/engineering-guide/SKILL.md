@@ -23,6 +23,10 @@ Start with the user's situation and identify what is already settled, what preve
 
 Use [setup engineering](../setup-engineering/SKILL.md) when repository conventions need discovering or establishing. Follow the [repository configuration guidance](../../references/principles.md#discover-repository-configuration) for the next activity. Existing clear conventions are sufficient.
 
+## Example in an existing application
+
+For an API field migration, settle the old and new contract and the retirement evidence before planning consumer Tasks. Give each independent implementer the agreed contract, owned scope, receiving branch and check. Give the parent verifier the combined candidate and consumer inventory. Start removal once the retirement evidence covers the supported consumers.
+
 ## Session boundaries
 
 Continue a tightly coupled conversation while its unresolved reasoning matters and the next activity fits. Persist decisions before handing work off. Use fresh sessions for independently actionable domain Tasks, independent assurance, and management resumption. Read [phase boundaries](PHASE-BOUNDARIES.md) when deciding whether to continue, start fresh, hand off, delegate or compact. The user chooses the tools and models.

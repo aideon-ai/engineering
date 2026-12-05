@@ -24,6 +24,8 @@ Engineering ships as one independently installable Markdown plugin. Skills descr
 
 A small defect can start with one Task and a regression check. A cross-domain change can start with a contract, then proceed as concurrent domain Tasks and progressively integrated parent acceptance. Current documentation travels with the affected change and becomes authoritative on the receiving branch after acceptance and merge.
 
+Apply [quality considerations](references/principles.md#establish-quality-throughout-delivery) throughout the activities needed for a change.
+
 ## Skill entry points
 
 | Activity | Skills |
