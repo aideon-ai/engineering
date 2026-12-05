@@ -12,10 +12,11 @@ Essential sections can use links to durable records. Include conditional section
 <Who or what needs a change, why, and the boundary of the proposal>
 
 ## Intended behaviour
-<Requirements to add, amend or retire, material cases and behaviour to preserve>
+<Requirements to add, amend or retire, material cases and behaviour to preserve. Identify each delta when several records change.>
 
 ## Acceptance
 <Observable criteria or links to their authoritative definitions>
+**Testing decisions** <Criterion or scenario, agreed public seam, expected result source, check or fixture, and owner or level of combined evidence when another session depends on these decisions>
 
 ## Constraints and design changes
 <Applicable contracts, compatibility or migration constraints, and agreed design changes>

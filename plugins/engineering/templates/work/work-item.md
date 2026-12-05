@@ -18,7 +18,7 @@ Use native fields or linked documents for any information the recipient can reso
 <Affected domains or package, work owned here, and relevant exclusions>
 
 ## Requirements and constraints
-<Applicable requirements, contracts, decisions and behaviour to preserve>
+<Applicable requirements, originating proposal section, contracts, decisions and behaviour to preserve>
 
 ## Prerequisites
 | Work or decision | Required outcome |
@@ -29,7 +29,7 @@ Use native fields or linked documents for any information the recipient can reso
 - [ ] <Observable criterion or an authoritative link>
 
 ## Verification
-<Check or expected evidence, relevant revision and responsible activity>
+<Check or expected evidence, relevant revision and responsible activity. Include required seam, source of the expected result and setup when unavailable from the links.>
 
 ## Documentation
 <Canonical records affected>

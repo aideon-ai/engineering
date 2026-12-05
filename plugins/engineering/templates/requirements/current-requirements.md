@@ -11,7 +11,7 @@ Use the relevant structure in the repository's current documentation. Include sc
 <Acceptance criteria or link>
 ```
 
-Identity, expected behaviour and acceptance criteria are essential. Trigger, rules and exceptions are conditional.
+Identity, expected behaviour and acceptance criteria are essential. Trigger, rules and exceptions are conditional. A worked example pairs a concrete trigger and input with the expected observable result. Link the rule it illustrates.
 
 ## User story
 

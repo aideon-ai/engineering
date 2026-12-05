@@ -21,10 +21,12 @@ Skip levels that add no useful decision or boundary. A parent may have both inte
 
 Integration and verification can be Tasks when separate ownership, dependencies or evidence warrant tracking. The [Git lifecycle](git-lifecycle.md) distinguishes integration changes from the parent's acceptance of child changes.
 
+For substantial or parallel delivery, trace each changed requirement to the work that delivers it and to the level that verifies it. Trace each item back to the outcome, requirement or constraint that justifies it. Resolve conflicting versions of a requirement or contract. Assign missing work or evidence to an owner, record a justified exclusion, or leave dependent work blocked. Use links in the existing records.
+
 ## Requirements reasoning
 
 1. Start with the role or system obligation, operating context and underlying need. Trace related requirements, existing behaviour and constraints. Distinguish source-backed rules from assumptions and identify a decision owner for consequential gaps.
-2. Work a success case and relevant boundaries, exceptions and recovery. For each, identify the triggering condition, applicable business rule, visible result or side effect and behaviour to preserve. Include permissions, retries and duplicate effects where they matter. Check conflicting rules by applying them to the same scenario.
+2. Give each consequential requirement one identifiable obligation. Check that it is necessary, traceable to a source, consistent with related rules and verifiable. Use Example Mapping if the intended result is unclear. Group concrete examples under the rule they illustrate. Work a typical case and a boundary, exception or counterexample with an observable result. Use a plausible conflicting interpretation to uncover questions. Preserve applicable rules on permissions, retries, duplicate effects and recovery.
 3. Tie criteria to observable evidence. For quality requirements, name the measure, threshold, operating conditions and check. Leave thresholds open with a decision owner if they lack a source. Compare coverage against the parent outcome and identify decisions that prevent implementation or acceptance. Preserve design freedom unless a constraint is part of the requirement.
 
 ## Issue handoff

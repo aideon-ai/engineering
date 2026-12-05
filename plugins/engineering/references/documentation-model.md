@@ -21,6 +21,18 @@ Follow useful repository conventions. Put domain-specific knowledge with the sof
 
 Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement and leave it unavailable for reuse. Use the repository's identity scheme, or agree stable identifiers for new tracked requirements. An issue records the change, so current docs can describe the resulting requirement without a change narrative. Keep glossary entries for terms with defined local meanings, including familiar words used in a precise way. Comments explain relevant constraints or intent in the current implementation.
 
+### Engineering obligations
+
+| Obligation | Authoritative home | Typical evidence |
+| --- | --- | --- |
+| Functional requirement | Behaviour or product requirements | A behavioural check demonstrates access revocation. |
+| Quality requirement | Quality requirements or service objectives | Measurement shows when revocation takes effect under stated conditions. |
+| Architectural constraint | Domain or system design, contract or ADR | A dependency check establishes that access decisions stay in the owning domain. |
+| Implementation standard | Scoped coding standards or repository guidance | Lint or review checks the use of documented public error types. |
+| Operational requirement | Operational requirements or the service contract | An operational check observes an actionable alert after a failed revocation. |
+
+Link the governing record from delivery work. Use the existing location when it already holds the obligation.
+
 ### Discover domain documentation
 
 Start with the issue's links and the repository's guidance or documentation map. Find the glossary, requirements, public contracts and ADRs applicable to the affected domain at the relevant revision. Check domain-local records and follow links to shared or neighbouring records where the work crosses a boundary. Where a record is missing, inspect the code and tests for observed behaviour and flag any uncertainty about the intended behaviour.
