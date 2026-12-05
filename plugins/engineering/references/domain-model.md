@@ -24,7 +24,7 @@ Apply these tests to the current boundary and viable alternatives using the same
 | Cognitive load | List the code, concepts and rules needed for an ordinary change. Check which knowledge stays inside the boundary. |
 | Verification and concurrency | Sketch a contract test with controlled dependencies and a parallel change in a neighbouring domain. Identify contracts, data, tools and files that require coordination. |
 
-Compare splitting responsibilities, combining coupled responsibilities or deepening an existing interface. Include migration and compatibility costs when they could change the choice. Record decisive examples and trade-offs.
+Compare splitting responsibilities, combining coupled responsibilities or deepening an existing interface. Include migration and compatibility costs when they could change the choice. Record decisive examples and trade-offs. Prefer economical, deterministic checks for important architectural invariants. Use judgement for properties the checks cannot establish.
 
 ## Interface contracts
 

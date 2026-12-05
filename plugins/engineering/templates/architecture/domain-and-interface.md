@@ -9,7 +9,7 @@
 **Public interfaces** <contract links, or state that the domain has no public interface>
 
 ## Discovery
-<Relevant requirements, terminology, dependencies, ADRs and local checks>
+<Relevant requirements, terminology, dependencies, ADRs and local checks. Link important architectural invariants to their check and owner where applicable.>
 ```
 
 Purpose, boundary and public interfaces are essential. Link other material when it applies. Add a representative operation where the boundary needs explanation.
