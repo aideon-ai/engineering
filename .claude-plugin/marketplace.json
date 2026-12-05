@@ -1,0 +1,15 @@
+{
+  "name": "aideon-engineering",
+  "owner": {"name": "Aideon AI"},
+  "metadata": {
+    "description": "Engineering skills for independent coding sessions and recursive delivery.",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering",
+      "source": "./plugins/engineering",
+      "description": "Clarify, design, plan and deliver software changes through independent engineering sessions and recursive Git integration."
+    }
+  ]
+}

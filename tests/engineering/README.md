@@ -7,7 +7,6 @@ Run from the marketplace checkout.
 ```sh
 python3 -B -m unittest discover -s tests/engineering -v
 ENGINEERING_TEST_CLAUDE=1 python3 -B -m unittest discover -s tests/engineering -v
-python3 scripts/check_versions.py --base origin/main --strict
 ```
 
 The first run checks the relocated package, the 28 skill entry points, the six references and their relative links. It exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
@@ -27,7 +26,7 @@ Use `setup-engineering` in each disposable checkout. Inspect the proposed config
 | Local Markdown | Resolve the same shared records from separate worktrees and review a pinned Git proposal. |
 | Separate tracker and review provider | Preserve both namespaces and the existing board layout. If the tracker update is interrupted, confirm the merge and finish the disposition without a second merge. |
 
-Use the [provider evaluation](provider-evaluation.md) to distinguish hosted operations, local Git checks and configuration trials.
+Record hosted operations, local Git checks and configuration trials separately.
 
 ## Exercise the skills in fresh sessions
 
@@ -65,6 +64,6 @@ Run the same small change and concurrent case with the equivalent installed AI H
 
 Record model and host versions, planning and implementation token use, reported cost and elapsed time for each phase. Record acceptance scope, checks, scope violations, interventions and rework against the unchanged handoff before comparing the cost per accepted outcome. The deterministic checks establish packaging and Git mechanics. Session trials establish how reliably the instructions guide an agent.
 
-See the [initial evaluation](initial-evaluation.md) and [0.2.0 follow-up](follow-up-evaluation.md) for observed outcomes and changes to the instructions.
+See the [initial evaluation](initial-evaluation.md) for early outcomes and changes to the instructions.
 
 See the [0.5.0 quality evaluation](quality-evaluation.md) for the paired review, test-first, migration planning and operational verification exercises.

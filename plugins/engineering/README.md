@@ -5,8 +5,8 @@ Skills for planning and delivering changes across independent coding sessions, e
 ## Install
 
 ```sh
-claude plugin marketplace add fenrick/claude-skills
-claude plugin install engineering@jolyon-skills
+claude plugin marketplace add aideon-ai/engineering
+claude plugin install engineering@aideon-engineering
 ```
 
 Select a skill by the work you need to do. In Claude Code, for example, invoke `/engineering:plan-tasks`. In other environments, supply the selected `SKILL.md` and keep the installed package readable so the agent can open its linked references. Skill links resolve from the skill file's directory. Allow the agent to read the installed plugin directory when the host restricts file access.
@@ -39,6 +39,6 @@ Skills link to the structures they produce or consume. Use the [work item](templ
 | [Git lifecycle](references/git-lifecycle.md) | Establishing an execution branch, preparing a change request, integrating, accepting or closing work. |
 | [Verification](references/verification.md) | Reviewing a change, verifying an outcome or deciding whether existing evidence still applies. |
 
-The [evaluation guide](https://github.com/fenrick/claude-skills/tree/main/tests/engineering) lives in the source repository.
+The [evaluation guide](https://github.com/aideon-ai/engineering/tree/main/tests/engineering) describes the regression suite and the recorded trials.
 
 Engineering packages the skills and support files needed for standalone use. See [AI Hero provenance](UPSTREAM.md) and the [upstream MIT notice](LICENSE-AI-HERO).

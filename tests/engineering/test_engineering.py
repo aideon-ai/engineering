@@ -126,10 +126,10 @@ class PackageTest(unittest.TestCase):
             shutil.copytree(PLUGIN, marketplace / "plugins" / "engineering")
             env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / "claude")}
             run(product, "claude", "plugin", "marketplace", "add", str(marketplace), env=env)
-            run(product, "claude", "plugin", "install", "engineering@jolyon-skills", env=env)
+            run(product, "claude", "plugin", "install", "engineering@aideon-engineering", env=env)
             installed = run(product, "claude", "plugin", "list", "--json", env=env)
             entries = [entry for entry in json.loads(installed) if not entry["id"].endswith("@builtin")]
-            self.assertEqual([entry["id"] for entry in entries], ["engineering@jolyon-skills"])
+            self.assertEqual([entry["id"] for entry in entries], ["engineering@aideon-engineering"])
             installed_path = Path(entries[0]["installPath"])
             self.assertNotEqual(installed_path.resolve(), PLUGIN)
             self.assertNotEqual(installed_path.resolve(), marketplace / "plugins" / "engineering")
