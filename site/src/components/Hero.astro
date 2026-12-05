@@ -1,0 +1,25 @@
+---
+import Hero from '@astrojs/starlight/components/Hero.astro';
+---
+<div class="opening">
+  <Hero />
+  <figure class="retry-plate">
+    <figcaption>One retry policy</figcaption>
+    <svg viewBox="0 0 400 238" role="img" aria-labelledby="contract-title contract-desc">
+      <title id="contract-title">Queue and receipts share a retry policy</title>
+      <desc id="contract-desc">Queue and receipts work diverge from the agreed retry policy and rejoin for combined verification.</desc>
+      <g fill="none" stroke="#9a9a9a" stroke-width="2">
+        <path d="M28 119 H57 C92 119 93 61 128 61 H251 C286 61 287 119 322 119 H372"/>
+        <path d="M57 119 C92 119 93 177 128 177 H251 C286 177 287 119 322 119"/>
+      </g>
+      <g fill="#252525" stroke="#ddd" stroke-width="2">
+        <circle cx="28" cy="119" r="6"/><circle cx="186" cy="61" r="7"/>
+        <circle cx="186" cy="177" r="7"/><circle cx="372" cy="119" r="6"/>
+      </g>
+      <g fill="#ddd" text-anchor="middle" font-size="17">
+        <text x="186" y="39">Queue</text><text x="186" y="211">Receipts</text>
+      </g>
+    </svg>
+    <div class="retry-result"><span>After interruption and retry</span><code>receipts = 1</code></div>
+  </figure>
+</div>

@@ -15,7 +15,7 @@ export default defineConfig({
     ],
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en-AU' } },
-    components: { Search: './src/components/Search.astro' },
+    components: { Hero: './src/components/Hero.astro', Search: './src/components/Search.astro' },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/aideon-ai/engineering' }],
     sidebar: [
       { label: 'Getting started', slug: 'getting-started' },

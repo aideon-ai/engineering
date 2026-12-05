@@ -148,3 +148,71 @@ main h1,
     border-block-start: 1px solid var(--sl-color-hairline);
   }
 }
+
+/* Give the front page room for the delivery diagram and editorial columns. */
+[data-has-hero] .sl-container {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.opening {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 7rem);
+}
+.opening .hero { padding: 0; }
+.opening .hero h1 { font-size: clamp(3.1rem, 5.9vw, 5.9rem); line-height: .99; }
+.retry-plate {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  background: #252525;
+  color: #ddd;
+  border: 1px solid #565656;
+}
+.retry-plate figcaption {
+  font: 500 clamp(2rem, 3vw, 3rem)/1.1 'Newsreader Variable', Georgia, serif;
+}
+.retry-plate svg { display: block; width: 100%; height: auto; }
+.retry-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  border-top: 1px solid #565656;
+  padding-top: 1rem;
+  font-size: .875rem;
+}
+.retry-result code { font-family: var(--sl-font-mono); }
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper h2 {
+  font: 500 clamp(2rem, 3.4vw, 3.6rem)/1.06 'Newsreader Variable', Georgia, serif;
+  letter-spacing: -.025em;
+}
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper {
+  margin-block-start: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+@media (min-width: 54rem) {
+  [data-has-hero] .sl-markdown-content { display: flow-root; }
+  [data-has-hero] .sl-markdown-content .sl-heading-wrapper {
+    clear: both;
+    float: left;
+    width: 33%;
+    margin: 0;
+  }
+  [data-has-hero] .sl-markdown-content > :is(p, .delivery-example) {
+    margin-inline-start: 39%;
+    max-inline-size: 62ch;
+  }
+  [data-has-hero] .sl-markdown-content > .sl-heading-wrapper + * {
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  [data-has-hero] .sl-markdown-content > :has(+ .sl-heading-wrapper) { margin-bottom: 4rem; }
+}
+@media (max-width: 53.99rem) {
+  .opening { grid-template-columns: 1fr; }
+  .retry-plate { width: min(100%, 32rem); }
+}
