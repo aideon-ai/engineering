@@ -12,6 +12,10 @@ Use the [documentation model](documentation-model.md) to locate the authoritativ
 
 Use the smallest set of activities that makes the work understandable, executable and verifiable. Start at any applicable skill. Use the [engineering guide](../skills/engineering-guide/SKILL.md) for example routes and session boundaries. Use native Git and the repository’s configured work tracking, review and verification tools.
 
+## Establish quality throughout delivery
+
+Define verifiable behaviour in requirements, assess designs against it, and plan work that can demonstrate it independently. Build evidence as work progresses. Review the implementation, verify the examined outcome and use the evidence in acceptance. Apply these considerations within the activities needed for the change.
+
 ## Assign responsibilities
 
 | Responsibility | Decision or output |
