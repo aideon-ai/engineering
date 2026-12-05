@@ -4,7 +4,9 @@
 
 The [provenance record](../../plugins/engineering/UPSTREAM.md#quality-techniques-in-050) identifies the upstream techniques and external sources used. The existing regression suite covers local Git lifecycle and history, package relocation and optional installation through Claude Code from a separate product checkout with AI Hero absent. The installed check also resolves the new relative references, templates and human guide links. See the [test commands](README.md).
 
-## Fresh-session exercises
+## Earlier fresh-session pilots
+
+See the [release candidate remediation record](quality-remediation.md) for pinned follow-up results and the applicability of these earlier observations.
 
 Claude Code 2.1.336 reported `claude-opus-5-5` for the runs. Sessions started from separate disposable Python product checkouts with Engineering supplied as a local plugin directory. Review, planning and verification used read-only tools. Only the TDD exercise wrote code. The evaluator ran the negative control in a separate copy.
 
