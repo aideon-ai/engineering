@@ -87,6 +87,27 @@ def catalogue():
                         f"Use the [command migration map]({REPO}/docs/command-migration.md) after upgrading from 0.5.0.")
         packages.append("On another agent host, use the specialist package that contains the skill. "
                         "Keep the skill and its linked files together. The complete bundle lists dependencies.")
+    packages.extend([
+        "## Installation by agent host",
+        "Claude Code reads the marketplace from GitHub. Run the commands above to install from the repository. "
+        "Claude Code manages updates. Release tags identify historical versions.",
+    ])
+    if bundled:
+        packages.extend([
+            "### Codex and OpenCode",
+            "Clone the Engineering repository outside your product checkout. From the product root, "
+            "link the skill directory to its location in the clone. For example, with the clone at "
+            "`/absolute/path/to/engineering`, run:",
+            "```sh\nmkdir -p .agents/skills\n"
+            "ln -s /absolute/path/to/engineering/dist/plugins/engineering-assurance/skills/verify .agents/skills/verify\n```",
+            "Codex 0.173.0 and OpenCode 1.19.6 discovered the linked verify skill in a local trial. "
+            "All six linked files opened. The trial covered discovery and file access. "
+            "Run `git pull --ff-only` in the Engineering clone to update it.",
+            "### The skills.sh installer",
+            "The repository contains canonical and packaged skill directories. In a local trial, "
+            "skills.sh 1.10.1 listed 28 distinct names. It copied the verify skill for Codex and OpenCode "
+            "but omitted all six linked files. Use the linked checkout above for this skill.",
+        ])
     packages.append(f"After installation, [configure the repository]({url('getting-started')}).")
     for package, group in MAP.items():
         provider = package if package in AVAILABLE else "engineering"
