@@ -119,6 +119,33 @@ test('the homepage leads to installation and setup for the current package layou
   await page.close();
 });
 
+test('the homepage menu is usable on desktop and by keyboard on mobile', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(origin + base);
+  const navigation = page.getByRole('navigation', { name: 'Main', exact: true });
+  assert.equal(await navigation.getByRole('link', { name: 'Workflows', exact: true }).isVisible(), true);
+  assert.ok(await page.locator('.retry-plate img').evaluate(async (image) => {
+    await image.decode();
+    return image.naturalWidth > 0;
+  }));
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  const menu = page.locator('summary').filter({ hasText: /^Menu$/ });
+  assert.equal(await navigation.count(), 0);
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  const methodology = navigation.getByRole('link', { name: 'Methodology' });
+  assert.equal(await methodology.isVisible(), true);
+  await methodology.focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await navigation.count(), 0);
+  assert.equal(await menu.evaluate((summary) => summary === document.activeElement), true);
+  await page.keyboard.press('Enter');
+  await methodology.click();
+  assert.equal(new URL(page.url()).pathname, base + 'methodology/');
+  await page.close();
+});
+
 test('Pagefind finds skills and workflows under the Pages base path', async () => {
   const page = await browser.newPage();
   for (const [query, route] of [
