@@ -34,7 +34,7 @@ Subject, scope and a disposition per pass are essential. Include findings and li
 | --- | --- | --- |
 | <criterion or link> | <pass, fail or unverified> | <observed result and command or check link> |
 
-**Reproduction or limitations** <material failures, stale evidence or checks that could not run>
+**Reproduction or limitations** <material failures, stale evidence or checks that could not run. For a required later deployment observation, give its owner, timing and decision.>
 ```
 
 Subject and criterion verdicts with their evidence or reason for remaining unverified are essential. Include environment and candidate details where they affect applicability. Give reproduction for material failures.

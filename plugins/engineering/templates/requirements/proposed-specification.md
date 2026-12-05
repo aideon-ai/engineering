@@ -19,7 +19,7 @@ Essential sections can use links to durable records. Include conditional section
 **Testing decisions** <Criterion or scenario, agreed public seam, expected result source, check or fixture, and owner or level of combined evidence when another session depends on these decisions>
 
 ## Constraints and design changes
-<Applicable contracts, compatibility or migration constraints, and agreed design changes>
+<Applicable contracts, compatibility or migration constraints, and agreed design changes. Link affected security controls and operational requirements where applicable.>
 
 ## Open decisions
 <Question, owner, affected work and what must wait>
