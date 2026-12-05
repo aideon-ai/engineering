@@ -18,7 +18,7 @@ Use native fields or linked documents for any information the recipient can reso
 <Affected domains or package, work owned here, and relevant exclusions>
 
 ## Requirements and constraints
-<Applicable requirements, contracts, decisions and behaviour to preserve>
+<Applicable requirements, originating proposal section, contracts, decisions and behaviour to preserve>
 
 ## Prerequisites
 | Work or decision | Required outcome |
@@ -29,7 +29,7 @@ Use native fields or linked documents for any information the recipient can reso
 - [ ] <Observable criterion or an authoritative link>
 
 ## Verification
-<Check or expected evidence, relevant revision and responsible activity>
+<Check or expected evidence, relevant revision and responsible activity. Include required seam, source of the expected result and setup when unavailable from the links.>
 
 ## Documentation
 <Canonical records affected>
@@ -51,7 +51,7 @@ State the requirements being added, amended or retired. Link the requirements or
 
 ## Task
 
-Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Record shared-resource ownership or sequencing when applicable.
+Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Record shared-resource ownership or sequencing when applicable. For staged migrations, identify the accepted prerequisite, supported overlap or retirement evidence that determines when work can start.
 
 ```markdown
 **Receiving branch** <declared target, for repository changes>

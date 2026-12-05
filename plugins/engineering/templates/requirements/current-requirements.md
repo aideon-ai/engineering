@@ -11,7 +11,7 @@ Use the relevant structure in the repository's current documentation. Include sc
 <Acceptance criteria or link>
 ```
 
-Identity, expected behaviour and acceptance criteria are essential. Trigger, rules and exceptions are conditional.
+Identity, expected behaviour and acceptance criteria are essential. Trigger, rules and exceptions are conditional. A worked example pairs a concrete trigger and input with the expected observable result. Link the rule it illustrates.
 
 ## User story
 
@@ -28,9 +28,10 @@ Identity, actor, capability, benefit and acceptance are essential. Add behaviour
 
 ```markdown
 ### <requirement ID> · <quality objective>
+**Scenario** <stimulus, affected domain or interface and expected response when they clarify the requirement>
 **Measure and threshold** <metric, units and agreed threshold>
 **Operating conditions** <load, environment, observation window or population>
 **Verification** <measurement method or check link>
 ```
 
-These fields are essential for an agreed measurable requirement. Keep unsettled thresholds in the proposal with the decision owner.
+Measure, threshold, operating conditions and verification are essential for an agreed measurable requirement. Include the workload, sample or window and where measurement starts and ends when they affect interpretation. Keep unsettled thresholds in the proposal with the decision owner.

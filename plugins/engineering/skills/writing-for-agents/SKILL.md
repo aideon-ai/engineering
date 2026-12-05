@@ -51,6 +51,8 @@ Every step ends on a **completion criterion**, the condition that tells the agen
 
 The strongest criteria are both checkable and exhaustive.
 
+Use the [document-purpose guidance](../../references/documentation-model.md#choose-the-documents-purpose) when a page serves conflicting reader needs. Link authoritative project material from the instruction that uses it.
+
 ## When to split
 
 Splitting one document into two spends one of the two loads, so split only when the cut earns it:

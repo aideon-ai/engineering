@@ -33,7 +33,7 @@ Apply the [deletion test](../design-domains/DEEPENING.md#deletion-test) to suspe
 
 ### 2. Rank candidates
 
-For each candidate, show the paths and change history that support the finding, where callers or tests currently absorb complexity, and what could move behind a deeper interface. Compare the proposed improvement with keeping the current design. Describe the effect on change isolation, testability and an implementer's cognitive load. Use a before-and-after diagram where relationships are hard to see. Mark candidates as strong, worth exploring or speculative. Recommend the first candidate and give the reason.
+For each candidate, show the paths and change history that support the finding, where callers or tests currently absorb complexity, and what could move behind a deeper interface. Compare the proposed improvement with keeping the current design. Describe the effect on change isolation, testability and an implementer's cognitive load. For the chosen improvement, consider whether existing tools can enforce an intended invariant. Apply [architectural quality checks](../design-domains/QUALITY-CHECKS.md) where a scenario or invariant affects the recommendation. Use a before-and-after diagram where relationships are hard to see. Mark candidates as strong, worth exploring or speculative. Recommend the first candidate and give the reason.
 
 Flag a conflict with a current ADR when the observed friction warrants revisiting it. Link the ADR and describe what has changed.
 

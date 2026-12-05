@@ -8,6 +8,8 @@ A **module** has an implementation and an **interface**. The interface includes 
 
 A **seam** is a place where behaviour can vary without editing at that point. An **adapter** satisfies the interface at a seam. Keep seams used only by the implementation internal. Use the same public interface for a caller and for a test of public behaviour. Prefer a small interface, injected dependencies where behaviour needs to vary, and observable results where the caller needs them.
 
+A **bounded context** is the scope in which a model and its terms have consistent meanings. Several domains or packages can share one context. When meanings diverge, link the applicable glossaries and state the translation at the interface.
+
 ## Boundary decisions
 
 Inspect existing code, tests, callers and terminology. Identify responsibility ownership, what is excluded, dependencies and where changes currently spread. Choose boundaries that localise change and expose as few coordination points as practical. Keep an application-sized outcome decomposable into smaller domains.
@@ -24,7 +26,7 @@ Apply these tests to the current boundary and viable alternatives using the same
 | Cognitive load | List the code, concepts and rules needed for an ordinary change. Check which knowledge stays inside the boundary. |
 | Verification and concurrency | Sketch a contract test with controlled dependencies and a parallel change in a neighbouring domain. Identify contracts, data, tools and files that require coordination. |
 
-Compare splitting responsibilities, combining coupled responsibilities or deepening an existing interface. Include migration and compatibility costs when they could change the choice. Record decisive examples and trade-offs.
+Compare splitting responsibilities, combining coupled responsibilities or deepening an existing interface. Include migration and compatibility costs when they could change the choice. Record decisive examples and trade-offs. Prefer economical, deterministic checks for important architectural invariants. Use judgement for properties the checks cannot establish.
 
 ## Interface contracts
 

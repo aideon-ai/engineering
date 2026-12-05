@@ -5,4 +5,4 @@
 **Glossaries and ADRs** <shared and local locations or discovery rules>
 **Verification** <domain-local checks or pointer to the repository verification guidance>
 
-For a single-context repository, a root glossary and a shared ADR directory can work. For multiple contexts, link from the existing index or package guidance to the applicable local requirements, contracts, glossary and ADRs. State where current information can be found at the named revision. Seed actual domain records as useful work establishes their content.
+For a single-context repository, a root glossary and a shared ADR directory can work. Identify contexts by distinct models and vocabulary. Several domains can share one context. For multiple contexts, link from the existing index or package guidance to the applicable local requirements, contracts, glossary and ADRs. State where current information can be found at the named revision. Seed actual domain records as useful work establishes their content.

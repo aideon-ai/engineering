@@ -66,3 +66,5 @@ Run the same small change and concurrent case with the equivalent installed AI H
 Record model and host versions, planning and implementation token use, reported cost and elapsed time for each phase. Record acceptance scope, checks, scope violations, interventions and rework against the unchanged handoff before comparing the cost per accepted outcome. The deterministic checks establish packaging and Git mechanics. Session trials establish how reliably the instructions guide an agent.
 
 See the [initial evaluation](initial-evaluation.md) and [0.2.0 follow-up](follow-up-evaluation.md) for observed outcomes and changes to the instructions.
+
+See the [0.5.0 quality evaluation](quality-evaluation.md) for the paired review, test-first, migration planning and operational verification exercises.

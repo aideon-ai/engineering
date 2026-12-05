@@ -13,6 +13,15 @@ Select a skill by the work you need to do. In Claude Code, for example, invoke `
 
 Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose a route, or [setup](skills/setup-engineering/SKILL.md) to establish project conventions. The [product specification](PRODUCT.md) maps all 28 independently invocable skills.
 
+## Human guides
+
+- [Getting started](docs/getting-started.md) walks through setup and an initial change.
+- [Choosing a workflow](docs/choosing-a-workflow.md) covers entry points, shortcuts and session boundaries.
+- [Architecture and requirements](docs/architecture-and-requirements.md) explains domains, contracts and canonical records.
+- [Parallel delivery](docs/parallel-delivery.md) guides decomposition, independent execution and integration.
+- [Quality and acceptance](docs/quality-and-acceptance.md) explains how review, verification and acceptance use evidence.
+- [Worked workflows](docs/examples.md) illustrates a defect, substantial enhancement, migration and uncertain initiative.
+
 ## Templates and repository configuration
 
 Skills link to the structures they produce or consume. Use the [work item](templates/work/work-item.md), [proposed specification](templates/requirements/proposed-specification.md), [domain and interface](templates/architecture/domain-and-interface.md), and [review and verification](templates/delivery/review-and-verification.md) structures with the repository’s existing records. See the completed [small defect](templates/examples/small-defect.md), [cross-domain delivery](templates/examples/cross-domain.md) and [domain, contract and ADR](templates/examples/domain-contract-adr.md) examples.
