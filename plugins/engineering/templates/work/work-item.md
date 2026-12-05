@@ -51,7 +51,7 @@ State the requirements being added, amended or retired. Link the requirements or
 
 ## Task
 
-Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Record shared-resource ownership or sequencing when applicable.
+Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Record shared-resource ownership or sequencing when applicable. For staged migrations, identify the accepted prerequisite, supported overlap or retirement evidence that determines when work can start.
 
 ```markdown
 **Receiving branch** <declared target, for repository changes>

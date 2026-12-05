@@ -25,10 +25,10 @@ Purpose, boundary and public interfaces are essential. Link other material when 
 <Operations, inputs, observable results, guarantees and error conditions>
 
 ## Verification
-<Representative public-seam example or contract check>
+<Representative public-seam example or contract check. Include the contract revision, precondition, action, expected result or error, and provider and combined checks when applicable.>
 
 ## Compatibility
-<Constraints, versioning, migration and supported overlap>
+<Constraints, versioning and supported overlap. If versions coexist, identify the migration owner, transition and recovery conditions, and evidence required before retirement.>
 ```
 
 Ownership, consumers, semantics and a verification point are essential. Include applicable failures, timing or data constraints and compatibility requirements. Add examples where they clarify observable semantics.
