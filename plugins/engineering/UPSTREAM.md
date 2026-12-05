@@ -22,7 +22,7 @@ The [post-pin comparison](https://github.com/mattpocock/skills/compare/e4d08bbd9
 | --- | --- |
 | `f56eded` | [Implementation](skills/implement/SKILL.md) reads the linked originating proposal. |
 | `3de4df8`, `64dedfb`, `5da0a43` | The [domain model](references/domain-model.md#module-design-vocabulary) and [setup seed](skills/setup-engineering/templates/domain.md) distinguish bounded contexts and put glossary navigation at the relevant boundary. |
-| `328fd0e`, `e007eb3` | [Prototype](skills/prototype/SKILL.md) explicitly loads the relevant procedure. [Wayfinder](skills/wayfinder/SKILL.md#tickets) links the question and observed result and delegates the experimental procedure to Prototype. |
+| `328fd0e`, `e007eb3` | [Prototype](skills/prototype/SKILL.md) explicitly loads the relevant procedure. [Wayfinder](skills/wayfinder/DECISION-RECORDS.md#tickets) links the question and observed result and delegates the experimental procedure to Prototype. |
 | `bc50b96` | The [Git lifecycle](references/git-lifecycle.md#submit-accept-and-close) asks the author to refresh the change description and evidence after revision changes. |
 | `b6bfc4e`, `72188b2` | Existing Engineering scope for retrospectives and the existing interview procedure remain in use. The later grilling change concerns pausing while upstream subagents explore. |
 

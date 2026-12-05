@@ -1,0 +1,8 @@
+{
+  "name": "engineering-assurance",
+  "version": "0.6.0",
+  "author": {
+    "name": "Aideon AI"
+  },
+  "description": "Review changes, verify outcomes and integrate accepted work."
+}

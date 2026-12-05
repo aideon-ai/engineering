@@ -2,11 +2,13 @@
 
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -85,6 +87,9 @@ class PackageTest(unittest.TestCase):
             with self.subTest(setup_seed=seed):
                 self.assertTrue((setup / "templates" / f"{seed}.md").is_file())
                 self.assertIn(f"templates/{seed}.md", (setup / "SKILL.md").read_text())
+        self.check_links(package)
+
+    def check_links(self, package):
         for doc in package.rglob("*.md"):
             for link in LINK.findall(FENCED_EXAMPLE.sub("", doc.read_text())):
                 if "://" in link or link.startswith("mailto:"):
@@ -105,12 +110,34 @@ class PackageTest(unittest.TestCase):
                         self.assertIn(fragment, anchors)
 
     def test_marketplace_entry_and_relocated_package(self):
-        manifest = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-        entries = [entry for entry in manifest["plugins"] if entry["name"] == "engineering"]
-        self.assertEqual(len(entries), 1)
-        self.assertEqual((ROOT / entries[0]["source"]).resolve(), PLUGIN)
         with tempfile.TemporaryDirectory() as tmp:
             self.check_package(shutil.copytree(PLUGIN, Path(tmp) / "installed-engineering"))
+        run(ROOT, sys.executable, "scripts/package_plugins.py", "--check")
+        manifest = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        inventory = json.loads((ROOT / "skills.json").read_text())
+        version = manifest["metadata"]["version"]
+        packages = {entry["name"]: ROOT / entry["source"] for entry in manifest["plugins"]}
+        self.assertEqual(packages.keys(), inventory.keys() | {"engineering"})
+        seen = []
+        for name, package in packages.items():
+            with self.subTest(package=name), tempfile.TemporaryDirectory() as tmp:
+                relocated = shutil.copytree(package, Path(tmp) / name)
+                descriptor = json.loads((relocated / ".claude-plugin/plugin.json").read_text())
+                self.assertEqual(descriptor["name"], name)
+                self.assertEqual(descriptor["version"], version)
+                skills = sorted(path.parent.name for path in relocated.rglob("SKILL.md"))
+                if name == "engineering":
+                    self.assertEqual(skills, [])
+                    self.assertEqual(descriptor["dependencies"],
+                                     [{"name": plugin, "version": version} for plugin in inventory])
+                else:
+                    self.assertEqual(skills, sorted(inventory[name]["skills"]))
+                    self.assertNotIn("dependencies", descriptor)
+                    self.assertEqual({ref.stem for ref in (relocated / "references").glob("*.md")}, REFERENCES)
+                    self.assertTrue((relocated / "LICENSE-AI-HERO").is_file())
+                    seen.extend(skills)
+                self.check_links(relocated)
+        self.assertEqual(sorted(seen), sorted(SKILLS))
 
     @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CLAUDE") == "1", "opt-in host check")
     def test_claude_marketplace_install_from_product_checkout(self):
@@ -119,23 +146,104 @@ class PackageTest(unittest.TestCase):
             product = base / "product"
             product.mkdir()
             run(product, "git", "init", "-q")
-            # Use a staged snapshot for local validation. Production installs use GitHub.
             marketplace = base / "marketplace"
             marketplace.mkdir()
             shutil.copytree(ROOT / ".claude-plugin", marketplace / ".claude-plugin")
+            shutil.copytree(ROOT / "dist", marketplace / "dist")
+            inventory = json.loads((ROOT / "skills.json").read_text())
+            snapshots = []
+            for name in (*inventory, "engineering"):
+                env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / f"host-{name}")}
+                run(product, "claude", "plugin", "marketplace", "add", str(marketplace), env=env)
+                run(product, "claude", "plugin", "install", f"{name}@aideon-engineering", env=env)
+                installed = run(product, "claude", "plugin", "list", "--json", env=env)
+                entries = {entry["id"].split("@")[0]: entry for entry in json.loads(installed)
+                           if entry["id"].endswith("@aideon-engineering")}
+                self.assertEqual(entries.keys(), (inventory.keys() | {name}) if name == "engineering" else {name})
+                snapshots.extend(entries.items())
+            shutil.rmtree(marketplace)
+            for name, entry in snapshots:
+                installed_path = Path(entry["installPath"])
+                self.assertFalse(installed_path.is_relative_to(product))
+                self.assertFalse(installed_path.is_relative_to(marketplace))
+                self.assertEqual(
+                    sorted(path.parent.name for path in installed_path.rglob("SKILL.md")),
+                    sorted(inventory.get(name, {}).get("skills", [])),
+                )
+                self.check_links(installed_path)
+
+    @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CLAUDE") == "1", "opt-in host check")
+    def test_claude_upgrade_replaces_skill_namespace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            product = base / "product"
+            product.mkdir()
+            run(product, "git", "init", "-q")
+            marketplace = base / "marketplace"
+            marketplace.mkdir()
             shutil.copytree(PLUGIN, marketplace / "plugins" / "engineering")
-            env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / "claude")}
+            manifest_path = marketplace / ".claude-plugin" / "marketplace.json"
+            manifest_path.parent.mkdir()
+            manifest_path.write_text(json.dumps({
+                "name": "aideon-engineering", "owner": {"name": "Aideon AI"},
+                "plugins": [{"name": "engineering", "source": "./plugins/engineering"}],
+            }))
+            env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / "host")}
             run(product, "claude", "plugin", "marketplace", "add", str(marketplace), env=env)
             run(product, "claude", "plugin", "install", "engineering@aideon-engineering", env=env)
-            installed = run(product, "claude", "plugin", "list", "--json", env=env)
-            entries = [entry for entry in json.loads(installed) if not entry["id"].endswith("@builtin")]
-            self.assertEqual([entry["id"] for entry in entries], ["engineering@aideon-engineering"])
-            installed_path = Path(entries[0]["installPath"])
-            self.assertNotEqual(installed_path.resolve(), PLUGIN)
-            self.assertNotEqual(installed_path.resolve(), marketplace / "plugins" / "engineering")
-            self.assertFalse(installed_path.is_relative_to(product))
-            shutil.rmtree(marketplace)
-            self.check_package(installed_path)
+
+            # The control stream uses the same plugin reload operation as the
+            # interactive command. It does not submit a prompt or need credentials.
+            with subprocess.Popen(
+                ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
+                 "--verbose", "--setting-sources", "user", "--strict-mcp-config", "--tools", ""],
+                cwd=product, env=env, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            ) as host:
+                output = queue.Queue()
+
+                def collect():
+                    for line in host.stdout:
+                        output.put(line)
+                    output.put(None)
+
+                reader = threading.Thread(target=collect, daemon=True)
+                reader.start()
+
+                def commands(operation):
+                    host.stdin.write(json.dumps({
+                        "type": "control_request", "request_id": operation,
+                        "request": {"subtype": operation},
+                    }) + "\n")
+                    host.stdin.flush()
+                    while (line := output.get(timeout=30)) is not None:
+                        event = json.loads(line)
+                        if event.get("type") == "control_response":
+                            response = event["response"]
+                            self.assertEqual(response["request_id"], operation)
+                            self.assertEqual(response["subtype"], "success", response)
+                            result = response["response"]
+                            self.assertEqual(result.get("error_count", 0), 0, result)
+                            return {command["name"] for command in result["commands"]
+                                    if command["name"].startswith("engineering")}
+                    self.fail(f"Claude Code exited during {operation}")
+
+                try:
+                    self.assertEqual(commands("initialize"), {f"engineering:{skill}" for skill in SKILLS})
+                    shutil.copytree(ROOT / "dist", marketplace / "dist")
+                    shutil.copyfile(ROOT / ".claude-plugin" / "marketplace.json", manifest_path)
+                    run(product, "claude", "plugin", "marketplace", "update", "aideon-engineering", env=env)
+                    run(product, "claude", "plugin", "update", "engineering@aideon-engineering", env=env)
+                    inventory = json.loads((ROOT / "skills.json").read_text())
+                    self.assertEqual(commands("reload_plugins"), {
+                        f"{plugin}:{skill}" for plugin, group in inventory.items() for skill in group["skills"]
+                    })
+                finally:
+                    host.stdin.close()
+                    try:
+                        host.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        host.kill()
+                    reader.join(timeout=5)
 
 
 class LifecycleTest(unittest.TestCase):

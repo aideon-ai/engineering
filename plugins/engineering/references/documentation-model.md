@@ -6,7 +6,7 @@
 | --- | --- |
 | Repository at a named revision | Current requirements, architecture, contracts, code and tests for that revision. Accepted changes become authoritative on the receiving branch when merged. |
 | Proposed specification | A structured description of an intended change against a named baseline. |
-| Decision issue | A question, the evidence used to answer it and its resolution. A [decision map](../skills/wayfinder/SKILL.md#the-map) indexes related questions and decisions. |
+| Decision issue | A question, the evidence used to answer it and its resolution. A [decision map](../skills/wayfinder/DECISION-RECORDS.md#the-map) indexes related questions and decisions. |
 | Delivery issue | The work, dependencies and conditions for accepting the change. |
 | Change request | A reviewable proposed Git change, with findings, evidence and merge trace in the configured review record. |
 | Git history | Earlier repository states and the path to historical documents. |

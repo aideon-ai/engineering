@@ -41,3 +41,7 @@ Start at the repository’s agent entry point or existing project conventions. O
 | Verification | Find applicable checks, prerequisites and durable evidence. |
 
 Equivalent existing conventions are sufficient. Resolve only missing information that affects the current action. Use [setup](../skills/setup-engineering/SKILL.md) when establishing or revising repository conventions.
+
+## Workflow transitions
+
+Use an available destination skill when the next activity fits the session. If it is unavailable, give the recipient the command, intended outcome and link to the work item, proposal, decision or evidence they need. Keep any recorded dependencies or unresolved questions with that artefact. Complete the current activity within its own scope.

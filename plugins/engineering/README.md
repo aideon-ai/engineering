@@ -9,7 +9,7 @@ claude plugin marketplace add aideon-ai/engineering
 claude plugin install engineering@aideon-engineering
 ```
 
-Select a skill by the work you need to do. In Claude Code, for example, invoke `/engineering:plan-tasks`. In other environments, supply the selected `SKILL.md` and keep the installed package readable so the agent can open its linked references. Skill links resolve from the skill file's directory. Allow the agent to read the installed plugin directory when the host restricts file access.
+Select a skill by the work you need to do. With Engineering 0.6.0 installed in Claude Code, invoke `/engineering-planning:plan-tasks`. In other environments, supply the selected `SKILL.md` and give the agent read access to the installed package and its linked references. Skill links resolve from the skill file's directory. Allow the agent to read the installed plugin directory when the host restricts file access.
 
 Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose a route, or [setup](skills/setup-engineering/SKILL.md) to establish project conventions. The [product specification](PRODUCT.md) maps all 28 independently invocable skills.
 
@@ -20,7 +20,7 @@ Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose 
 - [Architecture and requirements](docs/architecture-and-requirements.md) explains domains, contracts and canonical records.
 - [Parallel delivery](docs/parallel-delivery.md) guides decomposition, independent execution and integration.
 - [Quality and acceptance](docs/quality-and-acceptance.md) explains how review, verification and acceptance use evidence.
-- [Worked workflows](docs/examples.md) illustrates a defect, substantial enhancement, migration and uncertain initiative.
+- [Worked workflows](docs/examples.md) illustrate a defect, substantial enhancement, migration and uncertain initiative.
 
 ## Templates and repository configuration
 

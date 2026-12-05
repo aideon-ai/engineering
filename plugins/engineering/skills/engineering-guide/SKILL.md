@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Engineering guide
 
-Start with the user's situation and identify what is already settled, what prevents progress and what the next person or session will need. Read the proposed skill's instructions before recommending it. Give a short route with the first action and its input, then stop. Choose only activities that change the outcome.
+Start with the user's situation and identify what is already settled, what prevents progress and what the next person or session will need. Read the proposed skill’s instructions if it is installed. Use the route below to recommend an activity when its skill is unavailable. Give a short route with the first action and its input, then stop. Choose only activities that change the outcome.
 
 | Situation | Example route |
 | --- | --- |

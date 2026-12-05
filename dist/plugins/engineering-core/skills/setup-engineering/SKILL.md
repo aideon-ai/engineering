@@ -1,0 +1,34 @@
+---
+name: setup-engineering
+description: Discover and establish Engineering conventions for a greenfield repository or existing application.
+disable-model-invocation: true
+---
+
+# Setup Engineering
+
+## Inspect
+
+Identify the actual repository and its default and receiving branches. Inspect Git remotes and fork relationships, the root agent entry points, existing engineering docs, tracker references, local work records, branch policy and project checks. Look for workspace manifests and domain-local requirements, contracts, glossaries and ADRs. Follow existing pointers before inferring conventions. Identify the work tracker and the change review surface separately.
+
+## Recommend
+
+Present findings and propose defaults backed by the repository. Ask only about unsettled choices that affect execution. Reuse a confirmed tracker and review process. If there is no tracker, offer the local seed with an agreed shared home. Map existing readiness states to the canonical roles. Use the discovered domain layout, or recommend a single discovery point with local records where the repository has multiple domains. Derive verification from build scripts and CI.
+
+Record the default receiving branch for root changes and the parent branch for child changes. Check the [Git lifecycle](../../references/git-lifecycle.md) for merge confirmation, recovery and history retention before drafting the Git workflow.
+
+Select seeds for missing guidance.
+
+| Area | Seeds |
+| --- | --- |
+| Work tracking | [GitHub](templates/issue-tracker-github.md), [GitLab](templates/issue-tracker-gitlab.md), [local Markdown](templates/issue-tracker-local.md), [existing alternative tracker](templates/issue-tracker-other.md) |
+| Readiness | [Triage roles](templates/triage-labels.md) |
+| Git and review | [Git workflow](templates/git-workflow.md), with separate guidance for GitHub, GitLab and local review |
+| Documentation and checks | [Domain discovery](templates/domain.md) and [verification](templates/verification.md) |
+
+## Preview and apply
+
+Show the proposed files or updates and the [entry-point pointers](templates/agent-entry-point.md). Reuse existing locations and update their pointers in place. Identify any remaining decisions, what can proceed and any proposed remote writes separately. Apply the authorised changes. Preserve existing repository guidance, architecture, backlogs and tracker conventions. Check the actual project and authority before any authorised remote write.
+
+## Check and repeat
+
+Follow the entry point from a fresh worktree. Resolve a work reference, its review destination, the relevant domain docs and at least one applicable check. For local records, confirm that participating sessions reach the same authoritative records outside disposable worktrees. Report any capability that remains unavailable and its fallback or owner. On repeat runs, reread existing guidance and edit only changed decisions or missing discovery pointers.

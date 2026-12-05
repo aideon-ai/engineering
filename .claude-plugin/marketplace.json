@@ -1,15 +1,52 @@
 {
   "name": "aideon-engineering",
-  "owner": {"name": "Aideon AI"},
+  "owner": {
+    "name": "Aideon AI"
+  },
   "metadata": {
     "description": "Engineering skills for independent coding sessions and recursive delivery.",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "engineering",
-      "source": "./plugins/engineering",
-      "description": "Clarify, design, plan and deliver software changes through independent engineering sessions and recursive Git integration."
+      "source": "./dist/plugins/engineering",
+      "description": "Install the complete Engineering methodology."
+    },
+    {
+      "name": "engineering-core",
+      "source": "./dist/plugins/engineering-core",
+      "description": "Choose a workflow, configure a repository and route incoming work."
+    },
+    {
+      "name": "engineering-discovery",
+      "source": "./dist/plugins/engineering-discovery",
+      "description": "Investigate uncertainty, test assumptions and record decisions."
+    },
+    {
+      "name": "engineering-design",
+      "source": "./dist/plugins/engineering-design",
+      "description": "Specify changes and design domains, interfaces and requirements."
+    },
+    {
+      "name": "engineering-planning",
+      "source": "./dist/plugins/engineering-planning",
+      "description": "Plan delivery outcomes and independently actionable work."
+    },
+    {
+      "name": "engineering-delivery",
+      "source": "./dist/plugins/engineering-delivery",
+      "description": "Coordinate workstreams, implement changes and develop tests."
+    },
+    {
+      "name": "engineering-assurance",
+      "source": "./dist/plugins/engineering-assurance",
+      "description": "Review changes, verify outcomes and integrate accepted work."
+    },
+    {
+      "name": "engineering-improvement",
+      "source": "./dist/plugins/engineering-improvement",
+      "description": "Transfer context and improve practices using delivery evidence."
     }
   ]
 }

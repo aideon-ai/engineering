@@ -9,7 +9,9 @@ claude plugin marketplace add aideon-ai/engineering
 claude plugin install engineering@aideon-engineering
 ```
 
-Run `/engineering:engineering-guide` to choose an activity or `/engineering:setup-engineering` to establish repository conventions. For other agents, make the complete plugin directory available and open the relevant skill.
+Run `/engineering-core:engineering-guide` to choose an activity or `/engineering-core:setup-engineering` to establish repository conventions. The complete installation adds all seven specialist plugins. To install review, verification and integration alone, use `claude plugin install engineering-assurance@aideon-engineering`.
+
+For an existing installation, follow the [0.6.0 upgrade and command map](docs/command-migration.md). For another agent environment, open the relevant skill in the canonical source or its specialist package.
 
 ## Read and contribute
 
@@ -19,4 +21,15 @@ Run `/engineering:engineering-guide` to choose an activity or `/engineering:setu
 - [Release history](HISTORY.md) and [source provenance](plugins/engineering/UPSTREAM.md)
 - [Regression checks and evaluation](tests/engineering/README.md)
 
-Engineering retains the [upstream MIT notice](plugins/engineering/LICENSE-AI-HERO) for material derived from AI Hero.
+The [MIT licence](LICENSE) covers original Engineering material. Engineering retains the [upstream MIT notice](plugins/engineering/LICENSE-AI-HERO) for material derived from AI Hero.
+
+## Package development
+
+Edit the canonical skills in `plugins/engineering/` and the package assignments in `skills.json`. Regenerate the tracked marketplace, packages and command map after changing their source.
+
+```sh
+python3 scripts/package_plugins.py
+ENGINEERING_TEST_CLAUDE=1 python3 -B -m unittest discover -s tests/engineering -v
+```
+
+The opt-in host checks use temporary Claude Code configurations and a separate product checkout.
