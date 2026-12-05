@@ -1,6 +1,6 @@
 # Security design and evidence
 
-Use this guidance for changes to a trust boundary, an access decision or the handling of sensitive data.
+Use this guidance for changes to a trust boundary, permission decision, sensitive-data flow or security control.
 
 1. Identify the asset, permitted actors and actions, and where data or authority crosses a boundary. Walk a representative allowed operation, a denied operation and the failure of a dependency that the control relies on.
 2. State the expected control and its owner. Specify denial, safe failure and any necessary audit behaviour. Link the repository’s adopted standards. Cite the specific version and control identifier when using OWASP ASVS or an equivalent standard.
