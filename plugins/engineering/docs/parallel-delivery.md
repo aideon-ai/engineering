@@ -2,8 +2,8 @@
 
 1. Define the parent outcome and where the combined result will be verified. Add intermediate levels where they make an independently verifiable outcome clearer.
 2. Give each ordinary implementation Task one domain or technical package. Record its outcome, owned scope, links, prerequisites, receiving branch and expected evidence. Settle any shared contract before the work depending on it.
-3. Check likely shared writes, including build files, schemas, generated artefacts, lockfiles and integration tests. Assign one owner or sequence the edits. If a prerequisite is already accepted, check that it supplies the required outcome at the relevant revision.
-4. Start each independent session with its work item. Use the configured tracker to coordinate assignments. Link shared investigations so other sessions can use the findings and their limitations.
+3. Check likely shared writes, including build files, schemas, generated artefacts, lock files and integration tests. Assign one owner or sequence the edits. If a prerequisite is already accepted, check that it supplies the required outcome at the relevant revision.
+4. Start each independent session with its work item. Use the configured tracker to coordinate assignments. Link shared investigations and record their limitations for the sessions using the findings.
 5. Accept eligible child changes into the parent branch and verify composition there. Record combined failures against the examined state and dispatch corrections. Submit the parent change only when its outcome is ready for review.
 
 Repeat the candidate checks affected by a new receiving revision or contract. An automatic rebase can be unnecessary if the prospective merge can be examined. See the [Git lifecycle](../references/git-lifecycle.md#when-work-changes) for changes, remediation and evidence validity.

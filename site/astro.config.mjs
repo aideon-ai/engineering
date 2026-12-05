@@ -1,0 +1,37 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: 'https://aideon-ai.github.io',
+  base: '/engineering',
+  trailingSlash: 'always',
+  integrations: [starlight({
+    title: 'Aideon Engineering',
+    customCss: [
+      '@fontsource-variable/geist/wght.css',
+      '@fontsource-variable/geist-mono/wght.css',
+      '@fontsource-variable/newsreader/standard.css',
+      './src/styles/aideon.css',
+    ],
+    defaultLocale: 'root',
+    locales: { root: { label: 'English', lang: 'en-AU' } },
+    components: { Search: './src/components/Search.astro' },
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/aideon-ai/engineering' }],
+    sidebar: [
+      { label: 'Getting started', slug: 'getting-started' },
+      { label: 'Workflows', items: [
+        { label: 'Choose a workflow', slug: 'workflows' },
+        { label: 'Fix a defect', slug: 'workflows/fix-a-defect' },
+        { label: 'Build a feature', slug: 'workflows/build-a-feature' },
+        { label: 'Shape an idea', slug: 'workflows/shape-an-idea' },
+        { label: 'Migrate a system', slug: 'workflows/migrate-a-system' },
+      ] },
+      { label: 'Methodology', items: [{ slug: 'methodology' }, { autogenerate: { directory: 'methodology' } }] },
+      { label: 'Plugins', slug: 'plugins' },
+      { label: 'Skills', slug: 'skills' },
+      { label: 'Templates and examples', slug: 'templates' },
+      { label: 'Evaluation', slug: 'evaluation' },
+      { label: 'About', slug: 'about' },
+    ],
+  })],
+});

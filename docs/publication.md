@@ -20,7 +20,7 @@ Use the existing human guides as the source for the first publication. Update th
 
 Use the imported release history to explain why each release changed. Attribute the AI Hero techniques and other sources through the upstream provenance record. Link evaluations to their fixture or session evidence where accessible. Distinguish observed agent behaviour, local verification and hosted operations. State that production effectiveness and comparative delivery economics have yet to be demonstrated. [Release history](../HISTORY.md) · [Upstream provenance](../plugins/engineering/UPSTREAM.md) · [Evaluation records](../tests/engineering/README.md)
 
-The current upstream notice covers AI Hero material. Confirm the intended licence for Engineering's original material before publishing licensing terms for it. Check newly included public history, examples and evaluation records for private identifiers or data before publication.
+The [MIT licence](../LICENSE) covers Engineering's original material. The [upstream notice](../plugins/engineering/LICENSE-AI-HERO) covers incorporated AI Hero material. Check newly included public history, examples and evaluation records for private identifiers or data before publication.
 
 ## Build and deploy
 
