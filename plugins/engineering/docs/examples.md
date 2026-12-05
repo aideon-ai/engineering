@@ -4,11 +4,11 @@ These examples illustrate the handoffs a fresh session should receive.
 
 ## Small defect
 
-A checkout denies free shipping at exactly the published minimum. The work item links the inclusive threshold rule and records reproduction at the boundary. An implementer runs a check that fails for the existing comparison, corrects it and reruns the check with values immediately below and above the threshold. One independent session reviews the proposed diff and verifies the outcomes. The receiving owner accepts the change. The clear issue and existing rule suffice for planning. [Sample defect record](../templates/examples/small-defect.md)
+An imported key with a trailing space cannot be found by its printed name. The work item links the import rule and gives a reproduction. An implementer observes the lookup fail, corrects the import and verifies that the normalised key is found and internal spaces still matter. One independent session reviews the proposed diff and verifies both outcomes. The receiving owner accepts the change. The clear issue and existing rule suffice for planning. [Sample defect record](../templates/examples/small-defect.md)
 
 ## Substantial enhancement
 
-An order service must issue a receipt after a return. A proposal states when the return is complete, the data visible in the receipt and the behaviour when generation fails. The returns and receipts domains agree on the event contract. Each owns a Task and its check. One Task owns any shared test discovery or configuration. The parent verifies that the composition produces one receipt for a completed return, including retry where specified. A failed combined check is tracked against the candidate and corrected before parent acceptance. [Sample cross-domain handoff](../templates/examples/cross-domain.md)
+An order service must show the refunded and remaining amounts on a receipt. Refunds owns the calculation and Receipts owns presentation. Each domain owns a Task and tests against the agreed contract. The Feature owns the shared system-test fixture. The first combined check shows the refund, but the composition adapter drops the remaining amount. A remediation Task fixes the adapter and the parent verifies both amounts before acceptance. [Sample cross-domain handoff](../templates/examples/cross-domain.md)
 
 ## Staged migration
 
