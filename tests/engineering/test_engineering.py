@@ -24,6 +24,21 @@ REFERENCES = {
     "principles", "work-model", "domain-model", "documentation-model",
     "git-lifecycle", "verification",
 }
+TEMPLATE_HANDOFFS = {
+    "requirements/proposed-specification.md": ("specify", "grill-with-docs", "plan-epics"),
+    "requirements/current-requirements.md": ("define-stories",),
+    "architecture/domain-and-interface.md": ("design-domains", "plan-features"),
+    "architecture/glossary-and-adr.md": ("design-domains",),
+    "work/work-item.md": ("plan-tasks", "implement", "code-review", "verify"),
+    "delivery/change-request.md": ("implement", "code-review", "integrate"),
+    "delivery/review-and-verification.md": ("verify", "code-review", "integrate"),
+    "delivery/handoff-and-integration.md": ("handoff", "manage-workstream", "integrate"),
+}
+SETUP_SEEDS = (
+    "agent-entry-point", "issue-tracker-github", "issue-tracker-gitlab",
+    "issue-tracker-local", "issue-tracker-other", "triage-labels",
+    "git-workflow", "domain", "verification",
+)
 FENCED_EXAMPLE = re.compile(r"^```[^\n]*\n.*?^```[ \t]*$", re.M | re.S)
 LINK = re.compile(r"]\(([^\s()]+)\)")
 
@@ -57,6 +72,19 @@ class PackageTest(unittest.TestCase):
                 self.assertIsNotNone(frontmatter)
                 self.assertRegex(frontmatter[1], rf"(?m)^name: {skill.parent.name}$")
                 self.assertRegex(frontmatter[1], r"(?m)^description: \S")
+        for name, consumers in TEMPLATE_HANDOFFS.items():
+            with self.subTest(template=name):
+                self.assertIn("```markdown\n", (package / "templates" / name).read_text())
+                for skill in consumers:
+                    self.assertIn(
+                        f"../../templates/{name}",
+                        (package / "skills" / skill / "SKILL.md").read_text(),
+                    )
+        setup = package / "skills/setup-engineering"
+        for seed in SETUP_SEEDS:
+            with self.subTest(setup_seed=seed):
+                self.assertTrue((setup / "templates" / f"{seed}.md").is_file())
+                self.assertIn(f"templates/{seed}.md", (setup / "SKILL.md").read_text())
         for doc in package.rglob("*.md"):
             for link in LINK.findall(FENCED_EXAMPLE.sub("", doc.read_text())):
                 if "://" in link or link.startswith("mailto:"):
@@ -67,7 +95,9 @@ class PackageTest(unittest.TestCase):
                     self.assertTrue(target.is_relative_to(package.resolve()))
                     self.assertTrue(target.is_file())
                     if fragment:
-                        headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
+                        headings = re.findall(
+                            r"^#+ (.+)$", FENCED_EXAMPLE.sub("", target.read_text()), re.M
+                        )
                         anchors = {
                             re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
                             for title in headings
@@ -281,6 +311,58 @@ class LifecycleTest(unittest.TestCase):
 
     def test_temporary_adr_original_sha_survives_rebase_with_retained_ref(self):
         self.check_temporary_adr("rebase")
+
+    def test_local_review_and_tracker_recovery_across_worktrees(self):
+        baseline = self.commit(
+            self.main, "Configure a shared board",
+            **{
+                "AGENTS.md": "[Board](docs/agents/issue-tracker.md)\n",
+                "docs/agents/issue-tracker.md": "Use the shared board beside the product.\n",
+            },
+        )
+        board = self.root / "shared-board"
+        reviews = self.root / "review-records"
+        board.mkdir()
+        reviews.mkdir()
+        task = board / "WK-17.md"
+        task.write_text(
+            "# Add fixture output\n\nStatus: ready\nReceiving branch: parent\n"
+            "Criterion: the output file contains the proposed text.\n"
+        )
+        parent = self.branch("parent", baseline)
+        child = self.branch("child", "parent")
+        for worktree in (child, parent):
+            self.assertIn("shared board", (worktree / "docs/agents/issue-tracker.md").read_text())
+            self.assertEqual(worktree.parent / "shared-board/WK-17.md", task)
+        task.write_text(task.read_text().replace("ready", "claimed by child"))
+        self.assertIn("claimed by child", (parent.parent / "shared-board/WK-17.md").read_text())
+
+        head = self.commit(child, "Add scoped output", **{"output.txt": "proposed text\n"})
+        review = reviews / "review-71.md"
+        review.write_text(f"Work: WK-17\nHead: {head}\nReceiving: parent at {baseline}\n")
+        self.assertIn("proposed text", run(parent, "git", "show", f"{head}:output.txt"))
+        advanced = self.commit(parent, "Advance receiving branch", **{"README.md": "Current\n"})
+        self.assertNotIn(advanced, review.read_text())
+        review.write_text(f"Work: WK-17\nHead: {head}\nReceiving: parent at {advanced}\n")
+        self.merge(parent, "child")
+        accepted = run(parent, "git", "rev-parse", "HEAD")
+        review.write_text(review.read_text() + f"Accepted by receiving owner at {accepted}\n")
+        run(self.main, "git", "worktree", "remove", str(child))
+        run(parent, "git", "branch", "-d", "child")
+
+        # Simulated tracker write failure leaves the work record unchanged.
+        # Resume in a fresh checkout by reading Git and the durable review.
+        self.assertIn("claimed", task.read_text())
+        resumed = self.branch("resume", "parent")
+        self.assertEqual(run(resumed, "git", "rev-parse", "HEAD"), accepted)
+        run(resumed, "git", "merge-base", "--is-ancestor", head, "parent")
+        self.assertIn(accepted, review.read_text())
+        self.assertEqual((resumed / "output.txt").read_text(), "proposed text\n")
+        accepted_record = task.read_text().replace("claimed by child", "accepted")
+        task.write_text(accepted_record + f"Review: {review.as_uri()}\n")
+        self.assertEqual(run(resumed, "git", "rev-parse", "parent"), accepted)
+        self.assertIn("Status: accepted", task.read_text())
+        self.assertEqual(run(self.main, "git", "rev-parse", "main"), baseline)
 
 
 if __name__ == "__main__":

@@ -33,3 +33,5 @@ Document the owner, consumers, supported operations, semantics, guarantees, erro
 ## Domain documentation
 
 Make purpose, boundaries, terminology, interfaces, requirements, dependencies, significant decisions and verification discoverable starting near the relevant code. Use the [documentation model](documentation-model.md) to decide what to colocate and what to link. Document only the information that needs a durable record.
+
+Use the [domain definition and interface contract structures](../templates/architecture/domain-and-interface.md) when recording boundaries or public behaviour for other sessions.

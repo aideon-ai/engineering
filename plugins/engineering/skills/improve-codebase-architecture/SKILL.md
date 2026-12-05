@@ -43,4 +43,4 @@ For an optional visual handoff, use [HTML-REPORT.md](HTML-REPORT.md) and put the
 
 Use [grill-with-docs](../grill-with-docs/SKILL.md) to work through constraints, dependencies, knowledge to hide and tests to preserve. Use [design-domains](../design-domains/SKILL.md) to compare viable seams and define a selected contract.
 
-Capture a proposal with scope, evidence and linked decisions. Suggest an ADR for a significant durable decision that would help future design work. Track implementation separately through the [work model](../../references/work-model.md).
+Capture a [proposal](../../templates/requirements/proposed-specification.md) with scope, evidence and linked decisions. Suggest an ADR for a significant durable decision that would help future design work. Track implementation separately through the [work model](../../references/work-model.md).

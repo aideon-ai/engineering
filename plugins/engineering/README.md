@@ -13,6 +13,12 @@ Select a skill by the work you need to do. In Claude Code, for example, invoke `
 
 Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose a route, or [setup](skills/setup-engineering/SKILL.md) to establish project conventions. The [product specification](PRODUCT.md) maps all 28 independently invocable skills.
 
+## Templates and repository configuration
+
+Skills link to the structures they produce or consume. Use the [work item](templates/work/work-item.md), [proposed specification](templates/requirements/proposed-specification.md), [domain and interface](templates/architecture/domain-and-interface.md), and [review and verification](templates/delivery/review-and-verification.md) structures with the repository’s existing records. See the completed [small defect](templates/examples/small-defect.md), [cross-domain delivery](templates/examples/cross-domain.md) and [domain, contract and ADR](templates/examples/domain-contract-adr.md) examples.
+
+[Repository guidance](references/principles.md#discover-repository-configuration) identifies the tracker, triage roles, Git workflow and change review, domain documentation and verification commands. Use the [setup seeds](skills/setup-engineering/SKILL.md#recommend) to fill gaps. Tracker and review services can differ.
+
 ## Design references
 
 | Reference | Open when |
@@ -21,7 +27,7 @@ Start with the [Engineering guide](skills/engineering-guide/SKILL.md) to choose 
 | [Work model](references/work-model.md) | Defining an issue, deciding how far to decompose work or recording dependencies. |
 | [Domain model](references/domain-model.md) | Allocating responsibilities, designing a contract or sizing a domain. |
 | [Documentation model](references/documentation-model.md) | Writing proposed specifications, current requirements, glossary entries or ADRs, or retrieving historical decisions. |
-| [Git lifecycle](references/git-lifecycle.md) | Establishing an execution branch, preparing a PR, integrating, accepting or closing work. |
+| [Git lifecycle](references/git-lifecycle.md) | Establishing an execution branch, preparing a change request, integrating, accepting or closing work. |
 | [Verification](references/verification.md) | Reviewing a change, verifying an outcome or deciding whether existing evidence still applies. |
 
 The [evaluation guide](https://github.com/fenrick/claude-skills/tree/main/tests/engineering) lives in the source repository.

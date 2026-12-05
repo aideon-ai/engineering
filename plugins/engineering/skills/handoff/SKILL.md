@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Use the relevant issue, decision or proposal as the durable source of progress. Record any missing material state there when authorised. Save a small portable handoff in the OS temporary directory when a file is useful for moving to another session or tool.
 
-Give the next session its goal, next action, relevant repository and revisions, and unresolved questions or blockers. For delivery, include the issue, receiving branch and PR where they exist. Name the Engineering skills relevant to that next action.
+Use the [handoff structure](../../templates/delivery/handoff-and-integration.md#session-or-workstream-handoff). Give the next session its goal, next action, relevant repository and revisions, and unresolved questions or blockers. For delivery, include the issue, receiving branch and change request where they exist. Name the Engineering skills relevant to that next action.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 

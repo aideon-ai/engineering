@@ -19,7 +19,7 @@ Skip levels that add no useful decision or boundary. A parent may have both inte
 4. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Record who can start immediately, what each blocker supplies and the safe merge order.
 5. Stop when an issue can be implemented or verified without the planning session. Group changes whose independent tracking adds no value.
 
-Integration and verification can be Tasks when separate ownership, dependencies or evidence warrant tracking. The [Git lifecycle](git-lifecycle.md) distinguishes integration changes from the parent's acceptance of child PRs.
+Integration and verification can be Tasks when separate ownership, dependencies or evidence warrant tracking. The [Git lifecycle](git-lifecycle.md) distinguishes integration changes from the parent's acceptance of child changes.
 
 ## Requirements reasoning
 
@@ -31,4 +31,16 @@ Integration and verification can be Tasks when separate ownership, dependencies 
 
 Record the intended outcome, scope, affected domains, relevant requirements or design links, dependencies, parent and acceptance criteria in proportion to the work. Identify who verifies the outcome and where when unclear. Link to a [proposed specification](documentation-model.md#proposed-specification) when the reasoning or change spans issues. A handoff is ready when another session can locate authoritative inputs, identify where it can act and determine how to demonstrate success.
 
-Use the repository's GitHub issue types, labels and triage conventions where applicable. Use parent or sub-issue relationships for decomposition and blocking relationships for dependencies, with explicit issue links if the native relationship is unavailable. Intake identifies and routes work. The project's triage conventions govern readiness and disposition.
+Use the configured work tracker and readiness conventions to resolve qualified work references. Intake identifies and routes work. Triage assesses readiness and disposition. Use the [work item template](../templates/work/work-item.md) to publish or assess a record independently of where its information is stored.
+
+## Work tracking capabilities
+
+| Capability | Required outcome | Fallback when native support is unavailable |
+| --- | --- | --- |
+| Identity | Stable, resolvable work reference | Qualified document identifier or stable path |
+| Hierarchy | Traceable parent when applicable | Explicit parent reference |
+| Dependencies | Prerequisites and their required outcomes are known | Linked prerequisites with a description of the required outcome |
+| Ownership | Current owner is identifiable | Recorded claim, release or transfer |
+| Completion | Disposition is documented and discoverable | Record state and acceptance or rejection evidence in the work document |
+
+Use native metadata where it carries the same information. A prerequisite is satisfied when the required outcome is usable. Check its disposition and supporting evidence, including when the item is closed. Claims communicate ownership. Coordinate assignments through one assignment owner per workstream. For local tracking, place authoritative records where all participating sessions can use the same shared state.

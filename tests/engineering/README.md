@@ -16,6 +16,19 @@ The ADR fixture creates and supersedes an ADR within temporary branches. It comp
 
 The opt-in test stages the local marketplace in a temporary directory, installs Engineering through Claude Code from a separate product checkout, checks that Engineering is the only non-built-in plugin, removes the staging directory and verifies the installed copy. The production marketplace continues to install from GitHub.
 
+## Exercise repository configuration
+
+Use `setup-engineering` in each disposable checkout. Inspect the proposed configuration before applying it. Compare the files before and after a second run with the same choices. Then start a fresh session with a qualified work reference and the agent entry point. Check that it can identify the acceptance criteria, receiving branch, applicable domain documentation and verification command.
+
+| Configuration | Expected behaviour |
+| --- | --- |
+| Existing GitHub project | Reuse its tracker and review conventions. A child change targets the parent branch and the issue closes only after confirmed acceptance. |
+| GitLab project | Configure the project and operations explicitly. Use native relationships when available and linked records otherwise. |
+| Local Markdown | Resolve the same shared records from separate worktrees and review a pinned Git proposal. |
+| Separate tracker and review provider | Preserve both namespaces and the existing board layout. If the tracker update is interrupted, confirm the merge and finish the disposition without a second merge. |
+
+Use the [provider evaluation](provider-evaluation.md) to distinguish hosted operations, local Git checks and configuration trials.
+
 ## Exercise the skills in fresh sessions
 
 Use a disposable product checkout. Give each session only its issue, durable links and selected skill. Choose the models outside the plugin. For a cross-model trial, record the planning model and implementation model and preserve the planner's handoff without editing it. Use local issues and PR drafts or a disposable GitHub repository if testing real merges and closure.

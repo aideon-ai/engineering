@@ -5,6 +5,6 @@ description: Plan significant delivery outcomes from a substantial specification
 
 # Plan epics
 
-1. Use the proposal and current architecture to identify delivery increments that have a measurable outcome. For each candidate, name who can use or evaluate it and what evidence would demonstrate the result.
+1. Use the [proposed specification](../../templates/requirements/proposed-specification.md) and current architecture to identify delivery increments that have a measurable outcome. For each candidate, name who can use or evaluate it and what evidence would demonstrate the result.
 2. Sequence outcomes by hard dependencies and uncertainty. Find the assumption, migration or compatibility risk with the largest effect on later work. Put the smallest verifiable increment that resolves it early. Give transition states and any required recovery an acceptance point. Skip the Epic level when a smaller item captures the outcome.
-3. Record each Epic or return issue drafts using the [work model](../../references/work-model.md). Each outcome has a definition of done, prerequisites, independently actionable work and evidence that determines whether to proceed.
+3. Use the configured work tracker when publishing. Record each [Epic](../../templates/work/work-item.md#epic) or return drafts using the [work model](../../references/work-model.md). Each outcome has a definition of done, prerequisites, independently actionable work and evidence that determines whether to proceed.

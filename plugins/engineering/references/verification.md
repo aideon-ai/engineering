@@ -9,7 +9,7 @@
 | Independent verification | Does the examined state meet the stated requirements, acceptance criteria and definition of done? | Evidence and verdict by criterion. |
 | Acceptance | Is the evidence sufficient to accept this outcome into its receiving branch or close the evidence-only issue? | The receiving owner's decision and closure record under the [Git lifecycle](git-lifecycle.md). |
 
-A fresh reviewer or verifier starts with the issue, PR or revision, named receiving branch, relevant parent criteria and affected contracts. Inspect code, existing evidence and applicable project checks. Run targeted checks where needed. Keep findings separate from proposed fixes. Route fixes to the author or into remediation work.
+A fresh reviewer or verifier starts with the work item, change request or revision, named receiving branch, relevant parent criteria and affected contracts. Inspect code, existing evidence and applicable project checks. Run targeted checks where needed. Keep findings separate from proposed fixes. Route fixes to the author or into remediation work.
 
 ## Verification scope
 
@@ -30,6 +30,6 @@ Fix broken test setup before relying on a baseline result. If the new check alre
 
 ## Evidence validity
 
-Record the examined commit, relevant receiving revision or candidate merge revision, criteria and contract versions where needed, environment, command or check link, and observed result. Be explicit about which criteria pass, fail or remain unverified. Include a repro for material failures. Use a durable PR check, PR review or issue record where possible.
+Record the examined commit, relevant receiving revision or candidate merge revision, criteria and contract versions where needed, environment, command or check link, and observed result. Be explicit about which criteria pass, fail or remain unverified. Include a repro for material failures. Use the repository’s configured check, review or work record. If there is no native evidence surface, use a durable Markdown record linked to the examined state. Use the [verification evidence structure](../templates/delivery/review-and-verification.md#verification-evidence).
 
 When the head, base, contract, requirement or relevant environment changes, determine what the change invalidates. Record why any retained evidence still applies to the new candidate. Refresh affected checks and evidence before acceptance. If applicability cannot be established, rerun the check or leave the criterion unverified.

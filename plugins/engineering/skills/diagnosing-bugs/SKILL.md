@@ -136,4 +136,4 @@ Required before declaring done:
 - [ ] For an implemented fix, the original repro and regression test pass, or the missing regression seam is documented
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] The confirmed hypothesis is recorded in the issue or PR with its supporting observation
+- [ ] The confirmed hypothesis is recorded with its supporting observation in the [defect record](../../templates/work/work-item.md#defect) or change request

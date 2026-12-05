@@ -8,12 +8,12 @@
 | Proposed specification | A structured description of an intended change against a named baseline. |
 | Decision issue | A question, the evidence used to answer it and its resolution. A [decision map](../skills/wayfinder/SKILL.md#the-map) indexes related questions and decisions. |
 | Delivery issue | The work, dependencies and conditions for accepting the change. |
-| PR | The proposed diff, review, evidence and merge trace. |
+| Change request | A reviewable proposed Git change, with findings, evidence and merge trace in the configured review record. |
 | Git history | Earlier repository states and the path to historical documents. |
 
 ## Proposed specification
 
-Keep the proposed specification in a GitHub issue or a durable development artefact linked from it. Give subsequent sessions access to the baseline repository and revision, source material or decision records, intended requirements and design changes, constraints, scope, acceptance criteria and open decisions. Include only the depth needed to plan from it. Update the durable proposal when decisions change. Move accepted content to its canonical current-state home through the applicable PR and remove obsolete development artefacts.
+Keep the proposed specification in the configured tracker or a durable development artefact discoverable by later sessions. Give subsequent sessions access to the baseline repository and revision, source material or decision records, intended requirements and design changes, constraints, scope, acceptance criteria and open decisions. Include only the depth needed to plan from it. Update the durable proposal when decisions change. Move accepted content to its canonical current-state home through the applicable change request and remove obsolete development artefacts.
 
 ## Current-state documentation
 
@@ -27,6 +27,6 @@ Start with the issue's links and the repository's guidance or documentation map.
 
 ## Architectural decisions and history
 
-Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source issues or PRs. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
+Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
 
-Choose the last revision containing the file that is reachable from retained history. Retrieve it with `git show <revision>:<path>` or a GitHub permalink. If a squash or rebase would leave the old revision outside retained history, preserve the exact revision in an agreed durable ref before removing the temporary branch. Verify reachability and file retrieval from a fresh fetch after integration and cleanup.
+Choose the last revision containing the file that is reachable from retained history. Retrieve it with `git show <revision>:<path>` or a permanent commit-and-path link on the configured host. If a squash or rebase would leave the old revision outside retained history, preserve the exact revision in an agreed durable ref before removing the temporary branch. Verify reachability and file retrieval from a fresh fetch after integration and cleanup.

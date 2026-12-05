@@ -21,7 +21,7 @@ Start with the user's situation and identify what is already settled, what preve
 | A proposed change needs acceptance | [Code review](../code-review/SKILL.md) assesses the diff. [Verify](../verify/SKILL.md) establishes evidence by criterion. [Integrate](../integrate/SKILL.md) accepts with current evidence and appropriate authority. |
 | Completed or troubled workstream | [Retro](../retro/SKILL.md) identifies improvements from actual delivery evidence. Use [writing for agents](../writing-for-agents/SKILL.md) for changes to agent-facing guidance. |
 
-Use [setup engineering](../setup-engineering/SKILL.md) when repository conventions need discovering or establishing. It is optional for a repository whose conventions are already clear.
+Use [setup engineering](../setup-engineering/SKILL.md) when repository conventions need discovering or establishing. Follow the [repository configuration guidance](../../references/principles.md#discover-repository-configuration) for the next activity. Existing clear conventions are sufficient.
 
 ## Session boundaries
 

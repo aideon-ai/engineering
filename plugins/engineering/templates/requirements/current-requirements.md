@@ -1,0 +1,36 @@
+# Current requirements
+
+Use the relevant structure in the repository's current documentation. Include scenarios, exceptions and dependencies when they affect observable behaviour. Add worked examples when they make a rule easier to apply.
+
+## Functional requirement
+
+```markdown
+### <requirement ID> · <behaviour>
+<Actor or system obligation, trigger or context, and observable expected behaviour>
+<Applicable rules, exceptions and behaviour to preserve>
+<Acceptance criteria or link>
+```
+
+Identity, expected behaviour and acceptance criteria are essential. Trigger, rules and exceptions are conditional.
+
+## User story
+
+```markdown
+### <requirement ID> · <user outcome>
+As <actor>, I need <capability in its operating context> so that <benefit>.
+
+**Acceptance** <observable criteria or link>
+```
+
+Identity, actor, capability, benefit and acceptance are essential. Add behavioural scenarios when a reader would otherwise have to infer the result.
+
+## Quality requirement
+
+```markdown
+### <requirement ID> · <quality objective>
+**Measure and threshold** <metric, units and agreed threshold>
+**Operating conditions** <load, environment, observation window or population>
+**Verification** <measurement method or check link>
+```
+
+These fields are essential for an agreed measurable requirement. Keep unsettled thresholds in the proposal with the decision owner.

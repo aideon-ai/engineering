@@ -10,7 +10,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 1. Use [writing-for-agents](../writing-for-agents/SKILL.md) for proposed changes to agent-facing guidance.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. For a workstream, read relevant issues, review findings, revision-linked checks and remediation. If the user supplies no scope, use the current session. Separate observed failures from hypotheses about their cause.
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. For a workstream, use the configured records to read work items, review findings, revision-linked checks and remediation. If the user supplies no scope, use the current session. Separate observed failures from hypotheses about their cause.
 
 3. Look for candidates for improvement in these categories.
 

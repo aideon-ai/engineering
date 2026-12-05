@@ -6,11 +6,11 @@ Put implementation behind explicit [domain boundaries](domain-model.md). Plan on
 
 ## Work from records
 
-Use the [documentation model](documentation-model.md) to locate the authoritative record for each fact. Link to that record from issues, PRs and other documents. Carry current code, tests and documentation together when their behaviour or constraints change.
+Use the [documentation model](documentation-model.md) to locate the authoritative record for each fact. Link to that record from work items, change requests and other documents. Carry current code, tests and documentation together when their behaviour or constraints change.
 
 ## Match the process to the change
 
-Use the smallest set of activities that makes the work understandable, executable and verifiable. Start at any applicable skill. Use the [engineering guide](../skills/engineering-guide/SKILL.md) for example routes and session boundaries. Use existing project tools, native Git and GitHub.
+Use the smallest set of activities that makes the work understandable, executable and verifiable. Start at any applicable skill. Use the [engineering guide](../skills/engineering-guide/SKILL.md) for example routes and session boundaries. Use native Git and the repository’s configured work tracking, review and verification tools.
 
 ## Assign responsibilities
 
@@ -23,3 +23,17 @@ Use the smallest set of activities that makes the work understandable, executabl
 | Receiving owner | Accept the proposed outcome, merge where applicable and confirm closure. |
 
 Use a fresh session or reviewer for independent assurance. Review and verification can share a session proportionate to the risk and scope. Apply repository rules for approval and merge authority. The [Git lifecycle](git-lifecycle.md) and [verification rules](verification.md) describe the handoffs.
+
+## Discover repository configuration
+
+Start at the repository’s agent entry point or existing project conventions. Open only the guidance needed now.
+
+| Guidance | Use it to |
+| --- | --- |
+| Work tracker | Locate or update work, decisions, relationships and ownership. |
+| Triage roles | Interpret or record readiness and disposition. |
+| Git workflow | Select refs and worktrees, submit or review changes, and confirm merges. |
+| Domain documentation | Locate requirements, contracts, glossaries and decisions. |
+| Verification | Find applicable checks, prerequisites and durable evidence. |
+
+Equivalent existing conventions are sufficient. Resolve only missing information that affects the current action. Use [setup](../skills/setup-engineering/SKILL.md) when establishing or revising repository conventions.

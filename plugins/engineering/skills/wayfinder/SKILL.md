@@ -8,23 +8,25 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog: the
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. Use a map when the decisions depend on one another and span sessions.
 
+Use the repository’s tracker guidance to resolve work references, relationships and ownership. Consult domain documentation guidance when the questions depend on current architecture or behaviour.
+
 ## Decide before planning delivery
 
 A map holds decision work. A decision can constrain or invalidate a proposal before there are any Epics, Features, Stories or Tasks. Keep questions and their evidence in the decision records. When the route is clear, give [specify](../specify/SKILL.md) the linked resolutions, relevant baseline, constraints and any uncertainty the delivery work can carry safely.
 
 ## Refer by name
 
-Every map and ticket is an issue, so it has a **name**: its title. In everything the human reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
+Every map and ticket has a **name** taken from its title. In narration and the map's Decisions so far, use the title as the link text so readers can distinguish related decisions. Preserve stable identifiers in links or native relationships.
 
 ## The Map
 
-The map is a GitHub issue. Its children are decision issues. Use the repository’s wayfinding conventions for labels and relationships. When none exist, use descriptive titles, native sub-issues and blocking relationships where available, and explicit links otherwise.
+Store the map and its decision records in the configured tracker. Use the repository’s wayfinding conventions for labels and relationships. When none exist, use descriptive titles, native sub-issues and blocking relationships where available, and explicit links otherwise.
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
 ### The map body
 
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are open child issues, found by query.
+Read this overview once per session. Discover open tickets through native child relationships or an explicit index when the tracker has no child query. The destination and the way to discover decision records are essential. Notes, decision summaries, fog and exclusions belong in the map when they help a later session.
 
 ```markdown
 ## Destination
@@ -52,7 +54,7 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 ### Tickets
 
-Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question, sized to one focused session:
+Each ticket is a **child decision record** of the map with a stable tracker or document identifier. The map relationship and focused question are essential. Record prerequisite outcomes and ownership when applicable. A resolved decision needs an answer, its source or evidence, and its disposition.
 
 ```markdown
 ## Question
@@ -62,7 +64,7 @@ Each ticket is a **child issue** of the map; the tracker's issue id is its ident
 
 Record the activity (research, prototype, grilling or prerequisite) using the repository's convention. Keep delivery readiness labels for delivery work. Use [to-questionnaire](../to-questionnaire/SKILL.md) when a stakeholder needs a document they can answer asynchronously.
 
-A session claims a ticket using the tracker convention before resolving it. Check existing ownership and re-read the issue before claiming. If sessions share a GitHub identity, record a short work or session reference. A claim communicates intent and does not provide atomic locking.
+A session claims a ticket using the tracker convention before resolving it. Check existing ownership and re-read the issue before claiming. If sessions share a tracker identity, record a short work or session reference. A claim communicates intent and does not provide atomic locking.
 
 A question is unblocked when the required upstream answers are usable. A closed issue can represent a scope exclusion or an invalidated answer. Use native blocking links where available. The **frontier** is the set of open, unblocked, unclaimed questions.
 
@@ -109,13 +111,13 @@ User invokes with a loose idea.
 1. **Name the destination.** Use [grill-with-docs](../grill-with-docs/SKILL.md) to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
 3. **Create the map** using the repository’s conventions: Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
+4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: unresolved placeholders can point to the wrong record. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
 5. Hand unblocked research to a fresh session where useful and authorised, or record that it is available. Link findings from the relevant question.
 6. Return the map and the questions that can be resolved now.
 
 ### Work through the map
 
-User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
+User invokes with a map (qualified tracker or document reference). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
 2. Choose the ticket. If the user named one, inspect its state, ownership and blockers first. Otherwise take the first frontier ticket in order. Surface a missing prerequisite or active claim before starting. **Claim it** using the convention above before starting assigned work. In a read-only session, report the proposed claim with the resolution handoff.

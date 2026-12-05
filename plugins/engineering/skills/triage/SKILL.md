@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
+description: Move issues and external change requests through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Move issues on the project issue tracker through a small state machine of triage roles.
 
-If this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
+If this repo treats external change requests as a request surface (see the issue-tracker config), triage covers them too. Use the same roles and state transitions. Resolve work and review identifiers using their configured namespaces. Some providers can assign the same number to both.
 
-Read the repository tracker and triage conventions. Prepare changes for review when publication is outside the authorised scope. Use the [agent brief](AGENT-BRIEF.md) for handoffs.
+Read the repository tracker and triage conventions. Read the Git workflow when assessing a change request. Prepare changes for review when publication is outside the authorised scope. Use the [agent brief](AGENT-BRIEF.md) for handoffs.
 
 ## Roles
 
@@ -27,11 +27,11 @@ Five **state** roles:
 - `ready-for-human`: needs human implementation
 - `wontfix`: will not be actioned
 
-For a PR, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means the next action needs a human. Accepted PRs follow [integrate](../integrate/SKILL.md#accept-a-pr).
+For a change request, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means the next action needs a human. Accepted change requests follow [integrate](../integrate/SKILL.md#accept-a-change-request).
 
 Apply one disposition state. Record the category using existing issue types or labels when available. Category is independent of the [delivery level](../../references/work-model.md#delivery-levels). If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. Use [setup-engineering](../setup-engineering/SKILL.md) if the project needs conventions.
+These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If the mapping is missing, resolve the relevant readiness value before writing.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
 
@@ -40,8 +40,8 @@ State transitions: an unlabeled issue normally goes to `needs-triage` first; fro
 The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
 
 - "Show me anything that needs my attention"
-- "Let's look at #42" (issue or PR)
-- "Move #42 to ready-for-agent"
+- "Let's look at the linked request" (work item or change request)
+- "Move this item to ready-for-agent"
 - "What's ready for agents to pick up?"
 
 ## Show what needs attention
@@ -52,17 +52,17 @@ Query the issue tracker and present three buckets, oldest first:
 2. **`needs-triage`**: evaluation in progress.
 3. **`needs-info` with reporter activity since the last triage notes**: needs re-evaluation.
 
-When PRs are in scope, include external PRs in these buckets and tag each line `[PR]` or `[issue]`. Discovery surfaces only *external* PRs (the tracker config defines who counts as external), so a collaborator's in-flight PR is not triage work. This filter is discovery-only; an explicitly named PR is always triaged regardless of author.
+When change requests are in scope, include external change requests in these buckets and tag each line `[change request]` or `[issue]`. Discovery surfaces only *external* change requests (the tracker config defines who counts as external), so a collaborator's in-flight change request is not triage work. This filter is discovery-only; an explicitly named change request is always triaged regardless of author.
 
 Show counts and a one-line summary per item. Let the maintainer pick.
 
-## Triage a specific issue or PR
+## Triage a specific issue or change request
 
-1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. [Find the applicable domain glossary and ADRs](../../references/documentation-model.md#discover-domain-documentation). Run two checks against the codebase: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. Check for duplicate open issues and link the canonical request. (b) **prior disposition**: search closed issues and relevant decisions by behaviour and domain terms. Surface matching decisions and any changed conditions.
+1. **Gather context.** Read the full issue or change request (body, comments, labels, author, dates; for a change request, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. [Find the applicable domain glossary and ADRs](../../references/documentation-model.md#discover-domain-documentation). Run two checks against the codebase: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. Check for duplicate open issues and link the canonical request. (b) **prior disposition**: search closed issues and relevant decisions by behaviour and domain terms. Surface matching decisions and any changed conditions.
 
 2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
 
-3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, inspect the diff and verify the claimed behaviour against its declared base using an isolated checkout where execution is appropriate. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
+3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a change request, inspect the diff and verify the claimed behaviour against its declared base using an isolated checkout where execution is appropriate. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
 
 4. **Grill (if needed).** If the request needs fleshing out, use [grill-with-docs](../grill-with-docs/SKILL.md) to clarify it one question at a time. Capture the agreed intent and proposed terminology in the issue or linked proposal.
 
@@ -97,4 +97,4 @@ Capture everything resolved during grilling under "established so far" so the wo
 
 ## Resuming a previous session
 
-If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
+If prior triage notes exist on the issue or change request, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
