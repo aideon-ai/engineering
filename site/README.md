@@ -1,6 +1,6 @@
 # Documentation site
 
-The site uses Astro Starlight and publishes under `/engineering/` on GitHub Pages. The marketplace manifest in the checked-out revision determines the installation commands. The catalogue uses the canonical skill map and separate human-facing descriptions.
+The site uses Astro Starlight and targets `/engineering/` on GitHub Pages. The marketplace manifest in the checked-out revision determines the installation commands. The catalogue uses the canonical skill map and separate human-facing descriptions.
 
 ## Build and test
 

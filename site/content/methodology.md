@@ -1,6 +1,6 @@
 # Methodology
 
-Engineering uses domain boundaries and persistent work records so each session can work from a defined scope and a known repository state.
+Engineering uses domain boundaries and persistent work records, so each session can work from a defined scope and a known repository state.
 
 - [Architecture and requirements](/methodology/architecture-and-requirements/) explains domain responsibilities, contracts and current-state documentation.
 - [Planning and parallel delivery](/methodology/parallel-delivery/) explains work items, concurrent execution and receiving branches.
