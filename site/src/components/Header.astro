@@ -1,45 +1,49 @@
 ---
-import DefaultHeader from '@astrojs/starlight/components/Header.astro';
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import Search from './Search.astro';
 
-const isHome = Astro.locals.starlightRoute.entry.id === '';
+const current = Astro.locals.starlightRoute.entry.id;
 const links = [
+  ['Overview', ''],
   ['Workflows', 'workflows/'],
   ['Methodology', 'methodology/'],
-  ['Skills', 'skills/'],
+  ['Reference', 'reference/'],
   ['Evaluation', 'evaluation/'],
+  ['Get started', 'getting-started/'],
 ];
 const base = import.meta.env.BASE_URL;
+const destinations = links.map(([label, route]) => {
+  const page = route.replace(/\/$/, '');
+  const inReference = /^(plugins|skills|templates)(\/|$)/.test(current);
+  const inSection = (route && current.startsWith(route)) || (page === 'reference' && inReference);
+  return { label, href: base + route, active: current === page ? 'page' : inSection ? 'location' : undefined };
+});
 ---
 
-{isHome ? (
-  <div class="home-header">
-    <SiteTitle />
-    <nav aria-label="Main" class="home-nav">
-      {links.map(([label, route]) => <a href={base + route}>{label}</a>)}
-    </nav>
-    <div class="home-tools">
-      <Search />
-      <div class="home-social"><SocialIcons /></div>
-      <div class="home-theme"><ThemeSelect /></div>
-    </div>
-    <details class="home-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Main">
-        {links.map(([label, route]) => <a href={base + route}>{label}</a>)}
-        <a href={base + 'getting-started/'}>Getting started</a>
-        <a href="https://github.com/aideon-ai/engineering">GitHub</a>
-        <ThemeSelect />
-      </nav>
-    </details>
+<div class="site-header">
+  <SiteTitle />
+  <nav aria-label="Main" class="site-nav">
+    {destinations.map(({ label, href, active }) => <a href={href} aria-current={active}>{label}</a>)}
+  </nav>
+  <div class="site-tools">
+    <Search />
+    <div class="site-social"><SocialIcons /></div>
+    <div class="site-theme"><ThemeSelect /></div>
   </div>
-) : <DefaultHeader />}
+  <details class="site-menu">
+    <summary>Site menu</summary>
+    <nav aria-label="Main">
+      {destinations.map(({ label, href, active }) => <a href={href} aria-current={active}>{label}</a>)}
+      <a href="https://github.com/aideon-ai/engineering">GitHub</a>
+      <ThemeSelect />
+    </nav>
+  </details>
+</div>
 
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.home-menu');
+  const menu = document.querySelector<HTMLDetailsElement>('.site-menu');
   menu?.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !menu.open) return;
     menu.open = false;
@@ -48,54 +52,59 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <style>
-  .home-header,
-  .home-nav,
-  .home-tools {
+  .site-header,
+  .site-nav,
+  .site-tools {
     display: flex;
     align-items: center;
     gap: clamp(.75rem, 2vw, 1.75rem);
   }
-  .home-header {
+  .site-header {
     height: 100%;
     max-width: 82rem;
     margin-inline: auto;
   }
-  .home-tools { margin-inline-start: auto; }
-  .home-tools :global(site-search) { --sl-search-cancel-width: auto; }
-  .home-tools :global(button[data-open-modal]) { width: auto; }
-  .home-header a { text-decoration: none; }
-  .home-nav a,
-  .home-menu nav a {
+  .site-tools { margin-inline-start: auto; }
+  .site-nav { gap: clamp(.75rem, 1.45vw, 1.4rem); white-space: nowrap; }
+  .site-tools :global(site-search) { --sl-search-cancel-width: auto; }
+  .site-tools :global(button[data-open-modal]) { width: auto; }
+  .site-header a { text-decoration: none; }
+  .site-nav a,
+  .site-menu nav a {
     color: var(--sl-color-white);
     font-weight: 500;
   }
-  .home-nav a:hover,
-  .home-menu nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
-  .home-menu { display: none; }
-  .home-menu summary {
+  .site-nav a:hover,
+  .site-menu nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .site-nav [aria-current],
+  .site-menu [aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+  .site-menu { display: none; }
+  .site-menu summary {
     cursor: pointer;
     padding: .45rem .55rem;
     border: 1px solid var(--sl-color-gray-3);
     border-radius: .3rem;
     white-space: nowrap;
   }
-  .home-menu nav {
+  .site-menu nav {
     position: absolute;
     inset: var(--sl-nav-height) 0 auto;
     background: var(--sl-color-bg-nav);
     border-bottom: 1px solid var(--sl-color-gray-5);
     padding: .75rem var(--sl-nav-pad-x);
+    max-height: calc(100dvh - var(--sl-nav-height));
+    overflow: auto;
   }
-  .home-menu nav a { display: block; padding: .55rem 0; }
-  .home-menu nav :global(starlight-theme-select) {
+  .site-menu nav a { display: block; padding: .55rem 0; }
+  .site-menu nav :global(starlight-theme-select) {
     display: block;
     width: fit-content;
     margin-block: .5rem;
   }
-  @media (max-width: 65rem) {
-    .home-nav, .home-social, .home-theme { display: none; }
-    .home-menu { display: block; }
-    .home-header { gap: .45rem; }
-    .home-header :global(.site-title) { font-size: clamp(.98rem, 4vw, 1.4rem); }
+  @media (max-width: 74rem) {
+    .site-nav, .site-social, .site-theme { display: none; }
+    .site-menu { display: block; }
+    .site-header { gap: .45rem; }
+    .site-header :global(.site-title) { font-size: clamp(.98rem, 4vw, 1.4rem); }
   }
 </style>

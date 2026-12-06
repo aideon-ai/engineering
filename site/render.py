@@ -14,6 +14,10 @@ REPO = "https://github.com/aideon-ai/engineering/blob/main"
 MAP = json.loads((ROOT / "skills.json").read_text())
 MARKETPLACE = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
 AVAILABLE = {entry["name"] for entry in MARKETPLACE["plugins"]}
+CLAUDE_INSTALL = (
+    "```sh\nclaude plugin marketplace add aideon-ai/engineering\n"
+    "claude plugin install engineering@aideon-engineering\n```"
+)
 LINK_OR_CODE = re.compile(r"^(`{3,}|~{3,}).*?^\1[ \t]*$|``?[^`\n]+``?|(?<=\]\()([^()\s]+)", re.M | re.S)
 
 
@@ -48,7 +52,7 @@ def rewrite(source, body, routes):
             return BASE + href
         path = (source.parent / target).resolve()
         if path == PLUGIN / "README.md" and fragment == "install":
-            return url("plugins") + "#complete-installation"
+            return url("getting-started") + "#claude-code"
         if path in routes:
             return url(routes[path]) + marker + fragment
         if not path.is_relative_to(ROOT) or not path.exists():
@@ -73,42 +77,17 @@ def catalogue():
     if rows.keys() != expected:
         raise ValueError(f"Skill guidance differs from map: {rows.keys() ^ expected}")
     index = ["Select an activity to see its inputs, outputs and installation command."]
-    packages = [f"The marketplace currently lists version `{MARKETPLACE['metadata']['version']}`.",
-                "## Complete installation",
-                "```sh\nclaude plugin marketplace add aideon-ai/engineering\n"
-                "claude plugin install engineering@aideon-engineering\n```"]
+    packages = [
+        f"The marketplace currently lists version `{MARKETPLACE['metadata']['version']}`.",
+        "## Complete installation",
+        f"[Install the complete collection]({url('getting-started')}#claude-code) "
+        "or use the commands below to install selected plugins.",
+    ]
     bundled = AVAILABLE != {"engineering"}
-    if not bundled:
-        packages.append("The current release installs all skills in one plugin. The groups below organise the skill catalogue.")
-        packages.append("On another agent host, use the complete Engineering package. "
-                        "Keep the skill and its linked files together.")
-    else:
-        packages.append("Install an individual plugin after adding the marketplace, or install the complete bundle. "
-                        f"Use the [command migration map]({REPO}/docs/command-migration.md) after upgrading from 0.5.0.")
-        packages.append("On another agent host, use the specialist package that contains the skill. "
-                        "Keep the skill and its linked files together. The complete bundle lists dependencies.")
-    packages.extend([
-        "## Installation by agent host",
-        "Claude Code reads the marketplace from GitHub. Run the commands above to install from the repository. "
-        "Claude Code manages updates. Release tags identify historical versions.",
-    ])
     if bundled:
-        packages.extend([
-            "### Codex and OpenCode",
-            "Clone the Engineering repository outside your product checkout. From the product root, "
-            "link the skill directory to its location in the clone. For example, with the clone at "
-            "`/absolute/path/to/engineering`, run:",
-            "```sh\nmkdir -p .agents/skills\n"
-            "ln -s /absolute/path/to/engineering/dist/plugins/engineering-assurance/skills/verify .agents/skills/verify\n```",
-            "Codex 0.173.0 and OpenCode 1.19.6 discovered the linked verify skill in a local trial. "
-            "All six linked files opened. The trial covered discovery and file access. "
-            "Run `git pull --ff-only` in the Engineering clone to update it.",
-            "### The skills.sh installer",
-            "The repository contains canonical and packaged skill directories. In a local trial, "
-            "skills.sh 1.10.1 listed 28 distinct names. It copied the verify skill for Codex and OpenCode "
-            "but omitted all six linked files. Use the linked checkout above for this skill.",
-        ])
-    packages.append(f"After installation, [configure the repository]({url('getting-started')}).")
+        packages.append(f"After upgrading from 0.5.0, see the [command migration map]({REPO}/docs/command-migration.md).")
+    else:
+        packages.append("The current release installs all skills in one plugin. The groups below organise the skill catalogue.")
     for package, group in MAP.items():
         provider = package if package in AVAILABLE else "engineering"
         pairs = [(skill, link(title_of(skill), f"skills/{skill}")) for skill in group["skills"]]
@@ -131,7 +110,7 @@ def catalogue():
                 f"{use}\n\n## When to skip\n\n{skip}\n\n"
                 f"## Inputs\n\n{inputs}\n\n## Outputs\n\n{outputs}\n\n"
                 f"## Run the skill\n\n"
-                f"[Add the marketplace]({url('plugins')}#complete-installation) before installing the plugin.\n\n"
+                f"[Add the marketplace]({url('getting-started')}#claude-code) before installing the plugin.\n\n"
                 f"```sh\nclaude plugin install {provider}@aideon-engineering\n```\n\n"
                 f"Run `/{provider}:{skill}` in Claude Code.\n\n"
                 f"{source_links}\n\n"
@@ -140,7 +119,28 @@ def catalogue():
             )
             write(f"skills/{skill}", title_of(skill), body)
     write("skills", "Skill catalogue", "\n\n".join(index))
-    write("plugins", "Plugins and installation", "\n\n".join(packages))
+    write("plugins", "Plugins", "\n\n".join(packages))
+
+
+def adoption_commands(body):
+    bundled = AVAILABLE != {"engineering"}
+    skill = ("dist/plugins/engineering-assurance" if bundled else "plugins/engineering") + "/skills/verify"
+    linked = (
+        "```sh\ngit clone https://github.com/aideon-ai/engineering.git\n```\n\n"
+        "```sh\nmkdir -p .agents/skills\n"
+        f'ln -s "$(cd ../engineering && pwd)/{skill}" .agents/skills/verify\n```'
+    )
+    evidence = (
+        "In a local trial, Codex 0.173.0 and OpenCode 1.19.6 discovered the linked packaged "
+        "skill and opened all six supporting files. The trial covered discovery and file access. "
+        "The skills.sh 1.10.1 installer omitted those files when copying the skill."
+        if bundled else
+        "These commands use the complete Engineering package. The recorded cross-harness "
+        "discovery trial used the later specialist layout."
+    )
+    return (body.replace("<!-- claude-install -->", CLAUDE_INSTALL)
+            .replace("<!-- linked-install -->", linked)
+            .replace("<!-- compatibility -->", evidence))
 
 
 def main():
@@ -151,8 +151,6 @@ def main():
         SITE / "content/home.md": "",
         **{page: str(page.relative_to(SITE / "content").with_suffix(""))
            for page in (SITE / "content").rglob("*.md") if page.name != "home.md"},
-        docs / "getting-started.md": "getting-started",
-        docs / "choosing-a-workflow.md": "workflows",
         docs / "examples.md": "workflows/examples",
         **{docs / f"{name}.md": f"methodology/{name}" for name in
            ("architecture-and-requirements", "parallel-delivery", "quality-and-acceptance")},
@@ -162,22 +160,20 @@ def main():
     }
     for page, route in routes.items():
         title, body = read(page)
-        page_links = routes
+        body = rewrite(page, body, {
+            **routes,
+            docs / "getting-started.md": "getting-started",
+            docs / "choosing-a-workflow.md": "workflows",
+        })
         if route == "getting-started":
-            page_links = {**routes, PLUGIN / "skills/setup-engineering/SKILL.md": "skills/setup-engineering"}
-        body = rewrite(page, body, page_links)
-        if route == "workflows":
-            body += "\n\n## Worked routes\n"
-            for path in sorted((SITE / "content/workflows").glob("*.md")):
-                text, _ = read(path)
-                body += f"\n- {link(text, routes[path])}"
+            body = adoption_commands(body)
         if route == "":
             tagline, body = body.strip().split("\n\n", 1)
             write(route, title, body, template="splash", hero={
                 "tagline": tagline,
                 "actions": [
-                    {"text": "Install Engineering", "link": url("plugins"), "variant": "primary"},
-                    {"text": "Choose a workflow", "link": url("workflows"), "variant": "secondary"},
+                    {"text": "Get started", "link": url("getting-started"), "variant": "primary"},
+                    {"text": "Explore the approach", "link": url("") + "#from-uncertainty-to-accepted-software", "variant": "secondary"},
                 ],
             })
         else:

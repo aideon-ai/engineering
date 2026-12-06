@@ -1,14 +1,35 @@
-# Deliver one change across independent AI sessions
+# Engineering for AI-assisted software development
 
-For engineers and technical leads, the difficult part of parallel work is keeping separate changes compatible. Aideon Engineering gives each session a bounded task, a shared contract and a way to check the combined result.
+Turn uncertain ideas into well-defined changes. Give each agent session the context it needs, then verify the result before accepting it.
 
-## Recovering a decision across sessions
+## Keep engineering decisions available across sessions
 
-A second session picks up a half-finished feature. Its tests pass, but it assumes a different retry policy from the first session. Someone must now recover the decision and reconcile the code.
+- **Lost context.** A new session reconstructs decisions from earlier conversations.
+- **Unclear intent.** Agents fill the same gap in a requirement with different assumptions.
+- **Overlapping changes.** Separate tasks can still touch the same interface or shared files.
+- **Incomplete evidence.** Passing tests for each part can leave the combined behaviour unverified.
 
-Keep the agreed behaviour and interface in the repository. Assign each session a domain and identify who owns shared files. The next engineer can see what has been decided, which changes can proceed together and what evidence the reviewer needs. [How Engineering organises work](/methodology/)
+## From uncertainty to accepted software
 
-## One retry policy across two domains
+- **Explore and design.** Resolve open questions, define expected behaviour and agree on contracts.
+- **Plan and build.** Define work a session can complete and test within its scope.
+- **Review and verify.** Assess the change and gather evidence for the agreed outcomes.
+- **Integrate and improve.** Accept the change and retain decisions that matter to future work.
+
+Use the activities your change needs. A small defect may need diagnosis, a regression test and a review. A contract migration can warrant separate design, coding and verification sessions.
+
+## Find a workflow
+
+- [Shape an idea](/workflows/shape-an-idea/) when the behaviour or constraints are still uncertain.
+- [Build a feature](/workflows/build-a-feature/) when you have a defined capability to deliver.
+- [Fix a defect](/workflows/fix-a-defect/) when existing behaviour differs from what you expect.
+- [Migrate a system](/workflows/migrate-a-system/) when providers and consumers must change at different times.
+
+[See all workflows](/workflows/)
+
+## See Engineering in practice
+
+This example follows one retry policy across two domains.
 
 <ol class="delivery-example">
 <li><strong>Agree on the contract.</strong> Retry a temporary outage. Reject an invalid request. A retry must produce only one receipt.</li>
@@ -16,16 +37,12 @@ Keep the agreed behaviour and interface in the repository. Assign each session a
 <li><strong>Verify the outcome.</strong> Interrupt processing after the service writes the receipt. Retry the job and check that exactly one receipt exists.</li>
 </ol>
 
-The receiving engineer checks the receipt count before merging. Passing the queue and receipt tests separately would leave the retry case open. [Follow the feature workflow](/workflows/build-a-feature/)
+[Follow the feature workflow](/workflows/build-a-feature/)
 
-## Evidence from delivery trials
+In local trials, independent sessions adapted to a changed contract and a fresh session recovered progress from Git and simulated tracker records. [Review the evidence, cost comparisons and limitations](/evaluation/).
 
-In a concurrent development trial, two sessions adapted to a changed contract within their packages. A fresh session recovered their progress from Git and simulated tracker records. A separate migration exercise withheld approval to retire a contract until a simulated external consumer could use its replacement. [Read the evaluation evidence](/evaluation/)
+## Start with your existing repository
 
-Planning once may spare later sessions from repeating the investigation. A lead can use a stronger model to settle the contract and a lower-cost model for bounded coding work. In one paired trial, Engineering used fewer model tokens during coding but cost more overall. Neither workflow completed feature acceptance in that comparison. Count planning, coding, coordination, review and rework when assessing cost per accepted change.
+Keep your coding agent, work tracker and review process. Install the complete collection or choose a specialist plugin. Try a small change first and check whether another session can continue from the work and evidence you record.
 
-## Try it on an existing change
-
-[Fix a defect](/workflows/fix-a-defect/) when you can reproduce the failure. [Shape an idea](/workflows/shape-an-idea/) while the team considers alternative behaviours. [Migrate a system](/workflows/migrate-a-system/) when callers and providers must change at different times.
-
-Use your existing repository, tracker and review process. Start with one change and give a fresh session the work item. Check whether it can find the decisions, make its change and return evidence another engineer can use. [Configure your repository](/getting-started/) or [browse the skills](/skills/).
+[Get started with Engineering](/getting-started/) or [browse the reference](/reference/).

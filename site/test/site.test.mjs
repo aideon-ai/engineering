@@ -86,7 +86,7 @@ test('the catalogue and commands agree with the marketplace', async () => {
       await page.goto(origin + base + `skills/${skill}/`);
       assert.equal(await page.getByText(`/${installed}:${skill}`, { exact: true }).count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Add the marketplace' }).getAttribute('href'),
-        base + 'plugins/#complete-installation');
+        base + 'getting-started/#claude-code');
       const packaged = page.getByRole('link', { name: 'Packaged agent instructions' });
       if (installed === plugin) {
         assert.ok((await packaged.getAttribute('href')).endsWith(`/dist/plugins/${plugin}/skills/${skill}/SKILL.md`));
@@ -101,25 +101,58 @@ test('the catalogue and commands agree with the marketplace', async () => {
   await page.close();
 });
 
-test('the homepage leads to installation and setup for the current package layout', async () => {
+test('visitors can adopt Engineering, evaluate it or find a workflow from the homepage', async () => {
   const marketplace = await loadJSON('../../.claude-plugin/marketplace.json');
-  const modular = marketplace.plugins.length > 1;
-  const page = await browser.newPage();
+  const skillPath = marketplace.plugins.length > 1
+    ? 'dist/plugins/engineering-assurance/skills/verify' : 'plugins/engineering/skills/verify';
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(origin + base);
-  assert.equal(await page.locator('.delivery-example li').count(), 3);
-  assert.equal(await page.getByRole('link', { name: 'Choose a workflow', exact: true }).getAttribute('href'),
-    base + 'workflows/');
-  await page.getByRole('link', { name: 'Install Engineering', exact: true }).click();
-  const guidance = modular ? 'use the specialist package' : 'use the complete Engineering package';
-  assert.equal(await page.getByText(guidance, { exact: false }).count(), 1);
-  await page.getByRole('link', { name: 'configure the repository' }).click();
+  const main = page.getByRole('main');
+  assert.equal(await main.locator('.delivery-example li').count(), 3);
+  assert.equal(await main.getByRole('link', { name: 'Explore the approach' }).getAttribute('href'),
+    base + '#from-uncertainty-to-accepted-software');
+  await main.getByRole('link', { name: 'See all workflows' }).click();
+  assert.equal(new URL(page.url()).pathname, base + 'workflows/');
+  const routes = ['fix-a-defect', 'build-a-feature', 'shape-an-idea', 'migrate-a-system',
+    'improve-an-existing-architecture', 'review-an-existing-change',
+    'coordinate-multiple-agent-sessions', 'resume-interrupted-work'];
+  for (const route of routes) {
+    const href = base + 'workflows/' + route + '/';
+    assert.equal(await main.locator(`.sl-markdown-content a[href="${href}"]`).count(), 1);
+    await page.goto(origin + href);
+    for (const name of ['When to use it', 'What you need', 'Workflow', 'Session boundaries',
+      'Information produced', 'Completion', 'Worked example', 'Related skills']) {
+      assert.equal(await main.getByRole('heading', { name, exact: true }).count(), 1, route);
+    }
+    await page.goBack();
+  }
+
+  const nav = page.getByRole('banner').getByRole('navigation', { name: 'Main', exact: true });
+  assert.deepEqual(await nav.getByRole('link').allTextContents(),
+    ['Overview', 'Workflows', 'Methodology', 'Reference', 'Evaluation', 'Get started']);
+  await nav.getByRole('link', { name: 'Evaluation' }).click();
+  assert.equal(new URL(page.url()).pathname, base + 'evaluation/');
+  await nav.getByRole('link', { name: 'Overview' }).click();
+  await main.getByRole('link', { name: 'Get started', exact: true }).click();
   assert.equal(new URL(page.url()).pathname, base + 'getting-started/');
-  assert.equal(await page.getByRole('link', { name: 'setup-engineering' }).getAttribute('href'),
+  for (const harness of ['Claude Code', 'Codex', 'OpenCode', 'Other coding agents']) {
+    assert.equal(await main.getByRole('link', { name: harness, exact: true }).count(), 1);
+  }
+  assert.match(await main.locator('pre').first().innerText(), /claude plugin install engineering@aideon-engineering/);
+  const copy = main.getByRole('button', { name: /copy/i }).first();
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await copy.click();
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()),
+    /claude plugin marketplace add aideon-ai\/engineering/);
+  assert.ok((await main.locator('pre').last().innerText()).includes(skillPath));
+  assert.equal(await main.getByRole('link', { name: 'setup-engineering' }).getAttribute('href'),
     base + 'skills/setup-engineering/');
+  await main.getByRole('link', { name: 'Follow the defect workflow' }).click();
+  assert.equal(new URL(page.url()).pathname, base + 'workflows/fix-a-defect/');
   await page.close();
 });
 
-test('the homepage menu is usable on desktop and by keyboard on mobile', async () => {
+test('site navigation is usable on desktop and by keyboard on mobile', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(origin + base);
   const navigation = page.getByRole('navigation', { name: 'Main', exact: true });
@@ -130,7 +163,7 @@ test('the homepage menu is usable on desktop and by keyboard on mobile', async (
   }));
 
   await page.setViewportSize({ width: 320, height: 800 });
-  const menu = page.locator('summary').filter({ hasText: /^Menu$/ });
+  const menu = page.locator('summary').filter({ hasText: /^Site menu$/ });
   assert.equal(await navigation.count(), 0);
   await menu.focus();
   await page.keyboard.press('Enter');
@@ -143,6 +176,13 @@ test('the homepage menu is usable on desktop and by keyboard on mobile', async (
   await page.keyboard.press('Enter');
   await methodology.click();
   assert.equal(new URL(page.url()).pathname, base + 'methodology/');
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await navigation.getByRole('link', { name: 'Get started' }).isVisible(), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.sl-menu-button').isVisible(), true);
+  await page.locator('.sl-menu-button').click();
+  assert.equal(await page.locator('#starlight__sidebar').evaluate((element) => element.matches(':popover-open')), true);
   await page.close();
 });
 
@@ -165,7 +205,7 @@ test('Pagefind finds skills and workflows under the Pages base path', async () =
 test('representative pages meet automated accessibility checks', async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
-  for (const [route, width] of [['', 1280], ['', 320], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390]]) {
+  for (const [route, width] of [['', 1280], ['', 320], ['getting-started/', 320], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: width < 500 ? 'dark' : 'light' });
     await page.goto(origin + base + route);
