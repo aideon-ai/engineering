@@ -195,6 +195,22 @@ test('site navigation is usable on desktop and by keyboard on mobile', async () 
   await page.close();
 });
 
+test('the sidebar lists only the pages of the current section', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const sidebar = page.locator('#starlight__sidebar');
+  await page.goto(origin + base + 'workflows/fix-a-defect/');
+  assert.equal(await sidebar.getByRole('link', { name: 'Build a feature' }).isVisible(), true);
+  assert.equal(await sidebar.getByRole('link', { name: 'Methodology' }).count(), 0);
+  const main = page.getByRole('navigation', { name: 'Main', exact: true });
+  assert.equal(await main.getByRole('link', { name: 'Workflows' }).getAttribute('aria-current'), 'location');
+  await page.goto(origin + base + 'skills/tdd/');
+  assert.equal(await sidebar.getByRole('link', { name: 'Skills' }).isVisible(), true);
+  assert.equal(await sidebar.getByRole('link', { name: 'Fix a defect' }).count(), 0);
+  await page.goto(origin + base + 'getting-started/');
+  assert.equal(await sidebar.count(), 0);
+  await page.close();
+});
+
 test('Pagefind finds skills and workflows under the Pages base path', async () => {
   const page = await browser.newPage();
   for (const [query, route] of [

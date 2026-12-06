@@ -256,3 +256,25 @@ main h1,
 }
 
 .workflow-branches strong { display: block; }
+
+/* Page titles use the homepage heading face. */
+.content-panel h1#_top {
+  font: 500 clamp(2.25rem, 4vw, 3.25rem)/1.08 'Newsreader Variable', Georgia, serif;
+  letter-spacing: -.01em;
+}
+
+/* Docs headings follow the homepage: serif titles and section headings. */
+:root:not([data-has-hero]) .sl-markdown-content h2 {
+  font: 500 clamp(1.75rem, 2.6vw, 2.25rem)/1.15 'Newsreader Variable', Georgia, serif;
+}
+
+/* The sidebar lists one section's pages, so its top-level links need no emphasis. */
+#starlight__sidebar a.large {
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+}
+
+/* Centre the reading column on pages without a sidebar. */
+:root:not([data-has-sidebar]):not([data-has-hero]) {
+  --sl-content-width: 45rem;
+}

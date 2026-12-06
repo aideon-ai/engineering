@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [starlight({
     title: 'Engineering by Aideon AI',
+    favicon: '/images/aideon-mark.png',
     customCss: [
       '@fontsource-variable/geist/wght.css',
       '@fontsource-variable/geist-mono/wght.css',
@@ -20,9 +21,9 @@ export default defineConfig({
       Hero: './src/components/Hero.astro',
       Search: './src/components/Search.astro',
     },
+    routeMiddleware: './src/routeData.ts',
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/aideon-ai/engineering' }],
     sidebar: [
-      { label: 'Getting started', slug: 'getting-started' },
       { label: 'Workflows', items: [
         { label: 'Choose a workflow', slug: 'workflows' },
         { label: 'Fix a defect', slug: 'workflows/fix-a-defect' },
@@ -35,12 +36,20 @@ export default defineConfig({
         { label: 'Resume interrupted work', slug: 'workflows/resume-interrupted-work' },
         { label: 'Worked examples', slug: 'workflows/examples' },
       ] },
-      { label: 'Methodology', items: [{ slug: 'methodology' }, { autogenerate: { directory: 'methodology' } }] },
-      { label: 'Plugins', slug: 'plugins' },
-      { label: 'Skills', slug: 'skills' },
-      { label: 'Templates and examples', slug: 'templates' },
-      { label: 'Evaluation', slug: 'evaluation' },
-      { label: 'About', slug: 'about' },
+      { label: 'Methodology', items: [
+        { slug: 'methodology' },
+        { slug: 'methodology/architecture-and-requirements' },
+        { slug: 'methodology/parallel-delivery' },
+        { slug: 'methodology/quality-and-acceptance' },
+        { label: 'Methodology reference', items: [{ autogenerate: { directory: 'methodology/reference' } }] },
+      ] },
+      { label: 'Reference', items: [
+        { label: 'Reference', slug: 'reference' },
+        { label: 'Plugins', slug: 'plugins' },
+        { label: 'Skills', slug: 'skills' },
+        { label: 'Templates and examples', slug: 'templates' },
+        { label: 'History and sources', slug: 'about' },
+      ] },
     ],
   })],
 });
