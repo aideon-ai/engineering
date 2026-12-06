@@ -2,23 +2,16 @@
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import Search from './Search.astro';
+import { sections, sectionOf } from '../sections';
 
 const current = Astro.locals.starlightRoute.entry.id;
-const links = [
-  ['Overview', ''],
-  ['Workflows', 'workflows/'],
-  ['Methodology', 'methodology/'],
-  ['Reference', 'reference/'],
-  ['Evaluation', 'evaluation/'],
-  ['Get started', 'getting-started/'],
-];
+const section = sectionOf(current);
 const base = import.meta.env.BASE_URL;
-const destinations = links.map(([label, route]) => {
-  const page = route.replace(/\/$/, '');
-  const inReference = /^(plugins|skills|templates)(\/|$)/.test(current);
-  const inSection = (route && current.startsWith(route)) || (page === 'reference' && inReference);
-  return { label, href: base + route, active: current === page ? 'page' : inSection ? 'location' : undefined };
-});
+const destinations = sections.map(({ label, route }) => ({
+  label,
+  href: base + route,
+  active: current === route.replace(/\/$/, '') ? 'page' : section?.route === route ? 'location' : undefined,
+}));
 ---
 
 <div class="site-header">
