@@ -1,0 +1,11 @@
+{
+  "name": "engineering-planning",
+  "version": "0.7.0",
+  "description": "Plan delivery outcomes and independently actionable work.",
+  "author": {
+    "name": "Aideon AI"
+  },
+  "homepage": "https://aideon-ai.github.io/engineering/",
+  "repository": "https://github.com/aideon-ai/engineering",
+  "license": "MIT"
+}

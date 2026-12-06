@@ -1,4 +1,4 @@
-"""Generate the documentation routes from the checked-out marketplace and canonical files."""
+"""Generate the documentation routes from the checked-out plugins and repository documentation."""
 
 import json
 import re
@@ -7,17 +7,43 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-PLUGIN = ROOT / "plugins/engineering"
+PLUGINS = ROOT / "plugins"
+DOCS = ROOT / "docs"
 OUTPUT = SITE / "src/content/docs"
 BASE = "/engineering"
 REPO = "https://github.com/aideon-ai/engineering/blob/main"
-MAP = json.loads((ROOT / "skills.json").read_text())
 MARKETPLACE = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-AVAILABLE = {entry["name"] for entry in MARKETPLACE["plugins"]}
+VERSION = MARKETPLACE["metadata"]["version"]
+BUNDLE = "engineering"
+# Each shared authoring template is published from one producing skill's copy.
+TEMPLATES = {
+    "work/work-item": "engineering-planning/skills/plan-tasks/assets/work-item.md",
+    "requirements/proposed-specification": "engineering-design/skills/specify/assets/proposed-specification.md",
+    "requirements/current-requirements": "engineering-planning/skills/define-stories/assets/current-requirements.md",
+    "architecture/domain-and-interface": "engineering-design/skills/design-domains/assets/domain-and-interface.md",
+    "architecture/glossary-and-adr": "engineering-design/skills/design-domains/assets/glossary-and-adr.md",
+    "delivery/change-request": "engineering-delivery/skills/implement/assets/change-request.md",
+    "delivery/review-and-verification": "engineering-assurance/skills/verify/assets/review-and-verification.md",
+    "delivery/handoff-and-integration": "engineering-improvement/skills/handoff/assets/handoff-and-integration.md",
+}
 CLAUDE_INSTALL = (
     "```sh\nclaude plugin marketplace add aideon-ai/engineering\n"
     "claude plugin install engineering@aideon-engineering\n```"
 )
+
+
+def plugin_map():
+    """Read the specialist plugins, in marketplace order, from their own directories."""
+    groups = {}
+    for entry in MARKETPLACE["plugins"]:
+        name = entry["name"]
+        if name == BUNDLE:
+            continue
+        manifest = json.loads((ROOT / entry["source"] / "plugin.json").read_text())
+        skills = sorted(path.parent.name for path in (ROOT / entry["source"]).glob("skills/*/SKILL.md"))
+        groups[name] = {"title": name.removeprefix("engineering-").capitalize(),
+                        "description": manifest["description"], "skills": skills}
+    return groups
 LINK_OR_CODE = re.compile(r"^(`{3,}|~{3,}).*?^\1[ \t]*$|``?[^`\n]+``?|(?<=\]\()([^()\s]+)", re.M | re.S)
 
 
@@ -51,8 +77,6 @@ def rewrite(source, body, routes):
         if target.startswith("/"):
             return BASE + href
         path = (source.parent / target).resolve()
-        if path == PLUGIN / "README.md" and fragment == "install":
-            return url("getting-started") + "#claude-code"
         if path in routes:
             return url(routes[path]) + marker + fragment
         if not path.is_relative_to(ROOT) or not path.exists():
@@ -73,49 +97,47 @@ def catalogue():
         if name in rows:
             raise ValueError(f"Duplicate skill guidance for {name}")
         rows[name] = (use, skip, inputs, outputs, related.split(","), upstream)
-    expected = {skill for group in MAP.values() for skill in group["skills"]}
+    groups = plugin_map()
+    expected = {skill for group in groups.values() for skill in group["skills"]}
     if rows.keys() != expected:
-        raise ValueError(f"Skill guidance differs from map: {rows.keys() ^ expected}")
-    index = ["Select an activity to see its inputs, outputs and installation command."]
+        raise ValueError(f"Skill guidance differs from the plugin directories: {rows.keys() ^ expected}")
+    order = list(rows)
+    index = ["Select an activity to see its inputs, outputs and installation commands."]
     packages = [
-        f"The marketplace currently lists version `{MARKETPLACE['metadata']['version']}`.",
+        f"The marketplace lists version `{VERSION}`. Each plugin is a directory in the repository.",
         "## Complete installation",
-        f"[Install the complete collection]({url('getting-started')}#claude-code) "
-        "or use the commands below to install selected plugins.",
+        f"[Install the complete collection]({url('getting-started')}#claude-code) in Claude Code, "
+        "or install the plugins you need. Codex and other agents install the specialist plugins or "
+        "individual skills.",
     ]
-    bundled = AVAILABLE != {"engineering"}
-    if bundled:
-        packages.append(f"After upgrading from 0.5.0, see the [command migration map]({REPO}/docs/command-migration.md).")
-    else:
-        packages.append("The current release installs all skills in one plugin. The groups below organise the skill catalogue.")
-    for package, group in MAP.items():
-        provider = package if package in AVAILABLE else "engineering"
-        pairs = [(skill, link(title_of(skill), f"skills/{skill}")) for skill in group["skills"]]
+    for package, group in groups.items():
+        skills = sorted(group["skills"], key=order.index)
+        pairs = [(skill, link(title_of(skill), f"skills/{skill}")) for skill in skills]
         index.extend([f"## {group['title']}", "\n".join(f"- {item}" for _, item in pairs)])
         packages.extend([f"## {group['title']}", group["description"],
-                         ", ".join(item for _, item in pairs) + "."])
-        if package in AVAILABLE:
-            packages.append(f"```sh\nclaude plugin install {package}@aideon-engineering\n```")
+                         ", ".join(item for _, item in pairs) + ".",
+                         f"```sh\nclaude plugin install {package}@aideon-engineering\n"
+                         f"codex plugin add {package}@aideon-engineering\n```",
+                         f"[Plugin directory]({REPO.replace('/blob/', '/tree/')}/plugins/{package})"])
         for skill, _ in pairs:
             use, skip, inputs, outputs, related, upstream = rows[skill]
             links = ", ".join(link(title_of(item), f"skills/{item}") for item in related)
             sources = " and ".join(f"`{source}`" for source in upstream.split(" and "))
             provenance = "Original Engineering skill." if upstream == "—" else f"Adapted from {sources} in AI Hero."
-            agent_file = f"{REPO}/plugins/engineering/skills/{skill}/SKILL.md"
-            source_links = f"[Canonical agent instructions]({agent_file})"
-            if bundled:
-                installed = f"{REPO}/dist/plugins/{provider}/skills/{skill}/SKILL.md"
-                source_links = f"[Packaged agent instructions]({installed}) · {source_links}"
+            source = f"{REPO.replace('/blob/', '/tree/')}/plugins/{package}/skills/{skill}"
             body = (
                 f"{use}\n\n## When to skip\n\n{skip}\n\n"
                 f"## Inputs\n\n{inputs}\n\n## Outputs\n\n{outputs}\n\n"
                 f"## Run the skill\n\n"
-                f"[Add the marketplace]({url('getting-started')}#claude-code) before installing the plugin.\n\n"
-                f"```sh\nclaude plugin install {provider}@aideon-engineering\n```\n\n"
-                f"Run `/{provider}:{skill}` in Claude Code.\n\n"
-                f"{source_links}\n\n"
+                f"The `{skill}` skill belongs to the `{package}` plugin. "
+                f"[Add the marketplace]({url('getting-started')}#2-install-from-github) for your agent first.\n\n"
+                f"| Agent | Install | Run |\n| --- | --- | --- |\n"
+                f"| Claude Code | `claude plugin install {package}@aideon-engineering` | `/{package}:{skill}` |\n"
+                f"| Codex | `codex plugin add {package}@aideon-engineering` | `${package}:{skill}` |\n"
+                f"| Other agents | `npx skills add aideon-ai/engineering --skill {skill}` | Ask the agent to use `{skill}` |\n\n"
+                f"[Skill directory]({source})\n\n"
                 f"## Related activities\n\n{links}.\n\n## Provenance\n\n{provenance} "
-                f"See the [source provenance record]({REPO}/plugins/engineering/UPSTREAM.md)."
+                f"See the [source provenance record]({REPO}/UPSTREAM.md)."
             )
             write(f"skills/{skill}", title_of(skill), body)
     write("skills", "Skill catalogue", "\n\n".join(index))
@@ -123,30 +145,23 @@ def catalogue():
 
 
 def adoption_commands(body):
-    bundled = AVAILABLE != {"engineering"}
-    skill = ("dist/plugins/engineering-assurance" if bundled else "plugins/engineering") + "/skills/verify"
-    linked = (
-        "```sh\ngit clone https://github.com/aideon-ai/engineering.git\n```\n\n"
-        "```sh\nmkdir -p .agents/skills\n"
-        f'ln -s "$(cd ../engineering && pwd)/{skill}" .agents/skills/verify\n```'
+    codex = (
+        "```sh\ncodex plugin marketplace add aideon-ai/engineering\n"
+        "codex plugin add engineering-assurance@aideon-engineering\n```"
     )
-    evidence = (
-        "In a local trial, Codex 0.173.0 and OpenCode 1.19.6 discovered the linked packaged "
-        "skill and opened all six supporting files. The trial covered discovery and file access. "
-        "The skills.sh 1.10.1 installer omitted those files when copying the skill."
-        if bundled else
-        "These commands use the complete Engineering package. The recorded cross-harness "
-        "discovery trial used the later specialist layout."
+    skills = (
+        "```sh\nnpx skills add aideon-ai/engineering --skill verify --agent opencode\n```"
     )
     return (body.replace("<!-- claude-install -->", CLAUDE_INSTALL)
-            .replace("<!-- linked-install -->", linked)
-            .replace("<!-- compatibility -->", evidence))
+            .replace("<!-- codex-install -->", codex)
+            .replace("<!-- skills-install -->", skills)
+            .replace("<!-- version -->", VERSION))
 
 
 def main():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
-    docs = PLUGIN / "docs"
+    docs = DOCS / "guides"
     routes = {
         SITE / "content/home.md": "",
         **{page: str(page.relative_to(SITE / "content").with_suffix(""))
@@ -154,9 +169,9 @@ def main():
         docs / "examples.md": "workflows/examples",
         **{docs / f"{name}.md": f"methodology/{name}" for name in
            ("architecture-and-requirements", "parallel-delivery", "quality-and-acceptance")},
-        **{page: f"methodology/reference/{page.stem}" for page in (PLUGIN / "references").glob("*.md")},
-        **{page: f"templates/{page.relative_to(PLUGIN / 'templates').with_suffix('')}"
-           for page in (PLUGIN / "templates").rglob("*.md")},
+        **{page: f"methodology/reference/{page.stem}" for page in (DOCS / "methodology").glob("*.md")},
+        **{page: f"templates/examples/{page.stem}" for page in (DOCS / "examples").glob("*.md")},
+        **{PLUGINS / path: f"templates/{route}" for route, path in TEMPLATES.items()},
     }
     for page, route in routes.items():
         title, body = read(page)

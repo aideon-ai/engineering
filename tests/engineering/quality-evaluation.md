@@ -2,7 +2,7 @@
 
 ## Source and regression checks
 
-The [provenance record](../../plugins/engineering/UPSTREAM.md#quality-techniques-in-050) identifies the upstream techniques and external sources used. The existing regression suite covers local Git lifecycle and history, package relocation and optional installation through Claude Code from a separate product checkout with AI Hero absent. The installed check also resolves the new relative references, templates and human guide links. See the [test commands](README.md).
+The [provenance record](../../UPSTREAM.md#quality-techniques-in-050) identifies the upstream techniques and external sources used. The existing regression suite covers local Git lifecycle and history, package relocation and optional installation through Claude Code from a separate product checkout with AI Hero absent. The installed check also resolves the new relative references, templates and human guide links. See the [test commands](README.md).
 
 ## Earlier fresh-session pilots
 

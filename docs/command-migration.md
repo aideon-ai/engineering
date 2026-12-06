@@ -1,5 +1,7 @@
 # Engineering 0.6.0 command migration
 
+Release 0.7.0 keeps the 0.6.0 plugin names and commands. Update an existing 0.6.0 installation with the same commands. The table applies only to an upgrade from 0.5.0.
+
 Update the marketplace and the complete installation, then reload the plugins in the active session.
 
 ```bash

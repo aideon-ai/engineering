@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - site/**
-      - skills.json
+      - docs/**
       - plugins/**
       - HISTORY.md
       - LICENSE

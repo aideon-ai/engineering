@@ -1,0 +1,11 @@
+{
+  "name": "engineering-improvement",
+  "version": "0.7.0",
+  "description": "Transfer context and improve practices using delivery evidence.",
+  "author": {
+    "name": "Aideon AI"
+  },
+  "homepage": "https://aideon-ai.github.io/engineering/",
+  "repository": "https://github.com/aideon-ai/engineering",
+  "license": "MIT"
+}

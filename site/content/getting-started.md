@@ -8,37 +8,37 @@ Install Engineering from GitHub, then use it on one change in your repository.
 
 ## 2. Install from GitHub
 
+Each agent installs Engineering from the repository. The `main` branch contains the current release. Release tags, such as `v<!-- version -->`, keep an installation on a fixed version.
+
 ### Claude Code
 
 Install the complete collection from your shell.
 
 <!-- claude-install -->
 
-For selective installation, see the [plugin catalogue](/plugins/).
+The complete collection installs the seven specialist plugins. To install only some of them, see the [plugin catalogue](/plugins/). To stay on a release, add the marketplace as `aideon-ai/engineering@v<!-- version -->`.
 
 ### Codex
 
-Clone and link the skill as shown below. Start Codex in your project and use `$verify` to select the linked skill. [Codex skill documentation](https://developers.openai.com/codex/skills)
+Add the marketplace and install the specialist plugins you need. Codex has no plugin dependencies, so it installs each specialist separately. [Codex plugin documentation](https://developers.openai.com/codex/plugins)
+
+<!-- codex-install -->
+
+To stay on a release, add the marketplace with `--ref v<!-- version -->`.
 
 ### OpenCode
 
-Clone and link the skill as shown below. Start OpenCode in your project and ask the agent to load the `verify` skill. [OpenCode skill documentation](https://opencode.ai/docs/skills/)
+Install individual skills with the [skills installer](https://github.com/vercel-labs/skills). It copies each skill with its supporting files to `.agents/skills`, where OpenCode discovers them. [OpenCode skill documentation](https://opencode.ai/docs/skills/)
 
-### Link a skill for Codex or OpenCode
+<!-- skills-install -->
 
-From a directory beside your project, clone Engineering. Run the remaining commands from your project root. The link keeps the skill and its supporting files together in the Engineering checkout.
-
-<!-- linked-install -->
-
-To add another skill, open its page in the [skill catalogue](/skills/) and follow the packaged instructions link to find its directory. Use the canonical instructions link if the catalogue lists only the complete package. Link the directory from your clone in the same way.
-
-Restart the agent after linking. To update the source, run `git pull --ff-only` in the Engineering checkout.
+To install from a release, use `aideon-ai/engineering@v<!-- version -->`. To use a local clone instead, add its `plugins` directory to the `skills` list in `opencode.json`.
 
 ### Other coding agents
 
-Use your agent’s Agent Skills discovery mechanism. A directory link preserves relative references to supporting files. Retain the surrounding package if the agent requires a copy. Check that the agent discovers the skill and can open its linked files before attempting a change.
+Each skill is a self-contained [Agent Skills](https://agentskills.io/) directory. Use the skills installer with your agent's name, or copy a skill directory from `plugins/<plugin>/skills/`. A skill does not need the rest of Engineering to run. When it hands work to a skill you have not installed, it returns the handoff for a separate session.
 
-<!-- compatibility -->
+We checked release <!-- version --> locally with Claude Code 2.1.336, Codex 0.173.0, OpenCode 1.19.6 and skills 1.10.1. The checks covered discovery, installation and access to supporting files. They did not run a model session in Codex or OpenCode.
 
 ## 3. Configure your repository
 

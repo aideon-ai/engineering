@@ -1,0 +1,11 @@
+{
+  "name": "engineering-core",
+  "version": "0.7.0",
+  "description": "Choose a workflow, configure a repository and route incoming work.",
+  "author": {
+    "name": "Aideon AI"
+  },
+  "homepage": "https://aideon-ai.github.io/engineering/",
+  "repository": "https://github.com/aideon-ai/engineering",
+  "license": "MIT"
+}
