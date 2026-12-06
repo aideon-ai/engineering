@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [starlight({
     title: 'Engineering by Aideon AI',
+    favicon: '/images/aideon-mark.png',
     customCss: [
       '@fontsource-variable/geist/wght.css',
       '@fontsource-variable/geist-mono/wght.css',
