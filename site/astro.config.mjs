@@ -20,6 +20,7 @@ export default defineConfig({
       Header: './src/components/Header.astro',
       Hero: './src/components/Hero.astro',
       Search: './src/components/Search.astro',
+      Sidebar: './src/components/Sidebar.astro',
     },
     routeMiddleware: './src/routeData.ts',
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/aideon-ai/engineering' }],

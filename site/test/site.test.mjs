@@ -182,16 +182,20 @@ test('site navigation is usable on desktop and by keyboard on mobile', async () 
   await page.keyboard.press('Enter');
   await methodology.click();
   assert.equal(new URL(page.url()).pathname, base + 'methodology/');
-  await menu.focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await navigation.getByRole('link', { name: 'Get started' }).isVisible(), true);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.sl-menu-button').isVisible(), true);
+  // A page with a sidebar has one menu button, and its menu lists the sections and the section's pages.
+  assert.equal(await menu.isVisible(), false);
   const docsMenu = page.locator('.sl-menu-button');
-  const [siteButtonBounds, docsButtonBounds] = await Promise.all([menu.boundingBox(), docsMenu.boundingBox()]);
-  assert.ok(siteButtonBounds.x + siteButtonBounds.width <= docsButtonBounds.x);
+  assert.equal(await docsMenu.isVisible(), true);
   await docsMenu.click();
-  assert.equal(await page.locator('#starlight__sidebar').evaluate((element) => element.matches(':popover-open')), true);
+  const sidebar = page.locator('#starlight__sidebar');
+  assert.equal(await sidebar.evaluate((element) => element.matches(':popover-open')), true);
+  const sections = sidebar.getByRole('navigation', { name: 'Sections' });
+  assert.equal(await sections.getByRole('link', { name: 'Get started' }).isVisible(), true);
+  assert.equal(await sections.getByRole('link', { name: 'Methodology' }).getAttribute('aria-current'), 'page');
+  assert.equal(await sidebar.getByRole('link', { name: 'Plan work for independent sessions' }).isVisible(), true);
+  await page.setViewportSize({ width: 1000, height: 800 });
+  assert.equal(await menu.isVisible(), true);
+  assert.equal(await sections.isVisible(), false);
   await page.close();
 });
 

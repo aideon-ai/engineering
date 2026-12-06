@@ -2,16 +2,10 @@
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import Search from './Search.astro';
-import { sections, sectionOf } from '../sections';
+import { destinations as sectionLinks } from '../sections';
 
-const current = Astro.locals.starlightRoute.entry.id;
-const section = sectionOf(current);
 const base = import.meta.env.BASE_URL;
-const destinations = sections.map(({ label, route }) => ({
-  label,
-  href: base + route,
-  active: current === route.replace(/\/$/, '') ? 'page' : section?.route === route ? 'location' : undefined,
-}));
+const destinations = sectionLinks(Astro.locals.starlightRoute.entry.id, base);
 ---
 
 <div class="site-header">
@@ -130,6 +124,10 @@ const destinations = sections.map(({ label, route }) => ({
     .site-nav, .site-social, .site-theme { display: none; }
     .site-menu { display: block; }
     .site-header { gap: .45rem; }
+  }
+  /* Below 50rem, Starlight's menu holds the sidebar, and the Sidebar component adds the sections to it. */
+  @media (max-width: 49.99rem) {
+    :global([data-has-sidebar]) .site-menu { display: none; }
   }
   @media (max-width: 32rem) {
     .site-brand { font-size: 1rem; }
