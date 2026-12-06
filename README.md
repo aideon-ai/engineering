@@ -42,7 +42,16 @@ codex plugin marketplace add aideon-ai/engineering --ref v0.7.0
 npx skills add aideon-ai/engineering@v0.7.0 --skill verify
 ```
 
-A marketplace added without a tag follows `main`. Update it with `claude plugin marketplace update aideon-engineering` or `codex plugin marketplace upgrade aideon-engineering`. To move a pinned installation to another release, remove the marketplace and add it again with the new tag.
+A marketplace added without a tag follows `main`. In Claude Code, refresh the marketplace, then update each installed plugin. Updating the `engineering` bundle doesn't update the specialists it installed.
+
+```sh
+claude plugin marketplace update aideon-engineering
+for plugin in engineering engineering-core engineering-discovery engineering-design engineering-planning engineering-delivery engineering-assurance engineering-improvement; do
+  claude plugin update "$plugin@aideon-engineering"
+done
+```
+
+Restart Claude Code to load the updated plugins. In Codex, refresh the marketplace with `codex plugin marketplace upgrade aideon-engineering`. To move a pinned installation to another release, remove the marketplace and add it again with the new tag.
 
 ## Plugins
 
