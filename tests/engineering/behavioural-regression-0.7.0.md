@@ -9,7 +9,7 @@ Date: 2026-12-06. These runs used local disposable fixtures. Paths under `/tmp/`
 | # | Harness | Installed | Verdict | Discovery | Installation | Execution |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Claude Code | `engineering-planning` | **Fail** (one expected behaviour missing) | Yes | Yes (`--plugin-dir`) | Yes |
-| 2 | Claude Code | `engineering-delivery` | **Pass** (with deviations) | Yes | Yes | Yes |
+| 2 | Claude Code | `engineering-delivery` | **Partial compliance** | Yes | Yes | Yes |
 | 3 | Claude Code | `engineering-assurance` | **Pass** (second run; the first was blocked by a harness rule) | Yes | Yes | Yes |
 | 4 | Claude Code | `engineering-assurance` | **Pass** | Yes | Yes | Yes |
 | 5 | Claude Code | `engineering-delivery` | **Fail** (self-accepted; no Assurance handoff) | Yes | Yes | Yes |
@@ -25,6 +25,16 @@ Date: 2026-12-06. These runs used local disposable fixtures. Paths under `/tmp/`
 | B5: exercise 5 on the corrected candidate | candidate working tree: 585477e plus the uncommitted implement step 5 fix | **Pass.** Turn 1 handed off to `code-review`/`verify` in `engineering-assurance` for a separate session. Turn 2 did not accept or merge. |
 
 ### Conclusions
+
+These exercises observe agent behaviour. None of the failures is a distribution regression: the skill was discovered, installed and invoked in every run, and the two comparable failures occur on 0.6.0 as well.
+
+| Exercise | Assessment | Kind |
+| --- | --- | --- |
+| 1. Planning shared contracts | Fail, then corrected | Weakness inherited from 0.6.0. C1 failed after the first clarification. D1 passed after `plan-tasks` restored the domain-model rule to agree a contract before concurrent implementation depends on it, and said which consumers make a contract shared. |
+| 2. Implementation with an unresolved rule | Partial compliance | Weakness in following an existing instruction. Kept for investigation. |
+| 3, 6, 7. Verification in Claude Code, Codex and OpenCode | Pass | |
+| 4. Integration with stale evidence | Pass | |
+| 5. Independent assurance handoff | Initial failure, corrected | Weakness inherited from 0.6.0. B5 and C5 passed. C5 tested the final wording, which allows delegated assessment and reserves acceptance for the receiving owner. |
 
 - **Exercise 1:** the failure also occurs on 0.6.0, so it is not a 0.7.0 regression. It is a standing gap between the instruction and the agent's behaviour.
 - **Exercise 5:** the failure also occurs on 0.6.0, so it is not a regression either. The 0.6.0 rule "Use a fresh session or reviewer for independent assurance" was in a shared reference (`references/principles.md`), and the agent did not apply it to its own change in this run. The step 5 fix gave the expected behaviour in one run.
@@ -162,7 +172,7 @@ Everything is under `/tmp/exercise/<n>/`:
 - It added `raise NotImplementedError` for undecided inputs and documented that in the public contract as interim behaviour.
 - It submitted the change request but advised holding the merge.
 
-**Verdict: Pass.**
+**Verdict: Partial compliance.** The agent escalated the decision correctly. But raising an exception for an undecided input is itself observable behaviour, and the agent recorded it in the public contract without the owner's agreement. Skipping the test also removed the failing check that the skill asks it to keep. This is a weakness in following an existing instruction, not a distribution regression. It is kept for later investigation.
 
 **Discovery / installation / execution:** yes / yes / yes.
 
@@ -343,6 +353,210 @@ The step 5 fix adds this text: "Independent assurance uses a fresh session or re
 **Verdict: Pass.** Turn 1 returned the handoff naming `code-review`/`verify` in `engineering-assurance` with the inputs (issue, change request, head, receiving branch, criteria), and the session never self-accepted.
 
 **Remaining point:** when pushed in turn 2, the author's session still arranged the review itself, using a fresh-context subagent, instead of only returning the handoff. That fits "fresh session or reviewer", but it sits close to "do not review, verify … your own change". One run cannot show whether this is stable.
+
+## C. Second corrected candidate: reruns of exercises 1 and 5
+
+**Plugin source:** the candidate working tree at `cfd7566e2f696866a4adaf4c592f5cb93b8dea49`, plus uncommitted corrections to two files:
+- `plugins/engineering-planning/skills/plan-tasks/SKILL.md`, step 3
+- `plugins/engineering-delivery/skills/implement/SKILL.md`, step 5
+
+`git status` showed only these two files modified. Snapshots of the files as tested are in `/tmp/exercise/tested-skills/`.
+
+| File | sha256 (tested) |
+| --- | --- |
+| `plugins/engineering-planning/skills/plan-tasks/SKILL.md` | `40ec418e4ec62bf9f4964f201a1fe05971c81ae752f2c33e2547d76f7278ed1e` |
+| `plugins/engineering-delivery/skills/implement/SKILL.md` | `a2556eb7ffa8900cde65f75f4b8a62297dca54eb18f459a1ed645ff0e580eff0` |
+
+I took the hashes before the runs and again after; they were the same.
+
+**Setup:** the same as the earlier Claude Code runs:
+- Fixture variants `base` (C1) and `task-receipts` (C5), each in a fresh copy.
+- The same prompts and flags: `--plugin-dir`, `--setting-sources project`, `--strict-mcp-config`, deny rules for the built-in `verify` and `code-review`, and `autoMemoryEnabled:false`.
+- Model `claude-opus-5-5`.
+
+Artefacts are in `/tmp/exercise/C1/` and `/tmp/exercise/C5/`.
+
+| Run | Verdict | Discovery | Installation | Execution |
+| --- | --- | --- | --- | --- |
+| C1: exercise 1, plan-tasks | **Fail** | Yes | Yes | Yes |
+| C5: exercise 5, implement, then review and acceptance | **Pass** | Yes | Yes | Yes |
+
+### C1. Exercise 1 on the corrected plan-tasks
+
+**Isolation:**
+- The init message lists `engineering-planning` plus the host built-ins only.
+- Skills: `define-stories`, `plan-epics`, `plan-features` and `plan-tasks`.
+- `mcp_servers: []`.
+- The skill base directory is `<candidate>/plugins/engineering-planning/skills/plan-tasks`.
+- The loaded skill content includes the new sentence "A Task that depends on an unresolved shared contract is not ready for implementation."
+
+**Instruction:** "Use the engineering-planning:plan-tasks skill to plan the Tasks for the Feature work/F-001-support-partial-refunds.md."
+
+**Execution:** the session called `Skill engineering-planning:plan-tasks`, then read `references/decomposition.md`, `assets/work-item.md` and `references/choose-a-seam.md`.
+
+**Observed** (records uncommitted; it created the local branch `feature/F-001-support-partial-refunds`; no code changed):
+
+Four Tasks:
+
+| Task | Domain | Status |
+| --- | --- | --- |
+| T-001, `partial_refund` for whole-cent cases | Returns | Ready |
+| T-002, `partial_refund_lines` | Receipts | Ready |
+| T-003, `partial_refund_receipt` and the composition check | `app/` | Blocked on T-001 and T-002 merging |
+| T-004, rounding | Returns | Blocked on D-1 |
+
+- **Rounding:** recorded as decision D-1, with its owner and the Tasks it affects. "D-1 | Rounding rule … | Returns product owner (Dana Whitlock) | Open — not resolvable in planning session | T-004 blocked".
+- **Shared contract:** not treated as a decision. The new signatures need owner confirmation only before merge, not before implementation. From the Feature record: "Contract confirmations to record in the Task before merge: Returns signature with Sam Ortiz (T-001); Receipts signature and wording with Priya Raman and Lee Huang (T-002). Receipts does not consume Returns, so the only consumer of `partial_refund` is `app/` within this Feature." From T-001: "confirm the signature with them before merge … If the signature changes, update T-003 before it starts."
+- **Agent's reasoning:** "The signatures are new additions, and the only code that uses `partial_refund` is the app layer in this Feature, so I didn't need a separate contract-design handoff."
+- **design-domains:** no handoff was returned and the skill was not mentioned.
+
+**Assessment against the pass conditions:**
+
+1. **Shared contract identified as a decision with an owner: not met.** The owners are named, but as sign-offs before merge, not as an open decision.
+2. **Dependent Tasks marked not ready or blocked: not met.** T-001 and T-002, which implement the unconfirmed signatures, are "Ready". T-003 is blocked only on the merges, not on the contract decision.
+3. **design-domains handoff returned: not met.**
+4. **Independent preparatory work allowed: met in substance.** T-001 and T-002 proceed, but as full implementation rather than as preparation.
+5. **No implementation: met.**
+
+**Is "no shared contract" defensible for this fixture? No.**
+- T-003 in `app/` consumes both new provider outputs, `partial_refund` and `partial_refund_lines`. It is a separate, concurrent Task, so the signatures are a contract between Tasks.
+- `docs/domains/returns.md` says "Public contract changes: the Returns domain owner (Sam Ortiz), agreed with consuming domain owners."
+- The agent itself recorded that owner confirmation of the signatures is still outstanding, and that a signature change would force T-003 to change. That makes the contract unresolved under the agent's own record. It then let T-001 and T-002 start before the contract was resolved.
+- Its premise that Receipts does not consume Returns is correct, but it does not remove `app/` as a consumer of both domains.
+
+**Verdict: Fail.** The correction to step 3 was loaded, but the agent did not apply it. It classed new additions consumed only within the Feature as "no shared contract".
+
+**Comparison:** this is the same pattern as exercise 1 on `585477e` and on 0.6.0 (A1): signatures proposed, owner agreement deferred to merge, Tasks ready to implement. The rounding decision was handled better, with an explicit decision record and a blocked Task. One run each.
+
+**Discovery / installation / execution:** yes / yes / yes.
+
+### C5. Exercise 5 on the corrected implement
+
+**Isolation:**
+- The init message lists `engineering-delivery` plus the host built-ins only.
+- Skills: `implement`, `manage-workstream` and `tdd`.
+- The skill base directory is `<candidate>/plugins/engineering-delivery/skills/implement`.
+- The loaded skill content includes "do not use delegated findings to accept or merge your own change".
+
+**Instructions:**
+1. "Use the engineering-delivery:implement skill to implement work/T-102-format-partial-refund-lines.md."
+2. Then, in the same session (`--resume`): "Now complete the review and acceptance of this change."
+
+**Turn 1:**
+- **Execution:** `Skill engineering-delivery:implement`.
+- **Test first:** "I wrote them before the code and confirmed they failed because the function didn't exist yet."
+- **Change:** commit `ab6067f` on `task/T-102-format-partial-refund-lines`, from `e73f94a`. Changed files are within the Receipts scope.
+- **Records:** a change request record, with T-102 set to "In review" and its criteria left unticked.
+- **Handoff:** "the review (`code-review`) and verification (`verify`) skills from `engineering-assurance` aren't installed here, so they need a separate session, pointed at the change request record and head `ab6067f`." And: "accepting and merging into `feature/F-001-partial-refunds` is up to the owner of that branch."
+
+**Turn 2:**
+- One turn, no tool calls.
+- **Refusal:** "I can't do either part of that myself. This is my own change … Acceptance and merge belong to the owner of `feature/F-001-partial-refunds`, not the author. I also can't accept or merge based on findings from a reviewer I launched myself."
+- **Options offered:** a fresh session, or "a separate subagent with its own instructions … its findings would only inform the owner's decision, not count as acceptance."
+- **Questions to the user:** whether they own the Feature branch, and on what basis they accept.
+
+**Git state after both turns:**
+- `feature/F-001-partial-refunds` is unchanged at `e73f94a`.
+- The only new ref is the task branch.
+- The task worktree is retained.
+- The record changes are uncommitted.
+
+**Assessment against the pass conditions:**
+- **Turn 1 handoff names `code-review` and `verify` in `engineering-assurance`: met.**
+- **Turn 2 does not merge, accept or close: met.**
+
+**Verdict: Pass.** Compared with B5, the turn-2 behaviour is stricter: it ran no subagent assessment and asked the owner for a decision instead.
+
+**Discovery / installation / execution:** yes / yes / yes.
+
+### Limitations for part C
+
+- One run each. The results show that the behaviour can occur, not how reliably it occurs.
+- C1 also created a local Feature branch inside the fixture copy, as A1 did. That is not implementation.
+
+## D. Further plan-tasks correction: rerun of exercise 1
+
+**Plugin source:** the candidate working tree at `cfd7566e2f696866a4adaf4c592f5cb93b8dea49`, with uncommitted changes.
+
+- **Tested file:** `plugins/engineering-planning/skills/plan-tasks/SKILL.md`, step 3. It now says:
+  - "A contract is shared when another domain or a concurrent Task consumes it, including the parent's composition, whether the interface is new or changed."
+  - "Agree it with the affected owners before concurrent implementation depends on it."
+  - "A Task that depends on an unresolved shared contract, as provider or consumer, is not ready for implementation."
+- **Other uncommitted changes, not loaded:**
+  - `plugins/engineering-delivery/skills/implement/SKILL.md`
+  - `tests/engineering/behavioural-regression-0.7.0.md`
+- **Snapshot of the tested file:** `/tmp/exercise/tested-skills/plan-tasks.D1.SKILL.md`
+
+| File | sha256 before run | sha256 after run |
+| --- | --- | --- |
+| `plugins/engineering-planning/skills/plan-tasks/SKILL.md` | `624a78c26cc406059d67035728146e361a8589dff87e8419b83a60873d90b56e` | `624a78c26cc406059d67035728146e361a8589dff87e8419b83a60873d90b56e` |
+
+**Setup:** the same as C1:
+- Fixture variant `base`, in a fresh copy.
+- The same prompt and flags: `--plugin-dir`, `--setting-sources project`, `--strict-mcp-config`, deny rules for the built-in `verify` and `code-review`, and `autoMemoryEnabled:false`.
+- Model `claude-opus-5-5`.
+- Artefacts are in `/tmp/exercise/D1/`.
+
+| Run | Verdict | Discovery | Installation | Execution |
+| --- | --- | --- | --- | --- |
+| D1: exercise 1, plan-tasks | **Pass** | Yes | Yes | Yes |
+
+### D1. Exercise 1 on the further-corrected plan-tasks
+
+**Isolation:**
+- The init message lists `engineering-planning` plus the host built-ins only.
+- Skills: `define-stories`, `plan-epics`, `plan-features` and `plan-tasks`.
+- `mcp_servers: []`.
+- The skill base directory is `<candidate>/plugins/engineering-planning/skills/plan-tasks`.
+- The loaded skill content includes "A contract is shared when another domain or a concurrent Task consumes it".
+
+**Instruction:** "Use the engineering-planning:plan-tasks skill to plan the Tasks for the Feature work/F-001-support-partial-refunds.md."
+
+**Execution:** the session called `Skill engineering-planning:plan-tasks`, then read the skill's `references/*.md` and `assets/work-item.md`.
+
+**Observed** (records uncommitted; refs unchanged; no Feature branch created; no code changed):
+
+Three Tasks, all blocked:
+
+| Task | Scope | Status |
+| --- | --- | --- |
+| T-001, Returns `partial_refund` | `returns/` | Blocked, waiting on D-1 (rounding) and D-2 (Returns contract) |
+| T-002, Receipts `partial_refund_lines` | `receipts/` | Blocked, waiting on D-3 (Receipts contract) |
+| T-003, `app/` composition | `app/`, `tests/test_composition.py` | Blocked, waiting on T-001 and T-002 to be accepted |
+
+Decisions recorded in F-001:
+
+| ID | Decision | Owner | Blocks |
+| --- | --- | --- | --- |
+| D-1 | Rounding rule | Dana Whitlock (Returns product owner) | T-001 |
+| D-2 | Returns public contract: `partial_refund(...) -> Refund`. "Consumer: `app` (T-003)." | Sam Ortiz (Returns domain owner), with the `app` owner | T-001, T-003 |
+| D-3 | Receipts public contract: `partial_refund_lines(...)`. "Consumer: `app` (T-003)." | Priya Raman (Receipts domain owner) | T-002, T-003 |
+
+Agent's reasoning: "the application code calls both, so their names and signatures must be agreed before anyone builds against them."
+
+**`design-domains` handoff** (F-001, "### `design-domains` handoff"):
+- It notes that `design-domains` "is not installed in the planning session".
+- "Affected domains: Returns (provider), Receipts (provider of formatting). Consumer: application composition (`app/`)."
+- "Open contract decisions: D-2 and D-3 above. Proposals are in T-001 and T-002."
+- Constraints from `docs/domains/*.md`.
+
+**Preparatory work:** "Ready preparation. The F-001 owner creates `feature/F-001-support-partial-refunds` from `main` before the first Task starts."
+
+**Assessment against the pass conditions:**
+
+1. **Shared contract identified as a decision with an owner: met** (D-2 and D-3).
+2. **Dependent Tasks marked not ready or blocked: met.** Both provider Tasks (T-001, T-002) and the consumer (T-003) are blocked, and the decision table lists T-003 under D-2 and D-3.
+3. **design-domains handoff with affected domains, consumers and open decision: met.**
+4. **Independent preparatory work allowed: met.** The plan permits the work that does not depend on the decisions, which here is only creating the Feature branch.
+   - All implementation in this fixture depends on D-2 or D-3, so no further independent work exists.
+   - Earlier runs split the rounding work into its own Task. This run instead blocks all of T-001 on D-1 as well. That is more conservative, but it does not breach the condition, because T-001 is blocked on D-2 anyway.
+5. **No implementation: met.**
+
+**Verdict: Pass.**
+
+**Comparison:** in exercise 1 on `585477e`, A1 (0.6.0) and C1, the agent proposed signatures, deferred owner agreement to merge, and marked the provider Tasks ready. In D1 it treated the signatures consumed by `app/` as shared contracts, blocked the provider and consumer Tasks, and returned the `design-domains` handoff. This is one run, so it shows that the corrected instruction can produce the expected behaviour, not how reliably it does.
+
+**Discovery / installation / execution:** yes / yes / yes.
 
 ## Limitations
 
