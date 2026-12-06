@@ -9,3 +9,13 @@ export const sections = [
 ];
 
 export const sectionOf = (id: string) => sections.find(({ match }) => match.test(id));
+
+// Header and mobile-sidebar links, with the current page or section marked.
+export const destinations = (current: string, base: string) => {
+  const section = sectionOf(current);
+  return sections.map(({ label, route }) => ({
+    label,
+    href: base + route,
+    active: current === route.replace(/\/$/, '') ? 'page' : section?.route === route ? 'location' : undefined,
+  }));
+};

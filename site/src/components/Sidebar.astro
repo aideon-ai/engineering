@@ -1,0 +1,31 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { destinations } from '../sections';
+
+const links = destinations(Astro.locals.starlightRoute.entry.id, import.meta.env.BASE_URL);
+---
+
+<!-- On narrow screens this menu replaces the header's, so it also lists the sections. -->
+<nav aria-label="Sections" class="site-sections md:sl-hidden">
+  {links.map(({ label, href, active }) => <a href={href} aria-current={active}>{label}</a>)}
+</nav>
+<Default />
+
+<style>
+  .site-sections {
+    gap: .25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .site-sections a {
+    padding: .3rem .5rem;
+    color: var(--sl-color-white);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  @media (max-width: 49.99rem) {
+    .site-sections { display: grid; }
+  }
+  .site-sections [aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+</style>
