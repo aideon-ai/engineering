@@ -2,11 +2,13 @@
 
 Release 0.7.0 keeps the 0.6.0 plugin names and commands. Update an existing 0.6.0 installation with the same commands. The table applies only to an upgrade from 0.5.0.
 
-Update the marketplace and the complete installation, then reload the plugins in the active session.
+Update the marketplace, then update the bundle and each specialist plugin. Updating the bundle alone leaves the specialists at their installed version.
 
 ```bash
 claude plugin marketplace update aideon-engineering
-claude plugin update engineering@aideon-engineering
+for plugin in engineering engineering-core engineering-discovery engineering-design engineering-planning engineering-delivery engineering-assurance engineering-improvement; do
+  claude plugin update "$plugin@aideon-engineering"
+done
 ```
 
 Run `/reload-plugins` in Claude Code. The bundle installs all seven specialist plugins.

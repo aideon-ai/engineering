@@ -64,7 +64,7 @@ The bundle lists its dependencies without a version constraint. A version constr
 
 `main` is the accepted distribution. Development happens on branches. A tag such as `v0.7.0` marks a fixed release, and a GitHub release publishes its notes.
 
-Each manifest contains the release version. Claude Code and Codex refresh an installed plugin only when its version changes. Every release must change the version in all manifests. A marketplace added without a ref follows `main`. A marketplace added with a tag stays on that release. To change the tag, remove the marketplace and add it again.
+Each manifest contains the release version. Claude Code and Codex refresh an installed plugin only when its version changes. Every release must change the version in all manifests. Claude Code updates each installed plugin separately, so updating the bundle does not update its dependencies. A marketplace added without a ref follows `main`. A marketplace added with a tag stays on that release. To change the tag, remove the marketplace and add it again.
 
 ## Release checks
 
