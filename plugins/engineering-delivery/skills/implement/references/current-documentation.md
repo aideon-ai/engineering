@@ -6,4 +6,11 @@ The repository at a named revision holds the current requirements, architecture,
 - Update the existing canonical home of each affected requirement, contract or glossary entry. Follow useful repository conventions and avoid parallel documents.
 - Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement, and do not reuse it. Use the repository's identity scheme for new tracked requirements.
 - Describe the resulting requirement in current docs. The issue records the change narrative.
-- Keep glossary entries for terms with defined local meanings. Use comments to explain relevant constraints or intent in the current implementation.
+- When the work implements a proposed specification, move accepted content to its canonical current-state home through the change request and remove obsolete development artefacts.
+- Keep glossary entries for terms with defined local meanings, including familiar words used in a precise way. Use comments to explain relevant constraints or intent in the current implementation.
+
+## Historical records
+
+Git history holds earlier repository states and the path to historical documents. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
+
+To retrieve a retired record, choose the last revision containing the file that is reachable from retained history. Retrieve it with `git show <revision>:<path>` or a permanent commit-and-path link on the configured host. If a squash or rebase would leave the old revision outside retained history, preserve the exact revision in an agreed durable ref before removing the temporary branch. Verify reachability and file retrieval from a fresh fetch after integration and cleanup.

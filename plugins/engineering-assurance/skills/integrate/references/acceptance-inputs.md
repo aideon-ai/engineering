@@ -23,4 +23,6 @@ A verification record identifies its subject (the work and examined revision, pl
 
 ## Evidence validity
 
+When you record evidence, such as verification of the combined parent state, record the examined commit, the relevant receiving revision or candidate merge revision, the criteria and contract versions where needed, the environment, the command or check link, and the observed result. State which criteria pass, fail or remain unverified. Include a reproduction for material failures. Use the repository's configured check, review or work record. If there is no native evidence surface, use a durable Markdown record linked to the examined state.
+
 Review and verification evidence applies only to the revisions it records. When the head, base, contract, requirement or relevant environment has changed since the evidence was recorded, determine what the change invalidates. Retained evidence needs a recorded reason why it still applies to the current candidate. Refresh affected checks and evidence before acceptance. If applicability cannot be established, rerun the check or treat the criterion as unverified.

@@ -9,7 +9,7 @@ A repository-changing work item has an isolated worktree and an issue branch bas
 1. The author verifies the scoped change, reconciles code, tests and documentation, and submits a change request. The author hands off at submission and resumes if remediation is requested.
 2. The receiving owner inspects the change and obtains independent review and verification, including verification of the candidate merge state where relevant, and records the acceptance decision.
 3. The receiving owner merges into the declared receiving branch and confirms the actual merge and definition of done before updating the work item's disposition. Child closure indicates acceptance into the parent.
-4. If the tracker update fails after a merge, the accepted result can be recovered from the review record and Git, and only the outstanding tracker update completed.
+4. Link the merge and acceptance decision from the work item where the native record does not establish both. If the tracker update fails after a merge, recover the intended disposition and use the review record and Git to confirm the accepted result on the declared receiving branch. For squash or rebase, use the recorded landed revision when the original head is no longer an ancestor. Check the current tracker state and complete only the outstanding update.
 
 Treat a dependency as satisfied only after confirming the merge and disposition.
 

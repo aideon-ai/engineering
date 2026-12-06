@@ -8,7 +8,9 @@ A prerequisite is satisfied when its required outcome is usable, such as an acce
 
 ## Overlaps and shared prerequisites
 
-Keep an ordinary implementation Task within one domain or defined technical package. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Settle shared contracts before concurrent work depends on them. Record who can start immediately, what each blocker supplies and the safe merge order.
+Keep an ordinary implementation Task within one domain or defined technical package. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Settle shared contracts before concurrent work depends on them, and specify where the combined result will be verified. Record who can start immediately, what each blocker supplies and the safe merge order.
+
+Resolve conflicting versions of a requirement or contract. Assign missing work or evidence to an owner, record a justified exclusion, or leave dependent work blocked.
 
 ## Tracking and ownership
 

@@ -22,11 +22,11 @@ Start with the user's situation and identify what is already settled, what preve
 | A proposed change needs acceptance | `code-review` assesses the diff. `verify` establishes evidence by criterion. `integrate` accepts with current evidence and appropriate authority. |
 | Completed or troubled workstream | `retro` identifies improvements from actual delivery evidence. Use `writing-for-agents` for changes to agent-facing guidance. |
 
-Use `setup-engineering` when repository conventions need discovering or establishing. Before the next activity, start at the repository's agent entry point or existing project conventions and open only the guidance it needs: work tracker, triage roles, Git workflow, domain documentation or verification. Existing clear conventions are sufficient.
+Use `setup-engineering` when repository conventions need discovering or establishing. Before the next activity, start at the repository's agent entry point or existing project conventions and open only the guidance it needs: work tracker, triage roles, Git workflow, domain documentation or verification. Existing clear conventions are sufficient. Resolve only missing information that affects the current action.
 
 ## Where the skills are
 
-Each skill belongs to one Engineering plugin. Recommend the skill by name and plugin. If the skill is unavailable, give the user the intended outcome and the input the skill needs, so a separate session can run it.
+Each skill belongs to one Engineering plugin. Recommend the skill by name and plugin. The handoff gives the intended outcome and a link to the work item, proposal, decision or evidence the skill needs, with any recorded dependencies or unresolved questions. Complete the current activity within its own scope. If the skill is unavailable, return the handoff for a separate session.
 
 | Plugin | Skills |
 | --- | --- |

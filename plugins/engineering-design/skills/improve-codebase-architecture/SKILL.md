@@ -42,6 +42,6 @@ For an optional visual handoff, use [HTML-REPORT.md](references/HTML-REPORT.md) 
 
 ### 3. Explore the chosen design
 
-Use the `grill-with-docs` skill in Engineering Discovery (`engineering-discovery`) to work through constraints, dependencies, knowledge to hide and tests to preserve. Give it the chosen candidate, its supporting paths and change history, the applicable glossary and ADRs, and the improvement you recommend. If that skill is unavailable, return the handoff for a separate session. Use the `design-domains` skill to compare viable seams and define a selected contract.
+Use the `grill-with-docs` skill in Engineering Discovery (`engineering-discovery`) to work through constraints, dependencies, knowledge to hide and tests to preserve. Give it the chosen candidate, its supporting paths and change history, the applicable glossary and ADRs, and the improvement you recommend. If that skill is unavailable, return the handoff for a separate session. Use the `design-domains` skill in Engineering Design (`engineering-design`) to compare viable seams and define a selected contract. Give it the chosen candidate, its supporting paths and the agreed constraints and dependencies. If that skill is unavailable, return the handoff for a separate session.
 
 Capture a [proposal](assets/proposed-specification.md) with scope, evidence and linked decisions. Suggest an ADR for a significant durable decision that would help future design work. Track implementation separately as delivery work items in the configured tracker, linked to the proposal.

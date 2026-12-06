@@ -42,6 +42,14 @@ TEMPLATE_PRODUCERS = {
     "review-and-verification.md": ("code-review", "verify"),
     "handoff-and-integration.md": ("handoff", "manage-workstream", "integrate"),
 }
+# Shared references normally reuse the whole file and must stay identical.
+# These copies are adapted to each skill's role and may differ.
+ADAPTED_REFERENCES = {
+    "DEEPENING.md": "links to each skill's own domain-boundary reference",
+    "developer-testing.md": "implement applies the rules as author, tdd within the test-first loop",
+    "git-lifecycle.md": "setup configures, implement authors, manage-workstream coordinates",
+    "requirements-reasoning.md": "specify chooses test seams, define-stories keeps requirement identity",
+}
 SETUP_SEEDS = (
     "agent-entry-point", "issue-tracker-github", "issue-tracker-gitlab",
     "issue-tracker-local", "issue-tracker-other", "triage-labels",
@@ -221,6 +229,16 @@ class PackageTest(unittest.TestCase):
         for name, paths in copies.items():
             with self.subTest(asset=name):
                 self.assertEqual(len({path.read_bytes() for path in paths}), 1, "copies have drifted")
+        references = {}
+        for path in PLUGINS.glob("*/skills/*/references/*.md"):
+            references.setdefault(path.name, []).append(path)
+        for name, paths in references.items():
+            if len(paths) > 1 and name not in ADAPTED_REFERENCES:
+                with self.subTest(reference=name):
+                    self.assertEqual(len({path.read_bytes() for path in paths}), 1, "shared reference copies have drifted")
+        for name in ADAPTED_REFERENCES:
+            with self.subTest(adapted_reference=name):
+                self.assertGreater(len(references.get(name, [])), 1, "remove the stale exception")
         for name, producers in TEMPLATE_PRODUCERS.items():
             for skill in producers:
                 with self.subTest(template=name, producer=skill):

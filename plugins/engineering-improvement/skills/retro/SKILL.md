@@ -9,7 +9,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Use the `writing-for-agents` skill for proposed changes to agent-facing guidance. If that skill is unavailable, record the proposed change and its evidence for a separate session.
+1. Use the `writing-for-agents` skill in Engineering Improvement (`engineering-improvement`) for proposed changes to agent-facing guidance. If that skill is unavailable, record the proposed change and its evidence for a separate session.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. For a workstream, use the configured records to read work items, review findings, revision-linked checks and remediation. If the user supplies no scope, use the current session. Separate observed failures from hypotheses about their cause.
 

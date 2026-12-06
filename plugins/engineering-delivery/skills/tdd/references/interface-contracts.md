@@ -10,4 +10,4 @@ A **seam** is a place where behaviour can vary without editing at that point. An
 
 A contract states the owner, consumers, supported operations, semantics, guarantees, errors, relevant data or timing constraints and verification examples. It defines compatibility and migration behaviour where consumers use different revisions. Prefer tests at the public seam.
 
-Agree the contract with affected owners before concurrent implementation depends on it. Where a test reveals a design issue, return it to the contract owner for an explicit revision. Do not change the contract within the test-first loop.
+Agree the contract with affected owners before concurrent implementation depends on it. Where implementation reveals a design issue, return it to the contract owner to revise the contract explicitly. Revisit affected work once the revision is recorded.
