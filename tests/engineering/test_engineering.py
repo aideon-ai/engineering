@@ -1,4 +1,4 @@
-"""Check the distributable package and exercise the recursive Git lifecycle."""
+"""Check the repository marketplace and exercise the recursive Git lifecycle."""
 
 import json
 import os
@@ -13,7 +13,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLUGIN = ROOT / "plugins" / "engineering"
+PLUGINS = ROOT / "plugins"
+BUNDLE = "engineering"
+SPECIALISTS = (
+    "engineering-core", "engineering-discovery", "engineering-design", "engineering-planning",
+    "engineering-delivery", "engineering-assurance", "engineering-improvement",
+)
 SKILLS = {
     "intake", "specify", "plan-epics", "plan-features", "define-stories",
     "plan-tasks", "design-domains", "implement", "code-review", "verify", "integrate",
@@ -22,19 +27,20 @@ SKILLS = {
     "improve-codebase-architecture", "manage-workstream", "tdd", "handoff",
     "writing-for-agents", "retro", "to-questionnaire",
 }
-REFERENCES = {
+METHODOLOGY = {
     "principles", "work-model", "domain-model", "documentation-model",
     "git-lifecycle", "verification",
 }
-TEMPLATE_HANDOFFS = {
-    "requirements/proposed-specification.md": ("specify", "grill-with-docs", "plan-epics"),
-    "requirements/current-requirements.md": ("define-stories",),
-    "architecture/domain-and-interface.md": ("design-domains", "plan-features"),
-    "architecture/glossary-and-adr.md": ("design-domains",),
-    "work/work-item.md": ("plan-tasks", "implement", "code-review", "verify"),
-    "delivery/change-request.md": ("implement", "code-review", "integrate"),
-    "delivery/review-and-verification.md": ("verify", "code-review", "integrate"),
-    "delivery/handoff-and-integration.md": ("handoff", "manage-workstream", "integrate"),
+# Authoring templates travel with the skills that create the record.
+TEMPLATE_PRODUCERS = {
+    "proposed-specification.md": ("specify", "grill-with-docs", "improve-codebase-architecture"),
+    "current-requirements.md": ("define-stories",),
+    "domain-and-interface.md": ("design-domains",),
+    "glossary-and-adr.md": ("design-domains",),
+    "work-item.md": ("plan-epics", "plan-features", "define-stories", "plan-tasks", "triage", "diagnosing-bugs"),
+    "change-request.md": ("implement",),
+    "review-and-verification.md": ("code-review", "verify"),
+    "handoff-and-integration.md": ("handoff", "manage-workstream", "integrate"),
 }
 SETUP_SEEDS = (
     "agent-entry-point", "issue-tracker-github", "issue-tracker-gitlab",
@@ -43,11 +49,17 @@ SETUP_SEEDS = (
 )
 FENCED_EXAMPLE = re.compile(r"^```[^\n]*\n.*?^```[ \t]*$", re.M | re.S)
 LINK = re.compile(r"]\(([^\s()]+)\)")
+AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+AGENT_PLUGINS_FIELDS = {"$schema", "name", "version", "description", "author", "homepage",
+                        "repository", "license", "keywords", "extensions"}
+SKILLS_CLI = "skills@1.10.1"
+OPENCODE = "opencode-ai@1.19.6"
+SLASH_COMMAND = re.compile(r"`/engineering[a-z-]*:[a-z-]+`")
 
 
-def run(cwd, *args, env=None, expected_status=0):
+def run(cwd, *args, env=None, expected_status=0, timeout=30):
     result = subprocess.run(
-        args, cwd=cwd, env=env, text=True, capture_output=True, timeout=30, check=False
+        args, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout, check=False
     )
     if result.returncode != expected_status:
         raise AssertionError(
@@ -57,49 +69,82 @@ def run(cwd, *args, env=None, expected_status=0):
     return result.stdout.strip()
 
 
-class PackageTest(unittest.TestCase):
-    def check_package(self, package):
-        manifest = json.loads((package / ".claude-plugin/plugin.json").read_text())
-        self.assertEqual(manifest["name"], "engineering")
-        self.assertFalse({"dependencies", "hooks", "mcpServers"} & manifest.keys())
-        skills = list(package.glob("skills/*/SKILL.md"))
-        self.assertEqual({skill.parent.name for skill in skills}, SKILLS)
-        self.assertEqual(
-            {ref.stem for ref in (package / "references").glob("*.md")},
-            REFERENCES,
-        )
-        for skill in skills:
-            with self.subTest(skill=skill.parent.name):
-                frontmatter = re.match(r"\A---\n(.+?)\n---\n", skill.read_text(), re.S)
-                self.assertIsNotNone(frontmatter)
-                self.assertRegex(frontmatter[1], rf"(?m)^name: {skill.parent.name}$")
-                self.assertRegex(frontmatter[1], r"(?m)^description: \S")
-        for name, consumers in TEMPLATE_HANDOFFS.items():
-            with self.subTest(template=name):
-                self.assertIn("```markdown\n", (package / "templates" / name).read_text())
-                for skill in consumers:
-                    self.assertIn(
-                        f"../../templates/{name}",
-                        (package / "skills" / skill / "SKILL.md").read_text(),
-                    )
-        setup = package / "skills/setup-engineering"
-        for seed in SETUP_SEEDS:
-            with self.subTest(setup_seed=seed):
-                self.assertTrue((setup / "templates" / f"{seed}.md").is_file())
-                self.assertIn(f"templates/{seed}.md", (setup / "SKILL.md").read_text())
-        self.check_links(package)
+def manifest(path):
+    return json.loads(path.read_text())
 
-    def check_links(self, package):
-        for doc in package.rglob("*.md"):
+
+def skill_dirs():
+    return {path.parent.name: path.parent for path in PLUGINS.glob("*/skills/*/SKILL.md")}
+
+
+def copy_marketplace(destination, commit=False):
+    """Copy the installable files: both marketplace manifests and the plugin directories."""
+    destination.mkdir(parents=True)
+    for path in (".claude-plugin", ".agents", "plugins"):
+        shutil.copytree(ROOT / path, destination / path)
+    if commit:
+        run(destination, "git", "init", "-q")
+        run(destination, "git", "add", "-A")
+        run(destination, "git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-qm", "Marketplace fixture")
+    return destination
+
+
+def isolated_home(base):
+    """Environment for tools that read configuration from the home and XDG directories."""
+    home = base / "home"
+    home.mkdir(exist_ok=True)
+    return {**os.environ, "HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config"),
+            "XDG_DATA_HOME": str(home / ".local/share"), "XDG_CACHE_HOME": str(home / ".cache"),
+            "XDG_STATE_HOME": str(home / ".local/state"), "npm_config_cache": str(base / "npm"),
+            "DISABLE_TELEMETRY": "1", "DO_NOT_TRACK": "1", "OPENCODE_DISABLE_AUTOUPDATE": "1"}
+
+
+def initialized_commands(product, env, prefix="engineering"):
+    """Return the plugin skill commands a fresh headless session loads."""
+    with subprocess.Popen(
+        ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
+         "--verbose", "--setting-sources", "user", "--strict-mcp-config", "--tools", ""],
+        cwd=product, env=env, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+    ) as host:
+        output = queue.Queue()
+
+        def collect():
+            for line in host.stdout:
+                output.put(line)
+            output.put(None)
+
+        threading.Thread(target=collect, daemon=True).start()
+        host.stdin.write(json.dumps({"type": "control_request", "request_id": "init",
+                                     "request": {"subtype": "initialize"}}) + "\n")
+        host.stdin.flush()
+        try:
+            while (line := output.get(timeout=60)) is not None:
+                event = json.loads(line)
+                if event.get("type") == "control_response":
+                    result = event["response"]["response"]
+                    return sorted(command["name"] for command in result["commands"]
+                                  if command["name"].startswith(prefix))
+            raise AssertionError("Claude Code exited before initialising")
+        finally:
+            host.stdin.close()
+            host.kill()
+
+
+class PackageTest(unittest.TestCase):
+    def check_links(self, root, boundary=None):
+        """Check relative links and anchors. With a boundary, links must stay inside it."""
+        boundary = (boundary or root).resolve()
+        for doc in root.rglob("*.md"):
             for link in LINK.findall(FENCED_EXAMPLE.sub("", doc.read_text())):
-                if "://" in link or link.startswith("mailto:"):
+                if "://" in link or link.startswith(("mailto:", "/")):
                     continue
                 path, _, fragment = link.partition("#")
                 target = (doc.parent / path).resolve() if path else doc.resolve()
-                with self.subTest(document=doc.relative_to(package), link=link):
-                    self.assertTrue(target.is_relative_to(package.resolve()))
-                    self.assertTrue(target.is_file())
-                    if fragment:
+                with self.subTest(document=str(doc.relative_to(root)), link=link):
+                    self.assertTrue(target.is_relative_to(boundary), "link leaves its boundary")
+                    self.assertTrue(target.exists())
+                    if fragment and target.suffix == ".md":
                         headings = re.findall(
                             r"^#+ (.+)$", FENCED_EXAMPLE.sub("", target.read_text()), re.M
                         )
@@ -109,74 +154,134 @@ class PackageTest(unittest.TestCase):
                         }
                         self.assertIn(fragment, anchors)
 
-    def test_marketplace_entry_and_relocated_package(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            self.check_package(shutil.copytree(PLUGIN, Path(tmp) / "installed-engineering"))
-        run(ROOT, sys.executable, "scripts/package_plugins.py", "--check")
-        manifest = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
-        inventory = json.loads((ROOT / "skills.json").read_text())
-        version = manifest["metadata"]["version"]
-        packages = {entry["name"]: ROOT / entry["source"] for entry in manifest["plugins"]}
-        self.assertEqual(packages.keys(), inventory.keys() | {"engineering"})
-        seen = []
-        for name, package in packages.items():
-            with self.subTest(package=name), tempfile.TemporaryDirectory() as tmp:
-                relocated = shutil.copytree(package, Path(tmp) / name)
-                descriptor = json.loads((relocated / ".claude-plugin/plugin.json").read_text())
-                self.assertEqual(descriptor["name"], name)
-                self.assertEqual(descriptor["version"], version)
-                skills = sorted(path.parent.name for path in relocated.rglob("SKILL.md"))
-                if name == "engineering":
+    def test_inventory_and_manifests(self):
+        marketplace = manifest(ROOT / ".claude-plugin/marketplace.json")
+        version = marketplace["metadata"]["version"]
+        entries = {entry["name"]: entry for entry in marketplace["plugins"]}
+        self.assertEqual(list(entries), [BUNDLE, *SPECIALISTS])
+        self.assertEqual({p.name for p in PLUGINS.iterdir() if p.is_dir()}, set(entries))
+        found = sorted(path.parent.name for path in PLUGINS.glob("*/skills/*/SKILL.md"))
+        self.assertEqual(found, sorted(SKILLS), "each skill has exactly one maintained copy")
+        for name, entry in entries.items():
+            with self.subTest(plugin=name):
+                self.assertEqual(entry["source"], f"./plugins/{name}")
+                claude = manifest(PLUGINS / name / ".claude-plugin/plugin.json")
+                self.assertEqual((claude["name"], claude["version"]), (name, version))
+                self.assertEqual(claude["description"], entry["description"])
+                skills = list((PLUGINS / name).glob("skills/*/SKILL.md"))
+                if name == BUNDLE:
                     self.assertEqual(skills, [])
-                    self.assertEqual(descriptor["dependencies"],
-                                     [{"name": plugin, "version": version} for plugin in inventory])
+                    self.assertEqual(claude["dependencies"], list(SPECIALISTS))
                 else:
-                    self.assertEqual(skills, sorted(inventory[name]["skills"]))
-                    self.assertNotIn("dependencies", descriptor)
-                    self.assertEqual({ref.stem for ref in (relocated / "references").glob("*.md")}, REFERENCES)
-                    self.assertTrue((relocated / "LICENSE-AI-HERO").is_file())
-                    seen.extend(skills)
-                self.check_links(relocated)
-        self.assertEqual(sorted(seen), sorted(SKILLS))
-        triage = packages["engineering-core"] / "skills/triage"
-        for document in triage.glob("*.md"):
-            self.assertNotIn("`/triage`", document.read_text(), document.name)
+                    self.assertTrue(skills)
+                    self.assertNotIn("dependencies", claude)
+                    self.assertTrue((PLUGINS / name / "LICENSE").is_file())
+                    self.assertTrue((PLUGINS / name / "LICENSE-AI-HERO").is_file())
+        codex = manifest(ROOT / ".agents/plugins/marketplace.json")
+        self.assertEqual(codex["name"], marketplace["name"])
+        self.assertEqual([(entry["name"], entry["source"]["path"]) for entry in codex["plugins"]],
+                         [(name, f"./plugins/{name}") for name in SPECIALISTS])
+        for name in SPECIALISTS:
+            with self.subTest(portable_manifest=name):
+                portable = manifest(PLUGINS / name / "plugin.json")
+                self.assertEqual(portable["$schema"], AGENT_PLUGINS_SCHEMA)
+                self.assertLessEqual(portable.keys(), AGENT_PLUGINS_FIELDS)
+                claude = manifest(PLUGINS / name / ".claude-plugin/plugin.json")
+                for field in ("name", "version", "description", "license"):
+                    self.assertEqual(portable[field], claude[field])
+        self.assertFalse((PLUGINS / BUNDLE / "plugin.json").exists(), "the bundle is Claude Code only")
+        notices = {(directory / "LICENSE.txt").read_text() for directory in skill_dirs().values()}
+        self.assertEqual(len(notices), 1)
+        notice = notices.pop()
+        self.assertIn((ROOT / "LICENSE").read_text().strip(), notice)
+        self.assertIn((ROOT / "LICENSE-AI-HERO").read_text().strip(), notice)
+        for skill, directory in skill_dirs().items():
+            with self.subTest(skill=skill):
+                frontmatter = re.match(r"\A---\n(.+?)\n---\n", (directory / "SKILL.md").read_text(), re.S)
+                self.assertIsNotNone(frontmatter)
+                self.assertRegex(frontmatter[1], rf"(?m)^name: {skill}$")
+                self.assertRegex(frontmatter[1], r"(?m)^description: \S")
+                self.assertRegex(frontmatter[1], r"(?m)^license: .*LICENSE\.txt")
+
+    def test_each_skill_is_self_contained(self):
+        for skill, directory in skill_dirs().items():
+            with self.subTest(skill=skill), tempfile.TemporaryDirectory() as tmp:
+                # Install the skill directory alone, as a skill installer would.
+                alone = shutil.copytree(directory, Path(tmp) / skill, symlinks=True)
+                self.assertFalse([p for p in alone.rglob("*") if p.is_symlink()])
+                self.check_links(alone)
+                for document in alone.rglob("*.md"):
+                    self.assertNotRegex(document.read_text(), SLASH_COMMAND, document.name)
+
+    def test_templates_and_setup_seeds(self):
+        skills = skill_dirs()
+        copies = {}
+        for path in PLUGINS.glob("*/skills/*/assets/**/*.md"):
+            copies.setdefault(path.name, []).append(path)
+        for name, paths in copies.items():
+            with self.subTest(asset=name):
+                self.assertEqual(len({path.read_bytes() for path in paths}), 1, "copies have drifted")
+        for name, producers in TEMPLATE_PRODUCERS.items():
+            for skill in producers:
+                with self.subTest(template=name, producer=skill):
+                    template = skills[skill] / "assets" / name
+                    self.assertIn("```markdown\n", template.read_text())
+                    self.assertIn(f"assets/{name}", (skills[skill] / "SKILL.md").read_text()
+                                  + "".join(p.read_text() for p in skills[skill].glob("references/*.md")))
+        setup = skills["setup-engineering"]
+        for seed in SETUP_SEEDS:
+            with self.subTest(setup_seed=seed):
+                self.assertTrue((setup / "assets" / f"{seed}.md").is_file())
+                self.assertIn(f"assets/{seed}.md", (setup / "SKILL.md").read_text())
+
+    def test_repository_documentation(self):
+        self.assertEqual({p.stem for p in (ROOT / "docs/methodology").glob("*.md")}, METHODOLOGY)
+        with tempfile.TemporaryDirectory() as tmp:
+            top = Path(tmp)
+            for document in ("README.md", "HISTORY.md", "UPSTREAM.md"):
+                (top / document).symlink_to(ROOT / document)
+            for document in top.iterdir():
+                with self.subTest(document=document.name):
+                    for link in LINK.findall(FENCED_EXAMPLE.sub("", document.read_text())):
+                        path = link.partition("#")[0]
+                        if path and "://" not in link and not link.startswith("mailto:"):
+                            self.assertTrue((ROOT / path).exists(), link)
+        self.check_links(ROOT / "docs", ROOT)
 
     @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CLAUDE") == "1", "opt-in host check")
-    def test_claude_marketplace_install_from_product_checkout(self):
+    def test_claude_installs_each_plugin_without_its_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp).resolve()
             product = base / "product"
             product.mkdir()
             run(product, "git", "init", "-q")
-            marketplace = base / "marketplace"
-            marketplace.mkdir()
-            shutil.copytree(ROOT / ".claude-plugin", marketplace / ".claude-plugin")
-            shutil.copytree(ROOT / "dist", marketplace / "dist")
-            inventory = json.loads((ROOT / "skills.json").read_text())
+            marketplace = copy_marketplace(base / "marketplace")
             snapshots = []
-            for name in (*inventory, "engineering"):
+            for name in (*SPECIALISTS, BUNDLE):
                 env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / f"host-{name}")}
                 run(product, "claude", "plugin", "marketplace", "add", str(marketplace), env=env)
                 run(product, "claude", "plugin", "install", f"{name}@aideon-engineering", env=env)
-                installed = run(product, "claude", "plugin", "list", "--json", env=env)
-                entries = {entry["id"].split("@")[0]: entry for entry in json.loads(installed)
+                installed = json.loads(run(product, "claude", "plugin", "list", "--json", env=env))
+                entries = {entry["id"].split("@")[0]: entry for entry in installed
                            if entry["id"].endswith("@aideon-engineering")}
-                self.assertEqual(entries.keys(), (inventory.keys() | {name}) if name == "engineering" else {name})
-                snapshots.extend(entries.items())
+                expected = {BUNDLE, *SPECIALISTS} if name == BUNDLE else {name}
+                self.assertEqual(entries.keys(), expected)
+                owned = {f"{plugin}:{skill.parent.name}" for plugin in entries
+                         for skill in (PLUGINS / plugin).glob("skills/*/SKILL.md")}
+                with self.subTest(installation=name):
+                    self.assertEqual(initialized_commands(product, env), sorted(owned), "each skill loads once")
+                snapshots.append((name, entries))
+            # A local marketplace must stay present to load, but installed copies must not use it.
             shutil.rmtree(marketplace)
-            for name, entry in snapshots:
-                installed_path = Path(entry["installPath"])
-                self.assertFalse(installed_path.is_relative_to(product))
-                self.assertFalse(installed_path.is_relative_to(marketplace))
-                self.assertEqual(
-                    sorted(path.parent.name for path in installed_path.rglob("SKILL.md")),
-                    sorted(inventory.get(name, {}).get("skills", [])),
-                )
-                self.check_links(installed_path)
+            for name, entries in snapshots:
+                with self.subTest(installation=name):
+                    for plugin, entry in entries.items():
+                        installed_path = Path(entry["installPath"])
+                        self.assertFalse(installed_path.is_relative_to(marketplace))
+                        self.check_links(installed_path)
 
     @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CLAUDE") == "1", "opt-in host check")
-    def test_claude_upgrade_replaces_skill_namespace(self):
+    def test_claude_upgrade_from_0_6_0(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp).resolve()
             product = base / "product"
@@ -184,69 +289,105 @@ class PackageTest(unittest.TestCase):
             run(product, "git", "init", "-q")
             marketplace = base / "marketplace"
             marketplace.mkdir()
-            shutil.copytree(PLUGIN, marketplace / "plugins" / "engineering")
-            manifest_path = marketplace / ".claude-plugin" / "marketplace.json"
-            manifest_path.parent.mkdir()
-            manifest_path.write_text(json.dumps({
-                "name": "aideon-engineering", "owner": {"name": "Aideon AI"},
-                "plugins": [{"name": "engineering", "source": "./plugins/engineering"}],
-            }))
+            archive = subprocess.run(["git", "archive", "v0.6.0", ".claude-plugin", "dist"],
+                                     cwd=ROOT, capture_output=True, check=True).stdout
+            subprocess.run(["tar", "-x", "-C", str(marketplace)], input=archive, check=True)
             env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / "host")}
             run(product, "claude", "plugin", "marketplace", "add", str(marketplace), env=env)
-            run(product, "claude", "plugin", "install", "engineering@aideon-engineering", env=env)
+            run(product, "claude", "plugin", "install", f"{BUNDLE}@aideon-engineering", env=env)
+            before = initialized_commands(product, env)
+            shutil.rmtree(marketplace)
+            copy_marketplace(marketplace)
+            run(product, "claude", "plugin", "marketplace", "update", "aideon-engineering", env=env)
+            for name in (BUNDLE, *SPECIALISTS):
+                run(product, "claude", "plugin", "update", f"{name}@aideon-engineering", env=env, timeout=60)
+            installed = json.loads(run(product, "claude", "plugin", "list", "--json", env=env))
+            version = manifest(ROOT / ".claude-plugin/marketplace.json")["metadata"]["version"]
+            for entry in installed:
+                if entry["id"].endswith("@aideon-engineering"):
+                    with self.subTest(plugin=entry["id"]):
+                        self.assertEqual(entry["version"], version)
+                        self.assertFalse(entry.get("errors"))
+                        self.check_links(Path(entry["installPath"]))
+            after = initialized_commands(product, env)
+            self.assertEqual(after, before, "0.7.0 keeps the 0.6.0 commands without duplicates")
 
-            # The control stream uses the same plugin reload operation as the
-            # interactive command. It does not submit a prompt or need credentials.
-            with subprocess.Popen(
-                ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
-                 "--verbose", "--setting-sources", "user", "--strict-mcp-config", "--tools", ""],
-                cwd=product, env=env, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            ) as host:
-                output = queue.Queue()
+    @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_GITHUB") == "1", "opt-in network check")
+    def test_claude_github_tag_pin_and_tracking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            product = base / "product"
+            product.mkdir()
+            run(product, "git", "init", "-q")
+            tag = os.environ.get("ENGINEERING_TEST_TAG", "v0.6.0")
+            for source, label in ((f"aideon-ai/engineering@{tag}", "pinned"), ("aideon-ai/engineering", "tracked")):
+                with self.subTest(installation=label):
+                    env = {**os.environ, "CLAUDE_CONFIG_DIR": str(base / label)}
+                    run(product, "claude", "plugin", "marketplace", "add", source, env=env, timeout=120)
+                    run(product, "claude", "plugin", "install", f"{BUNDLE}@aideon-engineering", env=env, timeout=120)
+                    run(product, "claude", "plugin", "marketplace", "update", "aideon-engineering", env=env, timeout=120)
+                    clone = next((base / label / "plugins/marketplaces").iterdir())
+                    described = run(clone, "git", "describe", "--tags", "--always")
+                    published = manifest(clone / ".claude-plugin/marketplace.json")["metadata"]["version"]
+                    if label == "pinned":
+                        self.assertEqual(described, tag)
+                    installed = json.loads(run(product, "claude", "plugin", "list", "--json", env=env))
+                    versions = {entry["version"] for entry in installed if entry["id"].endswith("@aideon-engineering")}
+                    self.assertEqual(versions, {published})
 
-                def collect():
-                    for line in host.stdout:
-                        output.put(line)
-                    output.put(None)
+    @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_CODEX") == "1", "opt-in host check")
+    def test_codex_installs_each_specialist_without_its_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            product = base / "product"
+            product.mkdir()
+            run(product, "git", "init", "-q")
+            marketplace = copy_marketplace(base / "marketplace")
+            installed = {}
+            for name in SPECIALISTS:
+                env = {**os.environ, "CODEX_HOME": str(base / f"codex-{name}")}
+                Path(env["CODEX_HOME"]).mkdir()
+                run(product, "codex", "plugin", "marketplace", "add", str(marketplace), env=env)
+                result = json.loads(run(product, "codex", "plugin", "add", f"{name}@aideon-engineering",
+                                        "--json", env=env, timeout=60))
+                installed[name] = (env, Path(result["installedPath"]))
+            shutil.rmtree(marketplace)
+            for name, (env, path) in installed.items():
+                with self.subTest(plugin=name):
+                    self.assertFalse(path.is_relative_to(marketplace))
+                    self.check_links(path)
+                    prompt = run(product, "codex", "debug", "prompt-input", "hello", env=env, timeout=60)
+                    listed = set(re.findall(r"engineering-[a-z]+:[a-z-]+", prompt))
+                    owned = {f"{name}:{skill.parent.name}" for skill in (PLUGINS / name).glob("skills/*/SKILL.md")}
+                    self.assertEqual(listed, owned)
 
-                reader = threading.Thread(target=collect, daemon=True)
-                reader.start()
+    @unittest.skipUnless(os.environ.get("ENGINEERING_TEST_SKILLS") == "1", "opt-in host check")
+    def test_skills_installer_and_opencode_use_each_skill_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            env = isolated_home(base)
+            marketplace = copy_marketplace(base / "marketplace", commit=True)
+            product = base / "product"
+            product.mkdir()
+            run(product, "git", "init", "-q")
+            run(product, "npx", "-y", SKILLS_CLI, "add", str(marketplace), "--skill", "*",
+                "--agent", "codex", "--agent", "opencode", "--copy", "-y", env=env, timeout=300)
+            shutil.rmtree(marketplace)
+            installed = product / ".agents/skills"
+            self.assertEqual({path.name for path in installed.iterdir()}, SKILLS)
+            for skill in SKILLS:
+                with self.subTest(skill=skill):
+                    self.check_links(installed / skill)
+                    ours = {path.relative_to(skill_dirs()[skill]) for path in skill_dirs()[skill].rglob("*")
+                            if path.is_file()}
+                    theirs = {path.relative_to(installed / skill) for path in (installed / skill).rglob("*")
+                              if path.is_file()}
+                    self.assertLessEqual(ours, theirs, "the installer copies every supporting file")
+            listed = run(product, "npx", "-y", OPENCODE, "debug", "skill", env=env, timeout=300)
+            found = {Path(location).parent.name for location in
+                     re.findall(r'"location": "([^"]+/SKILL\.md)"', listed)}
+            self.assertEqual(found & SKILLS, SKILLS)
 
-                def commands(operation):
-                    host.stdin.write(json.dumps({
-                        "type": "control_request", "request_id": operation,
-                        "request": {"subtype": operation},
-                    }) + "\n")
-                    host.stdin.flush()
-                    while (line := output.get(timeout=30)) is not None:
-                        event = json.loads(line)
-                        if event.get("type") == "control_response":
-                            response = event["response"]
-                            self.assertEqual(response["request_id"], operation)
-                            self.assertEqual(response["subtype"], "success", response)
-                            result = response["response"]
-                            self.assertEqual(result.get("error_count", 0), 0, result)
-                            return {command["name"] for command in result["commands"]
-                                    if command["name"].startswith("engineering")}
-                    self.fail(f"Claude Code exited during {operation}")
-
-                try:
-                    self.assertEqual(commands("initialize"), {f"engineering:{skill}" for skill in SKILLS})
-                    shutil.copytree(ROOT / "dist", marketplace / "dist")
-                    shutil.copyfile(ROOT / ".claude-plugin" / "marketplace.json", manifest_path)
-                    run(product, "claude", "plugin", "marketplace", "update", "aideon-engineering", env=env)
-                    run(product, "claude", "plugin", "update", "engineering@aideon-engineering", env=env)
-                    inventory = json.loads((ROOT / "skills.json").read_text())
-                    self.assertEqual(commands("reload_plugins"), {
-                        f"{plugin}:{skill}" for plugin, group in inventory.items() for skill in group["skills"]
-                    })
-                finally:
-                    host.stdin.close()
-                    try:
-                        host.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        host.kill()
-                    reader.join(timeout=5)
 
 
 class LifecycleTest(unittest.TestCase):

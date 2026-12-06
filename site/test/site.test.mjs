@@ -73,26 +73,27 @@ test('every built page is reachable under the Pages base path, with valid intern
   await page.close();
 });
 
-test('the catalogue and commands agree with the marketplace', async () => {
-  const inventory = await loadJSON('../../skills.json');
+test('the catalogue and commands agree with the plugin directories', async () => {
   const marketplace = await loadJSON('../../.claude-plugin/marketplace.json');
-  const available = new Set(marketplace.plugins.map(({ name }) => name));
+  const root = fileURLToPath(new URL('../../', import.meta.url));
   const page = await browser.newPage();
   await page.goto(origin + base + 'skills/');
   assert.equal(await page.locator('main a[href^="/engineering/skills/"]').count(), 28);
-  for (const [plugin, { skills }] of Object.entries(inventory)) {
-    const installed = available.has(plugin) ? plugin : 'engineering';
+  for (const { name: plugin, source } of marketplace.plugins) {
+    const skills = (await readdir(resolve(root, source, 'skills'), { withFileTypes: true }).catch(() => []))
+      .filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+    if (plugin === 'engineering') {
+      assert.equal(skills.length, 0);
+      continue;
+    }
     for (const skill of skills) {
       await page.goto(origin + base + `skills/${skill}/`);
-      assert.equal(await page.getByText(`/${installed}:${skill}`, { exact: true }).count(), 1);
-      assert.equal(await page.getByRole('link', { name: 'Add the marketplace' }).getAttribute('href'),
-        base + 'getting-started/#claude-code');
-      const packaged = page.getByRole('link', { name: 'Packaged agent instructions' });
-      if (installed === plugin) {
-        assert.ok((await packaged.getAttribute('href')).endsWith(`/dist/plugins/${plugin}/skills/${skill}/SKILL.md`));
-      } else {
-        assert.equal(await packaged.count(), 0);
+      for (const command of [`/${plugin}:${skill}`, `$${plugin}:${skill}`,
+        `claude plugin install ${plugin}@aideon-engineering`, `codex plugin add ${plugin}@aideon-engineering`]) {
+        assert.equal(await page.getByText(command, { exact: true }).count(), 1, command);
       }
+      assert.ok((await page.getByRole('link', { name: 'Skill directory' }).getAttribute('href'))
+        .endsWith(`/tree/main/plugins/${plugin}/skills/${skill}`));
       for (const name of ['When to skip', 'Inputs', 'Outputs', 'Provenance']) {
         assert.equal(await page.getByRole('heading', { name, exact: true }).count(), 1);
       }
@@ -102,9 +103,6 @@ test('the catalogue and commands agree with the marketplace', async () => {
 });
 
 test('visitors can adopt Engineering, evaluate it or find a workflow from the homepage', async () => {
-  const marketplace = await loadJSON('../../.claude-plugin/marketplace.json');
-  const skillPath = marketplace.plugins.length > 1
-    ? 'dist/plugins/engineering-assurance/skills/verify' : 'plugins/engineering/skills/verify';
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(origin + base);
   const main = page.getByRole('main');
@@ -144,7 +142,9 @@ test('visitors can adopt Engineering, evaluate it or find a workflow from the ho
   await copy.click();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()),
     /claude plugin marketplace add aideon-ai\/engineering/);
-  assert.ok((await main.locator('pre').last().innerText()).includes(skillPath));
+  const commands = await main.locator('pre').allInnerTexts();
+  assert.ok(commands.some((text) => text.includes('codex plugin add engineering-assurance@aideon-engineering')));
+  assert.ok(commands.some((text) => text.includes('npx skills add aideon-ai/engineering --skill verify')));
   assert.equal(await main.getByRole('link', { name: 'setup-engineering' }).getAttribute('href'),
     base + 'skills/setup-engineering/');
   await main.getByRole('link', { name: 'Follow the defect workflow' }).click();

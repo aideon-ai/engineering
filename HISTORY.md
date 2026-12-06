@@ -1,6 +1,6 @@
 # Engineering release history
 
-Engineering began by adapting [AI Hero](plugins/engineering/UPSTREAM.md) to domain-oriented development in monorepos. It retains upstream techniques for questioning, investigation, design and implementation, and adds persistent work records, domain-bounded Tasks, independent assurance and recursive integration.
+Engineering began by adapting [AI Hero](UPSTREAM.md) to domain-oriented development in monorepos. It retains upstream techniques for questioning, investigation, design and implementation, and adds persistent work records, domain-bounded Tasks, independent assurance and recursive integration.
 
 | Release | What changed | Imported commit |
 | --- | --- | --- |
@@ -10,5 +10,10 @@ Engineering began by adapting [AI Hero](plugins/engineering/UPSTREAM.md) to doma
 | 0.3.1 | Exercised changing contracts, stale evidence and ownership across concurrent sessions. | `94b9eed` |
 | 0.4.0 | Established reusable artefact templates and provider-independent repository configuration. | `63175bd` |
 | 0.5.0 | Strengthened review, test design, requirements, migration and architecture guidance. Independently exercised the release corrections in local fixtures. | `9a897fe` |
+
+| Release | What changed | Tag |
+| --- | --- | --- |
+| 0.6.0 | Divided the skills into seven specialist plugins and a bundle that installs them. | `v0.6.0` |
+| 0.7.0 | Made the plugin directories the maintained source and each skill self-contained. Added Codex and Agent Plugins metadata, and removed the generated distribution tree. Commands are unchanged from 0.6.0. | `v0.7.0` |
 
 The standalone marketplace imports the Engineering plugin and selected evaluation history from its original development repository. Git path filtering preserved the order, authorship and content of the relevant changes while producing new commit IDs. Evaluation records that identify private hosted fixtures remain in the original repository. The [0.5.0 remediation record](tests/engineering/quality-remediation.md) pins the unchanged plugin tree and distinguishes fixture results from production evidence.

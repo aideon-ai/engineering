@@ -1,16 +1,18 @@
-name: Marketplace packages
+name: Marketplace plugins
 on:
   pull_request:
     paths:
+      - .agents/**
       - .claude-plugin/**
       - .github/workflows/packages.yml
-      - dist/**
-      - docs/command-migration.md
+      - docs/**
       - plugins/**
-      - scripts/package_plugins.py
-      - skills.json
       - tests/**
       - LICENSE
+      - LICENSE-AI-HERO
+      - README.md
+      - HISTORY.md
+      - UPSTREAM.md
   push:
     branches: [main]
 

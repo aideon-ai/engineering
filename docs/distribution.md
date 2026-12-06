@@ -1,8 +1,8 @@
 # Engineering marketplace distribution
 
-Keep seven specialist plugins and one complete bundle. Each specialist should perform its own activities with a local copy of the guidance it uses. A workflow can recommend a skill from another plugin and hand off the artefact that skill needs.
+The repository is the marketplace. Each specialist plugin is a directory under `plugins/`, and agents install the committed files. There is no build step and no generated distribution tree.
 
-This audit covers the 0.5.0 marketplace at `b978427`. The split targets 0.6.0.
+This record describes the 0.7.0 layout. Release 0.6.0 introduced the split, but generated its plugins from one source plugin into `dist/`. Release 0.7.0 makes the plugin directories the maintained source.
 
 ## Plugin boundaries
 
@@ -16,23 +16,29 @@ This audit covers the 0.5.0 marketplace at `b978427`. The split targets 0.6.0.
 | `engineering-assurance` | `code-review`, `verify`, `integrate` |
 | `engineering-improvement` | `handoff`, `writing-for-agents`, `retro` |
 
-## Cross-plugin reads
+The `engineering` plugin contains no skills. It is a Claude Code bundle that depends on the seven specialists.
 
-The audit resolved relative Markdown links from the 28 skills, their supporting files, the six methodology references and the templates. Classify each cross-plugin link by what the activity does with it.
+## Independence
 
-| Consumer | Material it reads | Package treatment |
-| --- | --- | --- |
-| Design and Planning | Test seam selection in `tdd/TEST-DESIGN.md` | Include the test design guide. |
-| Assurance | Test quality in `tdd/TEST-DESIGN.md` | Include the same guide. |
-| Assurance | Security and operations guidance from `design-domains` | Include both specialist guides. |
-| Discovery | Domain language guidance in `design-domains/SKILL.md` | Put the procedure in a support file that Design and Discovery can include. |
-| Any package that includes the documentation model | The decision map structure in `wayfinder/SKILL.md` | Put the map and decision record structures in a support file. Keep the `wayfinder` procedure in Discovery. |
+Each level can be installed without the others.
 
-Include specialist material as ordinary Markdown outside skill discovery directories when the package excludes the skill that defines it. Retain anchors and conditional loading. Keep the six methodology references and shared templates in their existing canonical locations. Release packaging can copy reference and template files and rewrite links within each package.
+| Level | Requirement |
+| --- | --- |
+| Skill | The skill directory contains everything its instructions link to. Supporting material goes in the skill's `references/`, and templates go in its `assets/`. A copied skill directory works without its plugin. |
+| Plugin | A specialist contains only its own skills. Installing it doesn't add another plugin. |
+| Marketplace | The Claude Code and Codex marketplace files list the same plugin directories. |
 
-## Workflow hand-offs
+The [methodology documents](methodology/) describe Engineering as a whole. They are repository documentation, and the site publishes them. Skills do not read them at run time. A skill states the rules its activity needs in its own instructions or references.
 
-Cross-plugin skill calls are transitions between activities. A hand-off identifies the destination and records the relevant work item, proposal, change request or evidence. Where the host cannot invoke the destination, return the hand-off for a session with that plugin installed.
+## Templates and records
+
+A template is an authoring structure for the skill that produces the record. Each producing skill has a copy in its `assets/`. When several skills produce the same record, the copies must be identical, and the tests compare them.
+
+A skill that consumes or assesses a record states the information it needs from that record. It does not need the producing skill, or that skill's template, to be installed. A consumer includes a full template only where it must create or repair the record.
+
+## Workflow handoffs
+
+A transition to another activity names the destination skill and its plugin. It gives the intended outcome, the inputs and the handoff record. Each transition ends with this fallback: "If the skill is unavailable, return the handoff for a separate session." Skill instructions don't contain agent-specific commands. The installation guidance and the site catalogue give the command for each agent.
 
 | Source | Transitions |
 | --- | --- |
@@ -40,24 +46,35 @@ Cross-plugin skill calls are transitions between activities. A hand-off identifi
 | Discovery | Diagnosis hands repository changes to Delivery. Prototypes can feed Design or Delivery. Clarification and decision mapping can hand findings to Design or Improvement. |
 | Design | Architecture improvement can hand an unresolved decision to Discovery. |
 | Planning | Feature and Task planning hand unresolved boundaries or contracts to Design. |
-| Delivery | The `implement` skill refers evidence-only work to Assurance. The manager sends review, verification and acceptance requests to Assurance. Test-driven development can refer an unresolved public interface to Design. |
-| Assurance and Improvement | The activities can run with local guidance and project artefacts. Review, verification and integration belong to the same plugin. |
+| Delivery | The `implement` skill refers evidence-only work to Assurance. The manager sends review, verification and acceptance requests to Assurance. The `implement` and `tdd` skills send a contract change to the owner of the contract. |
+| Assurance and Improvement | The activities run with local guidance and project records. Review, verification and integration belong to the same plugin. |
 
-A manager using Delivery alone can assign code changes and record a review hand-off. An Assurance session can use that record to review, verify and accept the change. The manager resumes from the resulting revision and acceptance record.
+## Manifests
 
-## Package and upgrade
+| File | Reader | Contents |
+| --- | --- | --- |
+| `.claude-plugin/marketplace.json` | Claude Code and the skills installer | The bundle and each specialist, with `./plugins/<name>` sources |
+| `.agents/plugins/marketplace.json` | Codex | Each specialist, with a local source |
+| `plugins/<name>/plugin.json` | Codex and other [Agent Plugins](https://agent-plugins.org/) readers | Portable plugin metadata |
+| `plugins/<name>/.claude-plugin/plugin.json` | Claude Code | The same metadata, and the bundle's dependencies |
 
-Use one checked-in map of skill names to plugins. Use it to generate the marketplace entries, release packages and site catalogue. Edit canonical material in the repository and generate the files used for distribution. Validate their link targets and anchors from an unrelated checkout. Preserve required notices in every package that contains upstream material.
+The bundle lists its dependencies without a version constraint. A version constraint makes Claude Code look up a `<plugin>--v<version>` tag over SSH, and the installation stalls where SSH access to GitHub is unavailable. The marketplace revision fixes the versions instead. Codex does not resolve plugin dependencies. Its marketplace omits the bundle.
 
-Use the same version for the specialist plugins and bundle. Pin the bundle dependencies to that release. The installation command stays `claude plugin install engineering@aideon-engineering`. Claude Code prefixes each skill command with its plugin name. After the split, `/engineering:verify` becomes `/engineering-assurance:verify`. Publish the command map with the upgrade instructions. The proposed bundle contains no skill aliases or additional skill copies. [Claude Code plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies) · [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference)
+## Versions
 
-Claude Code 2.1.336 validated two fixture packages. The bundle installation added its exact-version Assurance dependency. Installing Assurance separately added only Assurance. Each installation used temporary settings and a separate product directory. In a second fixture, the command line upgraded a skill-bearing 0.5.0 package to a 0.6.0 bundle. The upgraded bundle contained zero skills, and Claude Code installed Assurance with the moved skill. Skill discovery after reloading a running session remains unverified.
+`main` is the accepted distribution. Development happens on branches. A tag such as `v0.7.0` marks a fixed release, and a GitHub release publishes its notes.
+
+Each manifest contains the release version. Claude Code and Codex refresh an installed plugin only when its version changes. Every release must change the version in all manifests. A marketplace added without a ref follows `main`. A marketplace added with a tag stays on that release. To change the tag, remove the marketplace and add it again.
 
 ## Release checks
 
-1. Compare the 28 packaged skills with the source inventory. Expect one executable copy of each skill in the full installation.
-2. Install each specialist with a fresh configuration and the marketplace source absent during discovery. Expect only its skills and local support files.
-3. Install the complete bundle in a fresh configuration. Expect all seven specialists at the bundle version.
-4. Upgrade an existing 0.5.0 installation. Reload the plugins and confirm that the new commands replace the old commands.
-5. Run a standalone Assurance session and a Delivery-to-Assurance hand-off in a separate product checkout. Keep AI Hero absent. Verify that the receiving session can resolve the artefacts and apply current evidence.
-6. Rerun the existing regression checks. Review new documentation and site text with Vale and LanguageTool before pushing.
+The [evaluation guide](../tests/engineering/README.md) gives the commands.
+
+1. Check containment. Copy each skill alone and resolve every link inside it.
+2. Check discovery. Expect one copy of each of the 28 skills across the specialists, and none in the bundle.
+3. Install each skill alone with the skills installer, and check that OpenCode discovers it.
+4. Install each specialist in Claude Code and Codex with a fresh configuration. Expect only its skills.
+5. Install the bundle in Claude Code. Expect all seven specialists at the release version.
+6. Upgrade a 0.6.0 installation. Expect the same commands and no duplicate skills.
+7. Install from GitHub pinned to a tag, and following `main`.
+8. Review new documentation and site text with Vale and LanguageTool before pushing.

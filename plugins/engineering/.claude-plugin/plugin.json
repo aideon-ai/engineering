@@ -1,8 +1,20 @@
 {
   "name": "engineering",
-  "version": "0.5.0",
+  "version": "0.7.0",
+  "description": "Install the complete Engineering methodology.",
   "author": {
-    "name": "Jolyon Suthers"
+    "name": "Aideon AI"
   },
-  "description": "Clarify, design, plan and deliver software changes through independent engineering sessions and recursive Git integration."
+  "homepage": "https://aideon-ai.github.io/engineering/",
+  "repository": "https://github.com/aideon-ai/engineering",
+  "license": "MIT",
+  "dependencies": [
+    "engineering-core",
+    "engineering-discovery",
+    "engineering-design",
+    "engineering-planning",
+    "engineering-delivery",
+    "engineering-assurance",
+    "engineering-improvement"
+  ]
 }

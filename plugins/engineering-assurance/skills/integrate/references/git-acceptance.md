@@ -1,0 +1,29 @@
+# Git acceptance
+
+## Accept, merge and close
+
+1. Confirm that the change request targets its declared receiving branch. Use the configured Git workflow to inspect the change and obtain appropriate verification, including verification of the candidate merge state where relevant.
+2. Record the acceptance decision and evidence in the configured review or work record. A durable Markdown record can supply this when the review surface has no native acceptance facility.
+3. Merge into the declared receiving branch using the allowed strategy and retention policy. Confirm the actual merge and the definition of done before updating the work item's disposition. Use explicit closure when review and tracking are separate, or when native closure does not correspond to the receiving branch and acceptance.
+4. Link the merge and the acceptance decision from the work item where the native record does not establish both. Child closure indicates acceptance into the parent. Release or arrival on the default branch follows the rest of the branch stack.
+
+## Recover an interrupted acceptance
+
+If the tracker update failed after a merge, recover the intended disposition. Use the review record and Git to confirm the accepted result on the declared receiving branch. For squash or rebase, use the recorded landed revision when the original head is no longer an ancestor. Check the current tracker state and complete only the outstanding update.
+
+## Parent integration
+
+The parent owner accepts child changes progressively, in dependency order. Each child targets the parent branch. After a meaningful batch, reconcile contracts, code, tests and documentation, and verify the combined state. The parent branch is the base for subsequent work. Once the required child work and the parent criteria are satisfied, submit the parent change request to its own receiving branch. Review, verification and acceptance then repeat at that level.
+
+Independently tracked repository changes in the parent, such as composition, conflict remediation after a merge or shared documentation reconciliation, belong in an integration implementation Task. That Task branches from the parent after the necessary prerequisites land and submits its change to the parent. Routine merge conflict resolution belongs on the relevant child branch before acceptance. Parent acceptance by itself requires no extra issue or branch.
+
+## When work changes
+
+| Event | Action |
+| --- | --- |
+| Receiving branch advances | Reassess the diff and the candidate merge state against the new base. Update the child branch only as needed under repository policy. Refresh affected evidence before acceptance. |
+| Shared interface changes | Confirm that the contract change and its compatibility or migration plan are recorded and that affected work is notified. Rerun contract and integration checks once affected branches are updated. |
+| Requirements change during delivery | Confirm that the proposal or issue traces the changed requirement to affected work, documents and tests. Reassess prior evidence before merging. |
+| Parent integration fails | Record the failing parent revision, the expected outcome and the reproduction evidence. Route unmerged defects back to the author. For changes needed in the combined state, open a remediation Task based on the parent, or revert through the same reviewable lifecycle when necessary. Repeat affected checks after the correction lands. |
+| A child is reverted or invalidated | Reopen or replace its issue with links to the original acceptance and the invalidating change. Reassess dependent work and parent acceptance against the new state. |
+| Examined revision or relevant criteria change | Apply the [evidence validity rules](acceptance-inputs.md#evidence-validity) before relying on past findings. |

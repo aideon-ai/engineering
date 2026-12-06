@@ -6,14 +6,22 @@ Run from the marketplace checkout.
 
 ```sh
 python3 -B -m unittest discover -s tests/engineering -v
-ENGINEERING_TEST_CLAUDE=1 python3 -B -m unittest discover -s tests/engineering -v
 ```
 
-The first run checks the relocated package, the 28 skill entry points, the six references and their relative links. It exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
+The default run checks the manifests, the 28 skills and their licence notices. It copies each skill alone and resolves every link inside it. It checks that copies of a template in several producing skills are identical, and that the repository documentation links resolve.
+
+The same run exercises concurrent child worktrees, base advancement, a failed Feature check, a branch for remediation, merge through Epic to `main`, evidence-only verification and ADR retrieval after branch deletion. The Git fixture models merge effects locally. It uses no GitHub issues, PRs or release credentials.
 
 The ADR fixture creates and supersedes an ADR within temporary branches. It compares merge-commit, squash and rebase integration. For squash and rebase, it checks that a fresh branch-only clone lacks the referenced SHA and a clone fetching the retained tag can recover the original file.
 
-The opt-in test stages the local marketplace in a temporary directory, installs Engineering through Claude Code from a separate product checkout, checks that Engineering is the only non-built-in plugin, removes the staging directory and verifies the installed copy. The production marketplace continues to install from GitHub.
+Opt-in checks install the plugins with temporary configurations and a separate product checkout. Set a variable to run each group.
+
+| Variable | Checks |
+| --- | --- |
+| `ENGINEERING_TEST_CLAUDE=1` | Claude Code installs each specialist and the bundle from a staged copy of the marketplace. Each installation contains only its skills, and the installed files remain after the test removes the copy. A 0.6.0 installation from `v0.6.0` upgrades with the same commands and no duplicate skills. |
+| `ENGINEERING_TEST_CODEX=1` | Codex installs each specialist and lists exactly its skills. |
+| `ENGINEERING_TEST_SKILLS=1` | The skills installer installs each skill alone with its files, and OpenCode discovers all 28. |
+| `ENGINEERING_TEST_GITHUB=1` | Claude Code installs from GitHub, pinned to `ENGINEERING_TEST_TAG` (default `v0.6.0`) and following `main`. |
 
 ## Exercise repository configuration
 

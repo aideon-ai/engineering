@@ -1,0 +1,11 @@
+---
+name: plan-epics
+description: Plan significant delivery outcomes from a substantial specification, programme of work, or systemic defect.
+license: MIT. See LICENSE.txt for the Engineering and AI Hero notices.
+---
+
+# Plan epics
+
+1. Read the proposed specification: its baseline revision, sources, outcome and scope, intended behaviour, acceptance criteria, constraints and design changes, and open decisions. Use it and the current architecture to identify delivery increments that have a measurable outcome. For each candidate, name who can use or evaluate it and what evidence would demonstrate the result.
+2. Sequence outcomes by hard dependencies and uncertainty. Find the assumption, migration or compatibility risk with the largest effect on later work. Put the smallest verifiable increment that resolves it early. If an effort bound is agreed, use it to choose an increment and state the excluded scope. Give transition states and any required recovery an acceptance point. Use [staged changes](references/staged-changes.md) when dependencies are driven by coexistence or retirement. Skip the Epic level when a smaller item captures the outcome. An Epic is a significant delivery outcome, complete when the outcome works at its declared scope.
+3. Use the configured work tracker when publishing. Record each [Epic](assets/work-item.md#epic) or return drafts. Each outcome has a definition of done, prerequisites, independently actionable work and evidence that determines whether to proceed. Create only the levels below it that add a useful decision or boundary. A record is ready when another session can locate its authoritative inputs, identify where it can act and determine how to demonstrate success.
