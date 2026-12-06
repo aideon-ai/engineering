@@ -24,7 +24,7 @@ const destinations = links.map(([label, route]) => {
 <div class="site-header">
   <a class="site-brand" href={base}>
     <span class="site-brand-mark">
-      <img src={base + 'images/aideon-ai-logo.png'} alt="" width="1536" height="1024" />
+      <img src={base + 'images/aideon-mark.png'} alt="" width="256" height="256" />
     </span>
     <span class="site-brand-company">Aideon AI</span>
     <span class="site-brand-product">Engineering</span>
@@ -79,21 +79,15 @@ const destinations = links.map(([label, route]) => {
     white-space: nowrap;
   }
   .site-brand-mark {
-    position: relative;
+    display: block;
     flex: none;
     width: 2rem;
     height: 2rem;
-    overflow: hidden;
-    border-radius: .35rem;
-    background: #fcfcfc;
   }
-  /* Frame the symbol within the original horizontal logo, including its light ground. */
   .site-brand-mark img {
-    position: absolute;
-    width: 8.5rem;
-    height: auto;
-    max-width: none;
-    inset: -1.67rem auto auto -1.93rem;
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .site-brand-company { color: var(--sl-color-gray-2); }
   .site-brand-product {
