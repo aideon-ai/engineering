@@ -6,7 +6,7 @@ export default defineConfig({
   base: '/engineering',
   trailingSlash: 'always',
   integrations: [starlight({
-    title: 'Aideon Engineering',
+    title: 'Engineering by Aideon AI',
     customCss: [
       '@fontsource-variable/geist/wght.css',
       '@fontsource-variable/geist-mono/wght.css',

@@ -12,7 +12,7 @@ const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.json': 'application/json',
-  '.woff2': 'font/woff2',
+  '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp',
 };
 const loadJSON = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 let server;
@@ -157,13 +157,19 @@ test('site navigation is usable on desktop and by keyboard on mobile', async () 
   await page.goto(origin + base);
   const navigation = page.getByRole('navigation', { name: 'Main', exact: true });
   assert.equal(await navigation.getByRole('link', { name: 'Workflows', exact: true }).isVisible(), true);
+  const brand = page.getByRole('link', { name: /Aideon AI\s*Engineering/ });
+  assert.equal(await brand.getAttribute('href'), base);
+  assert.ok(await brand.locator('img').evaluate(async (image) => {
+    await image.decode();
+    return image.naturalWidth > 0;
+  }));
   assert.ok(await page.locator('.retry-plate img').evaluate(async (image) => {
     await image.decode();
     return image.naturalWidth > 0;
   }));
 
   await page.setViewportSize({ width: 320, height: 800 });
-  const menu = page.locator('summary').filter({ hasText: /^Site menu$/ });
+  const menu = page.locator('summary').filter({ hasText: /^Menu$/ });
   assert.equal(await navigation.count(), 0);
   await menu.focus();
   await page.keyboard.press('Enter');
@@ -181,7 +187,10 @@ test('site navigation is usable on desktop and by keyboard on mobile', async () 
   assert.equal(await navigation.getByRole('link', { name: 'Get started' }).isVisible(), true);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.sl-menu-button').isVisible(), true);
-  await page.locator('.sl-menu-button').click();
+  const docsMenu = page.locator('.sl-menu-button');
+  const [siteButtonBounds, docsButtonBounds] = await Promise.all([menu.boundingBox(), docsMenu.boundingBox()]);
+  assert.ok(siteButtonBounds.x + siteButtonBounds.width <= docsButtonBounds.x);
+  await docsMenu.click();
   assert.equal(await page.locator('#starlight__sidebar').evaluate((element) => element.matches(':popover-open')), true);
   await page.close();
 });

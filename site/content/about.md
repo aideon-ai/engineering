@@ -1,5 +1,7 @@
 # History and sources
 
+[Aideon AI](https://github.com/aideon-ai) publishes Engineering. The [Aideon AI logo](https://github.com/aideon-ai/.github/blob/d050aea90749533ccde51a58cd10a25f0e9f5925/profile/static/logo-horizontal.png) comes from the organisation’s GitHub profile.
+
 Engineering began as an adaptation of Matt Pocock's AI Hero skills for monorepo development across independent sessions. Early releases introduced domain-bounded work and recursive integration. Later releases restored upstream investigation techniques, established shared artefact structures and made the workflow independent of one review or tracking provider.
 
 Version 0.5.0 adds techniques for requirements reasoning, test quality, staged migration and architectural checks. The [release history](https://github.com/aideon-ai/engineering/blob/main/HISTORY.md) identifies the commit for each release. The [source record](https://github.com/aideon-ai/engineering/blob/main/plugins/engineering/UPSTREAM.md) identifies upstream versions, adaptations and technical sources.

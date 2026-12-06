@@ -1,5 +1,4 @@
 ---
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import Search from './Search.astro';
@@ -23,7 +22,13 @@ const destinations = links.map(([label, route]) => {
 ---
 
 <div class="site-header">
-  <SiteTitle />
+  <a class="site-brand" href={base}>
+    <span class="site-brand-mark">
+      <img src={base + 'images/aideon-ai-logo.png'} alt="" width="1536" height="1024" />
+    </span>
+    <span class="site-brand-company">Aideon AI</span>
+    <span class="site-brand-product">Engineering</span>
+  </a>
   <nav aria-label="Main" class="site-nav">
     {destinations.map(({ label, href, active }) => <a href={href} aria-current={active}>{label}</a>)}
   </nav>
@@ -33,7 +38,7 @@ const destinations = links.map(([label, route]) => {
     <div class="site-theme"><ThemeSelect /></div>
   </div>
   <details class="site-menu">
-    <summary>Site menu</summary>
+    <summary aria-label="Site menu">Menu</summary>
     <nav aria-label="Main">
       {destinations.map(({ label, href, active }) => <a href={href} aria-current={active}>{label}</a>)}
       <a href="https://github.com/aideon-ai/engineering">GitHub</a>
@@ -64,6 +69,37 @@ const destinations = links.map(([label, route]) => {
     max-width: 82rem;
     margin-inline: auto;
   }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-size: 1.125rem;
+    white-space: nowrap;
+  }
+  .site-brand-mark {
+    position: relative;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    overflow: hidden;
+    border-radius: .35rem;
+    background: #fcfcfc;
+  }
+  /* Frame the symbol within the original horizontal logo, including its light ground. */
+  .site-brand-mark img {
+    position: absolute;
+    width: 8.5rem;
+    height: auto;
+    max-width: none;
+    inset: -1.67rem auto auto -1.93rem;
+  }
+  .site-brand-company { color: var(--sl-color-gray-2); }
+  .site-brand-product {
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+    padding-inline-start: .5rem;
+  }
   .site-tools { margin-inline-start: auto; }
   .site-nav { gap: clamp(.75rem, 1.45vw, 1.4rem); white-space: nowrap; }
   .site-tools :global(site-search) { --sl-search-cancel-width: auto; }
@@ -82,10 +118,12 @@ const destinations = links.map(([label, route]) => {
   .site-menu summary {
     cursor: pointer;
     padding: .45rem .55rem;
+    list-style: none;
     border: 1px solid var(--sl-color-gray-3);
     border-radius: .3rem;
     white-space: nowrap;
   }
+  .site-menu summary::-webkit-details-marker { display: none; }
   .site-menu nav {
     position: absolute;
     inset: var(--sl-nav-height) 0 auto;
@@ -105,6 +143,16 @@ const destinations = links.map(([label, route]) => {
     .site-nav, .site-social, .site-theme { display: none; }
     .site-menu { display: block; }
     .site-header { gap: .45rem; }
-    .site-header :global(.site-title) { font-size: clamp(.98rem, 4vw, 1.4rem); }
+  }
+  @media (max-width: 32rem) {
+    .site-brand { font-size: 1rem; }
+    .site-brand-company {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .site-brand-product { border: 0; padding: 0; }
   }
 </style>
