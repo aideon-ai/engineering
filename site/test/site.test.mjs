@@ -215,6 +215,21 @@ test('the sidebar lists only the pages of the current section', async () => {
   await page.close();
 });
 
+test('page titles keep the shared type scale', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const size = async (route) => {
+    await page.goto(origin + base + route);
+    return page.locator('main h1').first().evaluate((heading) => parseFloat(getComputedStyle(heading).fontSize));
+  };
+  // The homepage hero is larger than a page title, and both use the serif face.
+  assert.ok(await size('') >= 80);
+  assert.ok(await size('workflows/fix-a-defect/') <= 52);
+  assert.match(await page.locator('main h1').first().evaluate((heading) => getComputedStyle(heading).fontFamily), /Newsreader/);
+  await page.goto(origin + base + '404.html');
+  assert.equal(await page.getByRole('heading', { name: 'On this page' }).count(), 0);
+  await page.close();
+});
+
 test('Pagefind finds skills and workflows under the Pages base path', async () => {
   const page = await browser.newPage();
   for (const [query, route] of [
@@ -234,7 +249,7 @@ test('Pagefind finds skills and workflows under the Pages base path', async () =
 test('representative pages meet automated accessibility checks', async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
-  for (const [route, width] of [['', 1280], ['', 320], ['getting-started/', 320], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390]]) {
+  for (const [route, width] of [['', 1280], ['', 320], ['getting-started/', 320], ['workflows/migrate-a-system/', 390], ['skills/design-domains/', 1280], ['templates/work/work-item/', 390], ['templates/examples/small-defect/', 1280], ['404.html', 1280]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: width < 500 ? 'dark' : 'light' });
     await page.goto(origin + base + route);

@@ -257,8 +257,8 @@ main h1,
 
 .workflow-branches strong { display: block; }
 
-/* Page titles use the homepage heading face. */
-.content-panel h1#_top {
+/* Page titles use the homepage heading face. The homepage sets its own hero size. */
+:root:not([data-has-hero]) .content-panel h1#_top {
   font: 500 clamp(2.25rem, 4vw, 3.25rem)/1.08 'Newsreader Variable', Georgia, serif;
   letter-spacing: -.01em;
 }
