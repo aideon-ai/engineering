@@ -28,7 +28,7 @@ Release 0.7.0 changes how Engineering is distributed. Its methodology should be 
 | `setup-engineering` | Reusing an existing branch and worktree when resuming. Release follows the rest of the branch stack. | None |
 | `triage` | None | Domain discovery again covers the glossary, requirements, contracts and ADRs at the relevant revision. An unclarified request stays in its current state when `grill-with-docs` is unavailable. |
 | `manage-workstream` | Full recovery from an interrupted tracker update. Where the combined result is verified. Leaving dependent work blocked while a requirement or contract conflicts. | None |
-| `implement` | Historical records and retrieval of retired records. Moving accepted proposal content to its canonical home. | None |
+| `implement` | Historical records and retrieval of retired records. Moving accepted proposal content to its canonical home. The rule that independent assurance uses a fresh session or reviewer, found missing by the [behavioural exercises](behavioural-regression-0.7.0.md#b-corrected-candidate-rerun-of-exercise-5). | Step 5 now names `code-review` and `verify` in `engineering-assurance`, with the fallback. |
 | `tdd` | None | Interface contracts: a design issue found during implementation returns to the contract owner, and affected work is revisited. The added ban on changing a contract inside the test-first loop was removed. |
 | `design-domains` | Discovering domain documentation. Requirement identity. The engineering obligations table. Retrieving a retired record. | None |
 | `specify`, `improve-codebase-architecture` | None | The transitions to `design-domains` now name the plugin, give the inputs and end with the fallback. |

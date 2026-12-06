@@ -74,6 +74,6 @@ Record model and host versions, planning and implementation token use, reported 
 
 See the [initial evaluation](initial-evaluation.md) for early outcomes and changes to the instructions.
 
-The [0.7.0 semantic regression audit](semantic-audit-0.7.0.md) compares each skill with its 0.6.0 instructions.
+The [0.7.0 semantic regression audit](semantic-audit-0.7.0.md) compares each skill with its 0.6.0 instructions. The [0.7.0 behavioural exercises](behavioural-regression-0.7.0.md) run representative skills alone in Claude Code, Codex and OpenCode, and compare two failures with 0.6.0.
 
 See the [0.5.0 quality evaluation](quality-evaluation.md) for the paired review, test-first, migration planning and operational verification exercises.
