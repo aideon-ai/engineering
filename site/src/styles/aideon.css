@@ -278,3 +278,14 @@ main h1,
 :root:not([data-has-sidebar]):not([data-has-hero]) {
   --sl-content-width: 45rem;
 }
+
+/* The current page's headings sit under it in the sidebar, in place of "On this page". */
+#starlight__sidebar a.page-heading {
+  margin-inline-start: 1rem;
+  padding-block: .2rem;
+  border-inline-start: 1px solid var(--sl-color-hairline);
+  border-radius: 0;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+}
+#starlight__sidebar a.page-heading:hover { color: var(--sl-color-white); }
