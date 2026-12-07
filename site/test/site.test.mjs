@@ -210,8 +210,24 @@ test('the sidebar lists only the pages of the current section', async () => {
   await page.goto(origin + base + 'skills/tdd/');
   assert.equal(await sidebar.getByRole('link', { name: 'Skills' }).isVisible(), true);
   assert.equal(await sidebar.getByRole('link', { name: 'Fix a defect' }).count(), 0);
-  await page.goto(origin + base + 'getting-started/');
-  assert.equal(await sidebar.count(), 0);
+  await page.close();
+});
+
+test('every docs page has one menu, with the current page\'s headings in it', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const sidebar = page.locator('#starlight__sidebar');
+  for (const route of ['workflows/', 'workflows/fix-a-defect/', 'evaluation/', 'getting-started/']) {
+    await page.goto(origin + base + route);
+    assert.equal(await sidebar.isVisible(), true, route);
+    assert.equal(await page.getByRole('heading', { name: 'On this page' }).count(), 0, route);
+  }
+  await page.goto(origin + base + 'evaluation/');
+  const heading = sidebar.getByRole('link', { name: 'Concurrent delivery' });
+  assert.equal(await heading.getAttribute('href'), '#concurrent-delivery');
+  assert.equal(await sidebar.getByRole('link', { name: 'Evaluation' }).getAttribute('aria-current'), 'page');
+  await page.goto(origin + base + 'workflows/fix-a-defect/');
+  assert.equal(await sidebar.getByRole('link', { name: 'When to use it' }).isVisible(), true);
+  assert.equal(await sidebar.getByRole('link', { name: 'When to use it' }).count(), 1);
   await page.close();
 });
 
