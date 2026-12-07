@@ -10,5 +10,5 @@ Map readiness and disposition to existing fields. The defaults are suitable when
 | `ready-for-human` | `ready-for-human` | Next action needs a human |
 | `wontfix` | `wontfix` | Work has been declined |
 
-**Category mapping** <where defect or enhancement is recorded>
+**Category mapping** <nature label for each category, from the work labels>
 **Readiness updates** <authority, convention for transitions and supporting notes>

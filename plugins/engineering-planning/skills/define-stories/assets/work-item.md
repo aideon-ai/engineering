@@ -1,15 +1,13 @@
 # Work item
 
-Use native fields or linked documents for any information the recipient can resolve. For each prerequisite identify the outcome needed, such as an accepted change, usable decision or verified contract. Keep exploratory questions in decision records.
+Use native fields or linked documents for any information the recipient can resolve. Keep exploratory questions in decision records.
+
+Record classification as labels from the repository's work labels. Each item has one level label and one nature label, with area and lane labels where they apply. Where the tracker has a native type for the level, set it as well. Record the parent as a native sub-issue or child link, and each prerequisite as a native blocking link. Where the tracker has no such relationship, write `**Parent** <qualified reference>` at the top of the body and list the prerequisite in the table.
 
 ## Common body
 
 ```markdown
 # <Independently verifiable outcome>
-
-**Level** <Epic, Feature, Story or Task>
-**Nature** <defect, enhancement, migration, refactoring, integration or verification>
-**Parent** <qualified work reference>
 
 ## Outcome
 <Desired result and where it will be accepted>
@@ -21,9 +19,9 @@ Use native fields or linked documents for any information the recipient can reso
 <Applicable requirements, originating proposal section, contracts, decisions and behaviour to preserve>
 
 ## Prerequisites
-| Work or decision | Required outcome |
+| Blocker | Required outcome |
 | --- | --- |
-| <qualified reference> | <observable prerequisite> |
+| <qualified reference> | <accepted change, usable decision or verified contract> |
 
 ## Acceptance criteria
 - [ ] <Observable criterion or an authoritative link>
@@ -35,7 +33,7 @@ Use native fields or linked documents for any information the recipient can reso
 <Canonical records affected>
 ```
 
-Level, outcome, scope and acceptance criteria are essential. Include parent, work nature, prerequisites, design sources and documentation when applicable. Add examples or implementation suggestions only where useful.
+The level label, outcome, scope and acceptance criteria are essential. Include the parent, nature label, design sources and documentation when applicable. List a prerequisite only when its required outcome is not clear from the blocker, or when the tracker has no blocking link. Omit an empty section. Add examples or implementation suggestions only where useful.
 
 ## Epic
 
@@ -51,12 +49,11 @@ State the requirements being added, amended or retired. Link the requirements or
 
 ## Task
 
-Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Record shared-resource ownership or sequencing when applicable. For staged migrations, identify the accepted prerequisite, supported overlap or retirement evidence that determines when work can start.
+Name the owned domain, technical package or verification scope. Give the requirements and prerequisite outcomes needed to start and the expected check or evidence. For a repository change, make the receiving branch explicit or determinable from recorded parent and Git conventions. For evidence-only work, identify how the examined state is selected. Add the lane label for each shared resource the Task changes, and record the lane's claim, release and sequencing once, on the parent or in the domain documentation. For staged migrations, identify the accepted prerequisite, supported overlap or retirement evidence that determines when work can start.
 
 ```markdown
 **Receiving branch** <declared target, for repository changes>
 **Examined state** <revision or rule for selecting it, for evidence-only work>
-**Shared resources** <owner or sequencing, when needed>
 ```
 
 An implementer can start when it can locate the intended outcome, owned scope, criteria, applicable requirements and prerequisites, the receiving branch for a change, and the expected evidence. Existing records that supply these inputs are sufficient.

@@ -13,7 +13,7 @@ Identify the actual repository and its default and receiving branches. Inspect G
 
 ## Recommend
 
-Present findings and propose defaults backed by the repository. Ask only about unsettled choices that affect execution. Reuse a confirmed tracker and review process. If there is no tracker, offer the local seed with an agreed shared home. Map existing readiness states to the canonical roles. Use the discovered domain layout, or recommend a single discovery point with local records where the repository has multiple domains. Derive verification from build scripts and CI.
+Present findings and propose defaults backed by the repository. Ask only about unsettled choices that affect execution. Reuse a confirmed tracker and review process. If there is no tracker, offer the local seed with an agreed shared home. Map existing readiness states to the canonical roles. Map existing labels and issue types to the work labels, and propose labels for the missing levels, natures, domains and shared resources. Use the discovered domain layout, or recommend a single discovery point with local records where the repository has multiple domains. Derive verification from build scripts and CI.
 
 Record the default receiving branch for root changes and the parent branch for child changes. Check the [Git lifecycle rules](references/git-lifecycle.md) for merge confirmation, recovery and history retention before drafting the Git workflow.
 
@@ -23,6 +23,7 @@ Select seeds for missing guidance.
 | --- | --- |
 | Work tracking | [GitHub](assets/issue-tracker-github.md), [GitLab](assets/issue-tracker-gitlab.md), [local Markdown](assets/issue-tracker-local.md), [existing alternative tracker](assets/issue-tracker-other.md) |
 | Readiness | [Triage roles](assets/triage-labels.md) |
+| Classification | [Work labels](assets/work-labels.md) and [issue templates](assets/issue-templates.md) |
 | Git and review | [Git workflow](assets/git-workflow.md), with separate guidance for GitHub, GitLab and local review |
 | Documentation and checks | [Domain discovery](assets/domain.md) and [verification](assets/verification.md) |
 
