@@ -38,7 +38,7 @@ To install from a release, use `aideon-ai/engineering@v<!-- version -->`. To use
 
 Each skill is a self-contained [Agent Skills](https://agentskills.io/) directory. Use the skills installer with your agent's name, or copy a skill directory from `plugins/<plugin>/skills/`. A skill does not need the rest of Engineering to run. When it hands work to a skill you have not installed, it returns the handoff for a separate session.
 
-We checked release <!-- version --> locally with Claude Code 2.1.336, Codex 0.173.0, OpenCode 1.19.6 and skills 1.10.1. The checks covered discovery, installation and access to supporting files. They did not run a model session in Codex or OpenCode.
+We checked release <!-- version --> locally with Claude Code 2.1.337, Codex 0.173.0, OpenCode 1.19.6 and skills 1.10.1. The checks covered discovery, installation and access to supporting files. They did not run a model session in Codex or OpenCode.
 
 ## 3. Configure your repository
 

@@ -15,5 +15,6 @@ Engineering began by adapting [AI Hero](UPSTREAM.md) to domain-oriented developm
 | --- | --- | --- |
 | 0.6.0 | Divided the skills into seven specialist plugins and a bundle that installs them. | `v0.6.0` |
 | 0.7.0 | Made the plugin directories the maintained source and each skill self-contained. Added Codex and Agent Plugins metadata, and removed the generated distribution tree. Commands are unchanged from 0.6.0. | `v0.7.0` |
+| 0.7.1 | Moved work classification out of the issue body. Level, nature, area and shared-resource lanes are labels, and parents and blockers use the tracker's native links. Setup seeds the labels and issue templates. Commands are unchanged from 0.7.0. | `v0.7.1` |
 
 The standalone marketplace imports the Engineering plugin and selected evaluation history from its original development repository. Git path filtering preserved the order, authorship and content of the relevant changes while producing new commit IDs. Evaluation records that identify private hosted fixtures remain in the original repository. The [0.5.0 remediation record](tests/engineering/quality-remediation.md) pins the unchanged plugin tree and distinguishes fixture results from production evidence.

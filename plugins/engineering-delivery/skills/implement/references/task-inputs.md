@@ -15,7 +15,7 @@ An implementer can start when it can locate:
 - for evidence-only work, the examined state or the rule for selecting it
 - the expected check or evidence, with the required seam, the source of the expected result and setup when the links do not supply them
 
-Also use, when present: the parent reference, the nature of the work (defect, enhancement, migration, refactoring, integration or verification), shared-resource ownership or sequencing, and the canonical records the documentation must update.
+Also use, when present: the parent, the nature label (defect, enhancement, migration, refactoring, integration or verification), lane labels with their claim and sequencing protocol, and the canonical records the documentation must update.
 
 A prerequisite is satisfied when its required outcome is usable. Check its disposition and supporting evidence, including when the item is closed. For staged migrations, check the accepted prerequisite, supported overlap or retirement evidence that determines when work can start.
 

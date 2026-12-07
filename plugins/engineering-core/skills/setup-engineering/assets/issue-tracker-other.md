@@ -9,6 +9,7 @@
 | --- | --- |
 | Read and search | <commands, views or tools for work, decisions and updates> |
 | Create and update | <create and edit workflow, authorised destinations and how to add findings> |
+| Classification | <fields or tags for level, nature, area and lane> |
 | Parent and prerequisites | <native fields or explicit links with required outcomes> |
 | Ownership | <claim, release, transfer and shared-identity details> |
 | Disposition | <how to accept, reject, close, reopen or mark invalidated> |

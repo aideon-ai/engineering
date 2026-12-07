@@ -52,7 +52,8 @@ ADAPTED_REFERENCES = {
 }
 SETUP_SEEDS = (
     "agent-entry-point", "issue-tracker-github", "issue-tracker-gitlab",
-    "issue-tracker-local", "issue-tracker-other", "triage-labels",
+    "issue-tracker-local", "issue-tracker-other", "triage-labels", "work-labels",
+    "issue-templates",
     "git-workflow", "domain", "verification",
 )
 FENCED_EXAMPLE = re.compile(r"^```[^\n]*\n.*?^```[ \t]*$", re.M | re.S)
@@ -251,6 +252,14 @@ class PackageTest(unittest.TestCase):
             with self.subTest(setup_seed=seed):
                 self.assertTrue((setup / "assets" / f"{seed}.md").is_file())
                 self.assertIn(f"assets/{seed}.md", (setup / "SKILL.md").read_text())
+        # Issue templates start from the same sections as the work item the planning skills write.
+        sections = lambda text: re.findall(r"^## .+$", text.split("```markdown\n", 1)[1].split("```", 1)[0], re.M)
+        work_item = (skills["plan-tasks"] / "assets/work-item.md").read_text()
+        seeded = (setup / "assets/issue-templates.md").read_text()
+        self.assertEqual(sections(seeded), sections(work_item))
+        task = seeded.split("A GitHub Task template:", 1)[1]
+        self.assertEqual(sections(task), sections(work_item))
+        self.assertNotIn("**Level**", work_item)
 
     def test_repository_documentation(self):
         self.assertEqual({p.stem for p in (ROOT / "docs/methodology").glob("*.md")}, METHODOLOGY)

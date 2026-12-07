@@ -1,6 +1,6 @@
 {
   "name": "engineering-core",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Choose a workflow, configure a repository and route incoming work.",
   "author": {
     "name": "Aideon AI"

@@ -30,7 +30,7 @@ Five **state** roles:
 
 For a change request, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means the next action needs a human. Acceptance of a change request belongs to the `integrate` skill in Engineering Assurance (`engineering-assurance`). Hand it the change request, work item, receiving branch and acceptance criteria. If that skill is unavailable, return the handoff for a separate session.
 
-Apply one disposition state. Record the category using existing issue types or labels when available. Category is independent of the delivery level (Epic, Feature, Story or Task). If state roles conflict, flag it and ask the maintainer before doing anything else.
+Apply one disposition state. Record the category as its nature label from the work labels: `bug` is `nature:defect` and `enhancement` is `nature:enhancement`, unless the mapping says otherwise. Category is independent of the delivery level (Epic, Feature, Story or Task), which has its own level label. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
 These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If the mapping is missing, resolve the relevant readiness value before writing.
 
