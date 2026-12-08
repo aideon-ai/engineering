@@ -2,7 +2,7 @@
 
 Use native fields or linked documents for any information the recipient can resolve. Keep exploratory questions in decision records.
 
-Record classification as labels from the repository's work labels. Each item has one level label and one nature label, with area and lane labels where they apply. Where the tracker has a native type for the level, set it as well. Record the parent as a native sub-issue or child link, and each prerequisite as a native blocking link. Where the tracker has no such relationship, write `**Parent** <qualified reference>` at the top of the body and list the prerequisite in the table.
+Record classification as labels from the repository's work labels. Each item has one level label and one category label, with area and lane labels where they apply. The category label is the nature label, or a repository category that takes its place in the triage category mapping. Where the tracker has a native type for the level, set it as well. Record the parent as a native sub-issue or child link, and each prerequisite as a native blocking link. Where the tracker has no such relationship, write `**Parent** <qualified reference>` at the top of the body and list the prerequisite in the table.
 
 ## Common body
 

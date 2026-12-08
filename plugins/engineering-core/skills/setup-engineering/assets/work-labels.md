@@ -5,7 +5,7 @@ Record how work is classified as labels, so the tracker can filter it. Keep the 
 | Group | Default labels | Rule |
 | --- | --- | --- |
 | Level | `level:epic`, `level:feature`, `level:story`, `level:task`, `level:decision` | One on every work item and decision record. Also set a native issue type with the same name when the project has one. |
-| Nature | `nature:defect`, `nature:enhancement`, `nature:migration`, `nature:refactoring`, `nature:integration`, `nature:verification` | One on every work item. Replaces the triage `bug` and `enhancement` categories. |
+| Nature | `nature:defect`, `nature:enhancement`, `nature:migration`, `nature:refactoring`, `nature:integration`, `nature:verification` | One category label on every work item: a nature label, or a repository category that takes its place in the triage category mapping. Replaces the triage `bug` and `enhancement` categories. |
 | Area | `area:<domain>` | One for each affected domain or technical package, named from the discovered domain layout. |
 | Lane | `lane:<resource>` | One for each shared resource the item changes, such as `lane:schema` for migration numbering. Only one open item uses a lane at a time unless its protocol says otherwise. |
 
