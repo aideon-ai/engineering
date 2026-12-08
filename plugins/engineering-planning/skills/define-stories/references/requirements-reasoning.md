@@ -6,4 +6,4 @@
 
 ## Requirement identity
 
-Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement and leave it unavailable for reuse. Use the repository's identity scheme, or agree stable identifiers for new tracked requirements. The Story records the change, so current documentation can describe the resulting requirement without a change narrative.
+Keep a requirement's identifier when amending it. Retire the identifier when removing the requirement and leave it unavailable for reuse. Use the repository's identity scheme, or agree stable identifiers for new tracked requirements. Before you use a new identifier, find the identifiers already in use or proposed in current records, open work items and proposals, and take one that is not in that list. Run the repository's identifier check where it has one. Identifiers proposed by parallel sessions can clash, so check again before publishing. The Story records the change, so current documentation can describe the resulting requirement without a change narrative.
