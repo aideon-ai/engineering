@@ -16,4 +16,6 @@
 | Decision work | <where maps, questions and resolutions go> |
 | Review and verification links | <where to attach qualified change, merge and evidence references> |
 
+Before you write tracker records, read this guidance and the work labels from the default branch on the remote. A work branch can hold an older copy.
+
 For a Markdown board such as kanban-md, record the existing board path, task fields and configured commands. Document how sessions find the same board and refresh it across worktrees. Retain its layout and identifiers. Qualify a board-local ID with its board when linking across systems.

@@ -7,6 +7,7 @@
 
 Use this layout when establishing a Markdown tracker. For an existing board or file format use the [alternative tracker seed](issue-tracker-other.md).
 
+- Before you write tracker records, read this guidance and the work labels from the default branch on the remote. A work branch can hold an older copy.
 - Keep each work item in a Markdown file with a stable ID or a path relative to the shared root. Group proposals, maps and work by initiative where helpful. For example, use `<initiative>/spec.md`, `<initiative>/map.md` and `<initiative>/items/<id>-<slug>.md`.
 - Search and read the shared records. Create the next unique ID under the assignment owner's coordination. Edit the authoritative file, keep parent and prerequisite links, record readiness, disposition and the work labels in front matter and append updates under `## History`.
 - Record claim, release and reassignment with the owner and relevant branch or session. Keep one assignment owner per workstream. Read the current record before editing.
