@@ -6,7 +6,7 @@ Essential sections can use links to durable records. Include conditional section
 # Proposed specification · <outcome>
 
 **Baseline** <repository and revision>
-**Sources** <request, evidence and agreed decision links>
+**Sources** <request, evidence and agreed decision links, with who agreed each decision>
 
 ## Outcome and scope
 <Who or what needs a change, why, and the boundary of the proposal>
@@ -22,7 +22,7 @@ Essential sections can use links to durable records. Include conditional section
 <Applicable contracts, compatibility or migration constraints, and agreed design changes. Link affected security controls and operational requirements where applicable.>
 
 ## Open decisions
-<Question, owner, affected work and what must wait>
+<Question, owner, recommendation, affected work and what must wait. Include each unconfirmed assumption.>
 ```
 
-The baseline, sources, outcome, intended behaviour and acceptance are essential. Constraints, design changes and open decisions are conditional.
+The baseline, sources, outcome, intended behaviour and acceptance are essential. Constraints, design changes and open decisions are conditional. Work that an open decision affects is blocked until the owner records an answer. An agent's recommendation is not an answer.

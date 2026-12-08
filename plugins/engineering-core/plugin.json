@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "engineering-core",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Choose a workflow, configure a repository and route incoming work.",
   "author": {
     "name": "Aideon AI"

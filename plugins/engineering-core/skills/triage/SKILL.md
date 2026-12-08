@@ -24,7 +24,7 @@ Five **state** roles:
 
 - `needs-triage`: maintainer needs to evaluate
 - `needs-info`: waiting on reporter for more information
-- `ready-for-agent`: fully specified, ready for independent implementation
+- `ready-for-agent`: fully specified, ready for independent implementation. An item that an open decision blocks is not ready for an agent, even when its own fields are complete.
 - `ready-for-human`: needs human implementation
 - `wontfix`: will not be actioned
 
