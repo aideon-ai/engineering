@@ -30,7 +30,14 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - id: playwright
+        run: echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-headless-shell
+      # The runner image already has Chrome's system libraries, so skip --with-deps and its apt-get update.
+      - run: npx playwright install --only-shell chromium
       - run: npm run build
       - run: npm test
       - uses: actions/upload-pages-artifact@v4
