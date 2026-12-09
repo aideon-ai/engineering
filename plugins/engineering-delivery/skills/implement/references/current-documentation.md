@@ -1,6 +1,6 @@
 # Current documentation
 
-The repository at a named revision holds the current requirements, architecture, contracts, code and tests. Documentation changes travel with the change and become authoritative on the receiving branch after acceptance and merge.
+The repository at a named revision contains the current requirements, architecture, contracts, code and tests. Documentation changes go in the same change and become authoritative on the receiving branch after acceptance and merge.
 
 - Find the applicable records from the issue's links and the repository's guidance or documentation map: glossary, requirements, public contracts and ADRs for the affected domain. Where a record is missing, inspect the code and tests for observed behaviour and flag uncertainty about intended behaviour.
 - Update the existing canonical home of each affected requirement, contract or glossary entry. Follow useful repository conventions and avoid parallel documents.

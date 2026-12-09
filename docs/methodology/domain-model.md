@@ -14,7 +14,7 @@ A **bounded context** is the scope in which a model and its terms have consisten
 
 Inspect existing code, tests, callers and terminology. Identify responsibility ownership, what is excluded, dependencies and where changes currently spread. Choose boundaries that localise change and expose as few coordination points as practical. Keep an application-sized outcome decomposable into smaller domains.
 
-Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out, and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
+Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
 
 Apply these tests to the current boundary and viable alternatives using the same representative operation, failure and likely change.
 
@@ -34,6 +34,6 @@ Document the owner, consumers, supported operations, semantics, guarantees, erro
 
 ## Domain documentation
 
-Make purpose, boundaries, terminology, interfaces, requirements, dependencies, significant decisions and verification discoverable starting near the relevant code. Use the [documentation model](documentation-model.md) to decide what to colocate and what to link. Document only the information that needs a durable record.
+Make purpose, boundaries, terminology, interfaces, requirements, dependencies, architectural decisions and verification discoverable starting near the relevant code. Use the [documentation model](documentation-model.md) to decide what to colocate and what to link. Document only the information that needs a durable record.
 
 Use the [domain definition and interface contract structures](../../plugins/engineering-design/skills/design-domains/assets/domain-and-interface.md) when recording boundaries or public behaviour for other sessions.

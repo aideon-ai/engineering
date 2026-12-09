@@ -2,7 +2,7 @@
 
 ## Assignment readiness
 
-An implementer can start when it can locate the intended outcome, owned scope, acceptance criteria, applicable requirements and prerequisites, the receiving branch for a repository change, and the expected evidence. For evidence-only work, it also needs the examined state or the rule for selecting it. Existing records that supply these inputs are sufficient. Use native fields where they carry the same information.
+An implementer can start when it can locate the intended outcome, owned scope, acceptance criteria, applicable requirements and prerequisites, the receiving branch for a repository change, and the expected evidence. For evidence-only work, it also needs the examined state or the rule for selecting it. Existing records that supply these inputs are sufficient. Use native fields where they contain the same information.
 
 A prerequisite is satisfied when its required outcome is usable, such as an accepted change, usable decision or verified contract. Check its disposition and supporting evidence, including when the item is closed. When the prerequisite is a deployment or compatibility observation, a merge or closed work item alone is insufficient.
 
@@ -10,7 +10,7 @@ A prerequisite is satisfied when its required outcome is usable, such as an acce
 
 Keep an ordinary implementation Task within one domain or defined technical package. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Settle shared contracts before concurrent work depends on them, and specify where the combined result will be verified. Record who can start immediately, what each blocker supplies and the safe merge order.
 
-Resolve conflicting versions of a requirement or contract. Assign missing work or evidence to an owner, record a justified exclusion, or leave dependent work blocked.
+Resolve conflicting versions of a requirement or contract. For missing work or evidence, assign an owner or record a justified exclusion. Otherwise, leave dependent work blocked.
 
 ## Tracking and ownership
 

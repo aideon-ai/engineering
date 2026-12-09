@@ -12,7 +12,7 @@
 **Owner** Refunds  
 **Consumer** Receipts
 
-For an eligible refund, return refunded and remaining amounts as integer cents. Repeating an accepted request with the same idempotency key returns the original amounts. An ineligible order returns an eligibility error and records no refund. When introducing the remaining amount, preserve the refunded amount field for existing consumers.
+For an eligible refund, return refunded and remaining amounts as integer cents. Repeating an accepted request with the same idempotency key returns the original amounts. An ineligible order returns an eligibility error and does not record a refund. When introducing the remaining amount, preserve the refunded amount field for existing consumers.
 
 **Example** An eligible order for 1,000 cents refunded by 250 cents returns 250 refunded cents and 750 remaining cents.
 

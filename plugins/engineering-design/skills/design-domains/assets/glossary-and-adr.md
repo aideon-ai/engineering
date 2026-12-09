@@ -12,7 +12,7 @@ Term and meaning are essential. Link the applicable bounded context glossary. In
 
 ## ADR
 
-Record an ADR when future work needs the rationale. Ask whether the decision will be hard to reverse, whether future readers would otherwise find its rationale surprising, and whether realistic alternatives had material trade-offs.
+Record an ADR when future work needs the rationale. Ask these questions. Will the decision be hard to reverse? Would future readers find its rationale surprising without a record? Did realistic alternatives have material trade-offs?
 
 ```markdown
 # <ADR ID> · <decision>
@@ -30,4 +30,4 @@ Record an ADR when future work needs the rationale. Ask whether the decision wil
 <Relevant decision, contract or superseded ADR link with retained revision and path>
 ```
 
-Identity, context and agreed decision with rationale are essential. Include significant consequences and related records where applicable. Keep supporting investigation in its source record.
+Identity, context and agreed decision with rationale are essential. Include material consequences and related records where applicable. Keep supporting investigation in its source record.

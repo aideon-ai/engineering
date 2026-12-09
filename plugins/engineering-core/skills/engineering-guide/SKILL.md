@@ -12,9 +12,9 @@ Start with the user's situation and identify what is already settled, what preve
 | Situation | Example route |
 | --- | --- |
 | Unclear idea that fits one conversation | `grill-with-docs` when grounded in a codebase. Use `grill-me` for an idea independent of a repository. Hand agreed decisions to `specify` if they need a durable proposal. |
-| Important decisions span sessions | `wayfinder` → `specify`. Resolve facts with `research`, uncertainties that need an experiment with `prototype`, and questions for an external stakeholder with `to-questionnaire`. |
+| Important decisions span sessions | `wayfinder` → `specify`. Use `research` for facts and `prototype` for uncertainties that need an experiment. Use `to-questionnaire` for questions to an external stakeholder. |
 | Raw request or issue backlog | `intake` gets one input to its next activity. `triage` assesses and records tracked requests' readiness and disposition. |
-| Clear, small enhancement | `define-stories` if requirements change, or `plan-tasks` if a bounded issue is needed. Go directly to `implement` when an issue is already actionable. |
+| Clear, small enhancement | `define-stories` if requirements change, or `plan-tasks` if a bounded issue is needed. Go directly to `implement` when an issue is already ready for work. |
 | Substantial new capability | `specify` → `plan-epics` or `plan-features` as warranted. Use `design-domains` where responsibilities or interfaces need settling, then `plan-tasks`. |
 | Unknown defect | `diagnosing-bugs` establishes a failing loop and cause. Use `tdd` for the regression and `implement` for tracked delivery. |
 | Architecture causing recurring friction | `improve-codebase-architecture` finds candidates. `design-domains` develops the selected boundary or interface. Track and plan only the agreed change. |
@@ -24,7 +24,7 @@ Start with the user's situation and identify what is already settled, what preve
 
 Use `setup-engineering` when repository conventions need discovering or establishing. Before the next activity, start at the repository's agent entry point or existing project conventions and open only the guidance it needs: work tracker, triage roles, Git workflow, domain documentation or verification. Existing clear conventions are sufficient. Resolve only missing information that affects the current action.
 
-## Where the skills are
+## Skills and plugins
 
 Each skill belongs to one Engineering plugin. Recommend the skill by name and plugin. The handoff gives the intended outcome and a link to the work item, proposal, decision or evidence the skill needs, with any recorded dependencies or unresolved questions. Complete the current activity within its own scope. If the skill is unavailable, return the handoff for a separate session.
 
@@ -44,4 +44,4 @@ For an API field migration, settle the old and new contract and the retirement e
 
 ## Session boundaries
 
-Continue a tightly coupled conversation while its unresolved reasoning matters and the next activity fits. Persist decisions before handing work off. Use fresh sessions for independently actionable domain Tasks, independent assurance, and management resumption. Read [phase boundaries](references/PHASE-BOUNDARIES.md) when deciding whether to continue, start fresh, hand off, delegate or compact. The user chooses the tools and models.
+Continue a tightly coupled conversation while its unresolved reasoning matters and the next activity fits. Persist decisions before handing work off. Use fresh sessions for independently actionable domain Tasks, independent assurance and management resumption. Read [phase boundaries](references/PHASE-BOUNDARIES.md) when deciding whether to continue, start fresh, hand off, delegate or compact. The user chooses the tools and models.

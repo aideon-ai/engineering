@@ -7,7 +7,7 @@ Use native fields or linked documents for any information you can resolve. Equiv
 An implementer can start when it can locate:
 
 - the intended outcome and where it will be accepted
-- the owned scope: domain, technical package or verification scope, and relevant exclusions
+- the owned scope (a domain, technical package or verification scope) and relevant exclusions
 - the acceptance criteria, or an authoritative link to them
 - the applicable requirements, originating proposal section, contracts, decisions and behaviour to preserve
 - each prerequisite and the outcome it must supply, such as an accepted change, usable decision or verified contract

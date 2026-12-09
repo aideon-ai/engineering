@@ -4,7 +4,7 @@
 
 Store the map and its decision records in the configured tracker. Use the repository’s wayfinding conventions for labels and relationships. When none exist, use descriptive titles, native sub-issues and blocking relationships where available, and explicit links otherwise.
 
-The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
+The map is an **index**. It lists the decisions made and links to the tickets that record their detail. Each decision is recorded in one place, its ticket. The map gives a one-line gist and a link, and does not restate the decision.
 
 ### The map body
 
@@ -36,7 +36,7 @@ Read this overview once per session. Discover open tickets through native child 
 
 ### Tickets
 
-Each ticket is a **child decision record** of the map with a stable tracker or document identifier. The map relationship and focused question are essential. Record prerequisite outcomes and ownership when applicable. A resolved decision needs an answer, its source or evidence, and its disposition.
+Each ticket is a **child decision record** of the map with a stable tracker or document identifier. The map relationship and focused question are essential. Record prerequisite outcomes and ownership when applicable. A resolved decision needs an answer, its source or evidence and its disposition.
 
 ```markdown
 ## Question
@@ -50,4 +50,4 @@ A session claims a ticket using the tracker convention before resolving it. Chec
 
 A question is unblocked when the required upstream answers are usable. A closed issue can represent a scope exclusion or an invalidated answer. Use native blocking links where available. The **frontier** is the set of open, unblocked, unclaimed questions.
 
-The answer isn't part of the body; it's recorded on resolution (see [Work through the map](../SKILL.md#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
+Record the answer outside the body, when the ticket is resolved (see [Work through the map](../SKILL.md#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.

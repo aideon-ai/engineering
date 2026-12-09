@@ -4,7 +4,7 @@
 
 Independent verification decides whether the examined state meets the stated requirements, acceptance criteria and definition of done. The output is evidence and a verdict for each criterion. Review of the diff and the receiving owner's acceptance are separate activities. Keep findings separate from proposed fixes, and route fixes to the author or into remediation work.
 
-Start from the work item, change request or revision, the named receiving branch, relevant parent criteria and affected contracts. Inspect code, existing evidence and applicable project checks. Run targeted checks where needed.
+Start from the work item, change request or revision, the declared receiving branch, relevant parent criteria and affected contracts. Inspect code, existing evidence and applicable project checks. Run targeted checks where needed.
 
 ## Choose scope
 
@@ -19,10 +19,10 @@ Choose checks from the outcome and risks, including negative cases and measurabl
 
 ## Evidence validity
 
-Record the examined commit, the relevant receiving revision or candidate merge revision, the criteria and contract versions where needed, the environment, the command or check link, and the observed result. State which criteria pass, fail or remain unverified. Include a reproduction for material failures. Use the repository's configured check, review or work record. If there is no native evidence surface, use a durable Markdown record linked to the examined state.
+Record the examined commit, the relevant receiving revision or candidate merge revision, the criteria and contract versions where needed, the environment, the observed result and the command or check link. State which criteria pass, fail or remain unverified. Include a reproduction for material failures. Use the repository's configured check, review or work record. If there is no native evidence surface, use a durable Markdown record linked to the examined state.
 
 When the head, base, contract, requirement or relevant environment changes, determine what the change invalidates. Record why any retained evidence still applies to the new candidate. Refresh affected checks and evidence before acceptance. If applicability cannot be established, rerun the check or leave the criterion unverified.
 
 ## Evidence-only work
 
-Evidence-only work is tracked verification that produces findings without changing the repository. Attach the evidence to the issue, or link an existing review or check, and identify the examined revision. A detached or disposable checkout can isolate test execution. Hand the evidence to the responsible owner, who accepts it against the issue criteria and records closure. If the work produces repository changes, they need a change request instead.
+Evidence-only work is tracked verification that produces findings without changing the repository. Attach the evidence to the issue or link an existing review or check. Identify the examined revision. A detached or disposable checkout can isolate test execution. Hand the evidence to the responsible owner, who accepts it against the issue criteria and records closure. If the work produces repository changes, they need a change request instead.

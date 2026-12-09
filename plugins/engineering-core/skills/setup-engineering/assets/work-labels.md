@@ -5,7 +5,7 @@ Record how work is classified as labels, so the tracker can filter it. Keep the 
 | Group | Default labels | Rule |
 | --- | --- | --- |
 | Level | `level:epic`, `level:feature`, `level:story`, `level:task`, `level:decision` | One on every work item and decision record. Also set a native issue type with the same name when the project has one. |
-| Nature | `nature:defect`, `nature:enhancement`, `nature:migration`, `nature:refactoring`, `nature:integration`, `nature:verification` | One category label on every work item: a nature label, or a repository category that takes its place in the triage category mapping. Replaces the triage `bug` and `enhancement` categories. |
+| Nature | `nature:defect`, `nature:enhancement`, `nature:migration`, `nature:refactoring`, `nature:integration`, `nature:verification` | One category label on every work item. It is a nature label, or a repository category that takes its place in the triage category mapping. Replaces the triage `bug` and `enhancement` categories. |
 | Area | `area:<domain>` | One for each affected domain or technical package, named from the discovered domain layout. |
 | Lane | `lane:<resource>` | One for each shared resource the item changes, such as `lane:schema` for migration numbering. Only one open item uses a lane at a time unless its protocol says otherwise. |
 
@@ -15,7 +15,7 @@ Give each group one colour so a list reads at a glance. In GitLab use scoped lab
 **Native types** <issue types mapped to levels, or none>
 **Nature** <label for each nature, and any existing label it replaces>
 **Areas** <label for each domain or package>
-**Lanes** <label, resource, and the record that states its claim, release and sequencing protocol>
+**Lanes** <label and resource, with the record that states its claim, release and sequencing protocol>
 **Label changes** <who may create, rename or retire labels>
 
 After the remote write is authorised, create the missing labels. With `--force`, the command also updates a label that already exists:

@@ -29,7 +29,7 @@ Keep a requirement's identifier when amending it. Retire the identifier when rem
 | Quality requirement | Quality requirements or service objectives | Measurement shows when revocation takes effect under stated conditions. |
 | Architectural constraint | Domain or system design, contract or ADR | A dependency check establishes that access decisions stay in the owning domain. |
 | Implementation standard | Scoped coding standards or repository guidance | Lint or review checks the use of documented public error types. |
-| Operational requirement | Operational requirements or the service contract | An operational check observes an actionable alert after a failed revocation. |
+| Operational requirement | Operational requirements or the service contract | An operational check observes an alert that an operator can act on after a failed revocation. |
 
 Link the governing record from delivery work. Use the existing location when it already holds the obligation.
 
@@ -39,13 +39,13 @@ Start with the issue's links and the repository's guidance or documentation map.
 
 ### Choose the document’s purpose
 
-Identify what the reader needs next. Use a tutorial for a guided first experience, a how-to for a known task, reference for authoritative facts, and explanation for reasoning or trade-offs. Split conflicting purposes where that helps discovery. Link existing canonical records when a guide or example needs their facts.
+Identify what the reader needs next. Use a tutorial for a guided first experience, a how-to for a known task, reference for authoritative facts and explanation for reasoning or trade-offs. Split conflicting purposes where that helps discovery. Link existing canonical records when a guide or example needs their facts.
 
 ## Architectural decisions and history
 
 Assess [ADR significance](#when-an-adr-helps) before recording a decision.
 
-Record a significant agreed decision in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
+Record an agreed decision that passes this assessment in a concise ADR with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
 
 ### Retrieve a retired record
 
@@ -53,4 +53,10 @@ Choose the last revision containing the file that is reachable from retained his
 
 ### When an ADR helps
 
-Ask whether the decision will be hard to reverse, whether future readers would otherwise find its rationale surprising, and whether realistic alternatives had material trade-offs. Record the decision when the answers show that future work needs the rationale. Routine changes can link the governing records from the work item.
+Ask these questions about the decision:
+
+- Will it be hard to reverse?
+- Would future readers otherwise find its rationale surprising?
+- Did realistic alternatives have material trade-offs?
+
+Record the decision when the answers show that future work needs the rationale. Routine changes can link the governing records from the work item.

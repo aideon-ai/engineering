@@ -2,7 +2,7 @@
 
 ## Design for independent work
 
-Put implementation behind explicit [domain boundaries](domain-model.md). Plan only as far as necessary to create meaningful, verifiable [work items](work-model.md). Persist decisions and handoffs so a fresh coding session can act from the repository and tracker. The user selects the models and tools.
+Put implementation behind explicit [domain boundaries](domain-model.md). Plan only as far as necessary to create useful, verifiable [work items](work-model.md). Persist decisions and handoffs so a fresh coding session can act from the repository and tracker. The user selects the models and tools.
 
 ## Work from records
 
@@ -14,7 +14,7 @@ Use the smallest set of activities that makes the work understandable, executabl
 
 ## Establish quality throughout delivery
 
-Define verifiable behaviour in requirements, assess designs against it, and plan work that can demonstrate it independently. Build evidence as work progresses. Review the implementation, verify the examined outcome and use the evidence in acceptance. Apply these considerations within the activities needed for the change.
+Define verifiable behaviour in requirements, assess designs against it and plan work that can demonstrate it independently. Build evidence as work progresses. Review the implementation, verify the examined outcome and use the evidence in acceptance. Apply these considerations within the activities needed for the change.
 
 ## Assign responsibilities
 
@@ -36,7 +36,7 @@ Start at the repository’s agent entry point or existing project conventions. O
 | --- | --- |
 | Work tracker | Locate or update work, decisions, relationships and ownership. |
 | Triage roles | Interpret or record readiness and disposition. |
-| Git workflow | Select refs and worktrees, submit or review changes, and confirm merges. |
+| Git workflow | Select refs and worktrees, submit or review changes and confirm merges. |
 | Domain documentation | Locate requirements, contracts, glossaries and decisions. |
 | Verification | Find applicable checks, prerequisites and durable evidence. |
 

@@ -2,7 +2,7 @@
 
 ## Domain documentation
 
-Make purpose, boundaries, terminology, interfaces, requirements, dependencies, significant decisions and verification discoverable starting near the relevant code. Document only the information that needs a durable record. Use the [domain definition and interface contract structures](../assets/domain-and-interface.md) when recording boundaries or public behaviour for other sessions.
+Make purpose, boundaries, terminology, interfaces, requirements, dependencies, architectural decisions and verification discoverable starting near the relevant code. Document only the information that needs a durable record. Use the [domain definition and interface contract structures](../assets/domain-and-interface.md) when recording boundaries or public behaviour for other sessions.
 
 ### Discover domain documentation
 
@@ -22,17 +22,17 @@ Keep a requirement's identifier when amending it. Retire the identifier when rem
 | --- | --- | --- |
 | Functional requirement | Behaviour or product requirements | A behavioural check demonstrates access revocation. |
 | Quality requirement | Quality requirements or service objectives | Measurement shows when revocation takes effect under stated conditions. |
-| Architectural constraint | Domain or system design, contract or ADR | A dependency check establishes that access decisions stay in the owning domain. |
+| Architectural constraint | Domain or system design, contract or ADR | A dependency check establishes that access decisions remain in the domain responsible for them. |
 | Implementation standard | Scoped coding standards or repository guidance | Lint or review checks the use of documented public error types. |
-| Operational requirement | Operational requirements or the service contract | An operational check observes an actionable alert after a failed revocation. |
+| Operational requirement | Operational requirements or the service contract | An operational check observes an alert that an operator can act on after a failed revocation. |
 
 Link the governing record from delivery work. Use the existing location when it already holds the obligation.
 
 ## Architectural decisions
 
-Before recording a decision, ask whether it will be hard to reverse, whether future readers would otherwise find its rationale surprising, and whether realistic alternatives had material trade-offs. Record the decision when the answers show that future work needs the rationale. Routine changes can link the governing records from the work item.
+Before recording a decision, ask these questions. Will it be hard to reverse? Would future readers find its rationale surprising without a record? Did realistic alternatives have material trade-offs? Record the decision when the answers show that future work needs the rationale. Routine changes can link the governing records from the work item.
 
-Record a significant agreed decision in a concise [ADR](../assets/glossary-and-adr.md#adr) with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
+Record an agreed decision that needs its rationale in a concise [ADR](../assets/glossary-and-adr.md#adr) with context, decision, rationale, important consequences and links. Leave proposals and the detailed deliberation with their source work items or change requests. Keep the ADR where its scope makes it discoverable. Keep superseded ADRs while their rationale still helps explain the current architecture. Before removing one, point the superseding decision or its merge record to an immutable revision and former path. Never reuse ADR identifiers.
 
 ### Retrieve a retired record
 
