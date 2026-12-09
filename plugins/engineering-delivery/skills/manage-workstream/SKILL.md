@@ -7,7 +7,7 @@ license: MIT. See LICENSE.txt for the Engineering and AI Hero notices.
 
 # Manage a workstream
 
-Open the work tracker and Git workflow guidance. Use the [workstream Git lifecycle](references/git-lifecycle.md) and [coordination rules](references/coordination.md). Start from a tracked parent work item or a specification linked to delivery work. Agree one assignment owner for the workstream. Assignees, claim comments and branch names communicate ownership and provide no atomic locking. If another manager is assigning this work or ownership is unclear, settle it before assigning.
+Open the work tracker and Git workflow guidance. Use the [workstream Git lifecycle](references/git-lifecycle.md) and [coordination rules](references/coordination.md). Start from a tracked parent work item or a specification linked to delivery work. Agree one assignment owner for the workstream. Assignees, claim comments and branch names communicate ownership but do not provide atomic locking. If another manager is assigning this work or ownership is unclear, settle it before assigning.
 
 ## Reconstruct the state
 
@@ -23,7 +23,7 @@ Read the parent outcome, its branch and receiving branch, issues and dependency 
 | Current findings and evidence support acceptance | Hand off to the `integrate` skill in Engineering Assurance to accept the change request, or proceed through it as receiving owner if authorised. Supply the change request, work item, receiving branch and current findings and evidence. Confirm merge and disposition before treating the dependency as satisfied. |
 | Merged with a tracker update outstanding | Hand the confirmed merge reference and intended disposition to the `integrate` skill in Engineering Assurance to recover the accepted merge and complete the pending tracker update. |
 | Parent ready for a consolidation check | Route the parent work item and current parent revision to the `integrate` skill in Engineering Assurance to integrate the parent, for combined verification and the next receiving-level handoff. |
-| Combined outcome fails | Hand the failing parent revision and check to the `integrate` skill in Engineering Assurance to record them. Follow the [parent integration failure rule](references/git-lifecycle.md#when-work-changes). Route unmerged defects to their authors. For a change to the combined state, coordinate a remediation Task based on the failing parent. Rerun affected checks after acceptance. |
+| Combined outcome fails | Hand the failing parent revision and check to the `integrate` skill in Engineering Assurance to record them. Follow the [rule for a failed parent integration](references/git-lifecycle.md#when-work-changes). Route unmerged defects to their authors. For a change to the combined state, coordinate a remediation Task based on the failing parent. Rerun affected checks after acceptance. |
 
 Use [evidence validity](references/coordination.md#evidence-validity) when a head, base, contract or criterion changes. Obtain fresh assessment where applicability cannot be established.
 

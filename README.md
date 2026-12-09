@@ -34,12 +34,12 @@ The [skills installer](https://github.com/vercel-labs/skills) copies each select
 
 ### Choose a version
 
-`main` contains the current release. Each release has a tag, such as `v0.7.4`. To stay on a release, add the marketplace with that tag:
+`main` contains the current release. Each release has a tag, such as `v0.7.5`. To stay on a release, add the marketplace with that tag:
 
 ```sh
-claude plugin marketplace add aideon-ai/engineering@v0.7.4
-codex plugin marketplace add aideon-ai/engineering --ref v0.7.4
-npx skills add aideon-ai/engineering@v0.7.4 --skill verify
+claude plugin marketplace add aideon-ai/engineering@v0.7.5
+codex plugin marketplace add aideon-ai/engineering --ref v0.7.5
+npx skills add aideon-ai/engineering@v0.7.5 --skill verify
 ```
 
 A marketplace added without a tag follows `main`. In Claude Code, refresh the marketplace, then update each installed plugin. Updating the `engineering` bundle doesn't update the specialists it installed.

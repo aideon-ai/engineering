@@ -37,7 +37,7 @@ The level label, outcome, scope and acceptance criteria are essential. Include t
 
 ## Epic
 
-Add meaningful delivery increments, required sequencing and transition or recovery criteria where they apply. The definition of done describes the Epic outcome.
+Add useful delivery increments, required sequencing and transition or recovery criteria where they apply. The definition of done describes the Epic outcome.
 
 ## Feature
 

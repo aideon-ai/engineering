@@ -4,28 +4,28 @@
 
 | Level | Purpose | Completion target |
 | --- | --- | --- |
-| Epic | A significant delivery outcome | The outcome works at its declared scope. |
+| Epic | A large delivery outcome | The outcome works at its declared scope. |
 | Feature | A cohesive capability increment | The capability works across its affected domains. |
 | Story | A coherent requirement change | The affected requirements hold. |
 | Task | A discrete change or verification activity | The scoped change or evidence meets the issue criteria. |
 
-Skip levels that add no useful decision or boundary. A parent may have both intermediate work items and direct Tasks. Start work at any actionable level. Defect, enhancement, migration and refactoring describe the nature of the work independently of its level. Technical requirements can directly describe system obligations. Use operational or administrative user stories when they explain who needs a quality attribute and why.
+Skip levels that do not add a useful decision or boundary. A parent may have both intermediate work items and direct Tasks. Start work at any level that can be acted on. Defect, enhancement, migration and refactoring describe the nature of the work independently of its level. Technical requirements can directly describe system obligations. Use operational or administrative user stories when they explain who needs a quality attribute and why.
 
 ## Decomposition
 
 1. Identify the parent outcome and where it can be verified.
 2. Inspect the [domain model](domain-model.md) and repository contracts. Use a Feature for a cohesive delivery increment, even when multiple Features share a domain or a Feature spans domains.
-3. Keep an ordinary implementation Task within one domain or defined technical package. Give it a meaningful result that can be tested within that boundary. Split changes across domains, settle shared contracts first and specify where the combined result will be verified.
+3. Keep an ordinary implementation Task within one domain or defined technical package. Give it a useful result that can be tested within that boundary. Split changes across domains, settle shared contracts first and specify where the combined result will be verified.
 4. Compare likely edits and generated writes across concurrent Tasks and active work. Check configuration, manifests and lockfiles, schemas, migration numbering and order, test infrastructure, generated artefacts, application composition and shared docs. For each overlap, assign one Task or the parent as owner, or sequence the competing changes. Record who can start immediately, what each blocker supplies and the safe merge order.
-5. Stop when an issue can be implemented or verified without the planning session. Group changes whose independent tracking adds no value.
+5. Stop when an issue can be implemented or verified without the planning session, and group changes whose independent tracking does not add value.
 
 Integration and verification can be Tasks when separate ownership, dependencies or evidence warrant tracking. The [Git lifecycle](git-lifecycle.md) distinguishes integration changes from the parent's acceptance of child changes.
 
-For substantial or parallel delivery, trace each changed requirement to the work that delivers it and to the level that verifies it. Trace each item back to the outcome, requirement or constraint that justifies it. Resolve conflicting versions of a requirement or contract. Assign missing work or evidence to an owner, record a justified exclusion, or leave dependent work blocked. Use links in the existing records.
+For substantial or parallel delivery, trace each changed requirement to the work that delivers it and to the level that verifies it. Trace each item back to the outcome, requirement or constraint that justifies it. Resolve conflicting versions of a requirement or contract. Assign missing work or evidence to an owner, record a justified exclusion or leave dependent work blocked. Use links in the existing records.
 
 ## Staged changes
 
-**Prefactor when a prerequisite makes later changes safer or independently executable.** Isolate a behaviour-preserving change with its own outcome and regression evidence. Examples include moving a rule behind an existing interface and introducing a seam for a dependency. Keep the prerequisite small enough to accept and merge before its consumers start.
+**Prefactor when a prerequisite makes later changes safer or independently executable.** Isolate a behaviour-preserving change with its own outcome and regression evidence. Examples include moving a rule behind an existing interface and introducing a seam for a dependency. Make the prerequisite small enough to accept and merge before its consumers start.
 
 **Use expand, migrate, contract for incompatible changes with supported consumers.**
 
@@ -57,4 +57,4 @@ Use the configured work tracker and readiness conventions to resolve qualified w
 | Ownership | Current owner is identifiable | Recorded claim, release or transfer |
 | Completion | Disposition is documented and discoverable | Record state and acceptance or rejection evidence in the work document |
 
-Use native metadata where it carries the same information. A prerequisite is satisfied when the required outcome is usable. Check its disposition and supporting evidence, including when the item is closed. Claims communicate ownership. Coordinate assignments through one assignment owner per workstream. For local tracking, place authoritative records where all participating sessions can use the same shared state.
+Use native metadata where it records the same information. A prerequisite is satisfied when the required outcome is usable. Check its disposition and supporting evidence, including when the item is closed. Claims communicate ownership. Coordinate assignments through one assignment owner per workstream. For local tracking, place authoritative records where all participating sessions can use the same shared state.

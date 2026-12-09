@@ -9,18 +9,18 @@ license: MIT. See LICENSE.txt for the Engineering and AI Hero notices.
 
 Move issues on the project issue tracker through a small state machine of triage roles.
 
-If this repo treats external change requests as a request surface (see the issue-tracker config), triage covers them too. Use the same roles and state transitions. Resolve work and review identifiers using their configured namespaces. Some providers can assign the same number to both.
+If this repo accepts external change requests as requests for triage (see the issue-tracker config), triage covers them too. Use the same roles and state transitions. Resolve work and review identifiers using their configured namespaces. Some providers can assign the same number to both.
 
 Read the repository tracker and triage conventions. Read the Git workflow when assessing a change request. Prepare changes for review when publication is outside the authorised scope. Use the [agent brief](references/AGENT-BRIEF.md) for handoffs.
 
 ## Roles
 
-Two **category** roles:
+There are two **category** roles.
 
 - `bug`: something is broken
 - `enhancement`: new feature or improvement
 
-Five **state** roles:
+There are five **state** roles.
 
 - `needs-triage`: maintainer needs to evaluate
 - `needs-info`: waiting on reporter for more information
@@ -28,13 +28,13 @@ Five **state** roles:
 - `ready-for-human`: needs human implementation
 - `wontfix`: will not be actioned
 
-For a change request, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means the next action needs a human. Acceptance of a change request belongs to the `integrate` skill in Engineering Assurance (`engineering-assurance`). Hand it the change request, work item, receiving branch and acceptance criteria. If that skill is unavailable, return the handoff for a separate session.
+For a change request, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff. `ready-for-human` means the next action needs a human. Acceptance of a change request belongs to the `integrate` skill in Engineering Assurance (`engineering-assurance`). Hand it the change request, work item, receiving branch and acceptance criteria. If that skill is unavailable, return the handoff for a separate session.
 
 Apply one disposition state. Record the category as its nature label from the work labels: `bug` is `nature:defect` and `enhancement` is `nature:enhancement`, unless the mapping says otherwise. Category is independent of the delivery level (Epic, Feature, Story or Task), which has its own level label. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
 These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If the mapping is missing, resolve the relevant readiness value before writing.
 
-State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
+An unlabelled issue normally goes to `needs-triage` first. From there it moves to `needs-info`, `ready-for-agent`, `ready-for-human` or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time. Flag transitions that look unusual and ask before proceeding.
 
 ## Invocation
 
@@ -49,11 +49,11 @@ The maintainer invokes this skill and describes the desired outcome. Use the req
 
 Query the issue tracker and present three buckets, oldest first:
 
-1. **Unlabeled**: never triaged.
+1. **Unlabelled**: never triaged.
 2. **`needs-triage`**: evaluation in progress.
 3. **`needs-info` with reporter activity since the last triage notes**: needs re-evaluation.
 
-When change requests are in scope, include external change requests in these buckets and tag each line `[change request]` or `[issue]`. Discovery surfaces only *external* change requests (the tracker config defines who counts as external), so a collaborator's in-flight change request is not triage work. This filter is discovery-only; an explicitly named change request is always triaged regardless of author.
+When change requests are in scope, include external change requests in these buckets and tag each line `[change request]` or `[issue]`. Discovery finds only *external* change requests (the tracker config defines who counts as external), so a collaborator's in-flight change request is not triage work. This filter is discovery-only. An explicitly named change request is always triaged regardless of author.
 
 Show counts and a one-line summary per item. Let the maintainer pick.
 
@@ -63,7 +63,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
 
-3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a change request, inspect the diff and verify the claimed behaviour against its declared base using an isolated checkout where execution is appropriate. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
+3. **Verify the claim.** Before any grilling, check that the claim is true. For a bug, reproduce it from the reporter's steps. For a change request, inspect the diff and verify the claimed behaviour against its declared base using an isolated checkout where execution is appropriate. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
 
 4. **Grill (if needed).** If the request needs fleshing out, use the `grill-with-docs` skill in Engineering Discovery (`engineering-discovery`) to clarify it one question at a time. Hand it the request, prior triage notes and the open questions. If that skill is unavailable, return the handoff for a separate session and keep the current state until the intent is agreed. Capture the agreed intent and proposed terminology in the issue or linked proposal.
 
@@ -94,7 +94,7 @@ If the maintainer says "move #42 to ready-for-agent", trust them and apply the r
 - question 2
 ```
 
-Capture everything resolved during grilling under "established so far" so the work isn't lost. Questions must be specific and actionable, not "please provide more info".
+Capture everything resolved during grilling under "established so far" so the work isn't lost. Ask specific questions that the reporter can answer. Do not ask for "more info".
 
 ## Resuming a previous session
 

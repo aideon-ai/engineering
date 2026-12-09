@@ -14,7 +14,7 @@ A **bounded context** is the scope in which a model and its terms have consisten
 
 Inspect existing code, tests, callers and terminology. Identify responsibility ownership, what is excluded, dependencies and where changes currently spread. Choose boundaries that localise change and expose as few coordination points as practical. Keep an application-sized outcome decomposable into smaller domains.
 
-Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out, and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
+Assess cognitive load from the number and diversity of user stories, breadth of responsibility, interface complexity, dependency fan-out and the amount of code and tests needed for ordinary work. Use project-configured thresholds as prompts for assessment. Establish the reason for retaining, splitting or deepening a domain using these signals.
 
 Apply these tests to the current boundary and viable alternatives using the same representative operation, failure and likely change.
 

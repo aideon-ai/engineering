@@ -2,20 +2,20 @@
 
 An agent brief is a structured comment posted on a work item or change request when it moves to `ready-for-agent`. It gives a fresh session the next action and links to the authoritative scope, requirements and evidence. Where the existing issue already does this, link to those sections.
 
-The brief states **what the agent should do**, which stretches to both surfaces: for an issue, that's building the change from nothing; for a change request, it's what's left to do *to the existing diff*: finish it, close gaps, address review points. Same principles either way; the change request example below shows the difference.
+The brief states **what the agent should do**. For an issue, that is building the change from nothing. For a change request, it is the work left to do *on the existing diff*, such as the gaps to close and the review points to address. The same principles apply to both. The change request example below shows the difference.
 
 ## Principles
 
-### Durability over precision
+### Write for a changing codebase
 
-The issue may sit in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the brief so it stays useful even as files are renamed, moved, or refactored.
+The issue can wait in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the brief so it is still useful when files are renamed, moved or refactored.
 
-- **Do** describe interfaces, types, and behavioral contracts
-- **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
+- **Do** describe interfaces, types and behavioural contracts
+- **Do** name specific types, function signatures or config structures that the agent should look for or modify
 - Use paths and lines as evidence when pinned to a revision. Describe the contract in terms that still make sense if the implementation moves.
 - **Don't** assume the current implementation structure will remain the same
 
-### Behavioral, not procedural
+### Describe behaviour
 
 Describe **what** the system should do, not **how** to implement it. The agent will explore the codebase fresh and make its own implementation decisions.
 
@@ -132,7 +132,7 @@ The requester can see job status and download the completed export.
 
 ### Good agent brief (change request)
 
-For a change request, "Current behavior" describes the state of the diff, and the brief asks the agent to finish or fix it rather than build from scratch.
+For a change request, "Current behavior" describes the state of the diff, and the brief tells the agent to finish or fix it rather than build from scratch.
 
 ```markdown
 ## Agent Brief

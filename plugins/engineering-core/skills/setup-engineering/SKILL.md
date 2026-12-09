@@ -9,11 +9,11 @@ license: MIT. See LICENSE.txt for the Engineering and AI Hero notices.
 
 ## Inspect
 
-Identify the actual repository and its default and receiving branches. Inspect Git remotes and fork relationships, the root agent entry points, existing engineering docs, tracker references, local work records, branch policy and project checks. Look for workspace manifests and domain-local requirements, contracts, glossaries and ADRs. Follow existing pointers before inferring conventions. Identify the work tracker and the change review surface separately.
+Identify the actual repository and its default and receiving branches. Inspect Git remotes and fork relationships, the agent entry points at the repository root, existing engineering docs, tracker references, local work records, branch policy and project checks. Look for workspace manifests and domain-local requirements, contracts, glossaries and ADRs. Follow existing pointers before inferring conventions. Identify the work tracker and the change review surface separately.
 
 ## Recommend
 
-Present findings and propose defaults backed by the repository. Ask only about unsettled choices that affect execution. Reuse a confirmed tracker and review process. If there is no tracker, offer the local seed with an agreed shared home. Map existing readiness states to the canonical roles. Map existing labels and issue types to the work labels, and propose labels for the missing levels, natures, domains and shared resources. Use the discovered domain layout, or recommend a single discovery point with local records where the repository has multiple domains. Derive verification from build scripts and CI.
+Present findings and propose defaults backed by the repository. Ask only about unsettled choices that affect execution. Reuse a confirmed tracker and review process. If there is no tracker, offer the local seed with an agreed shared home. Map existing readiness states to the canonical roles. Map existing labels and issue types to the work labels, and propose labels for the missing levels, natures, domains and shared resources. Use the discovered domain layout, or recommend one discovery point with local records where the repository has multiple domains. Derive verification from build scripts and CI.
 
 Record the default receiving branch for root changes and the parent branch for child changes. Check the [Git lifecycle rules](references/git-lifecycle.md) for merge confirmation, recovery and history retention before drafting the Git workflow.
 

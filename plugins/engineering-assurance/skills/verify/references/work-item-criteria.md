@@ -4,7 +4,7 @@ Read these parts of the work item, or their native tracker fields and linked doc
 
 - **Level and parent**: the Epic, Feature, Story or Task from the level label or issue type, and the parent from the native relationship or the body. Parent and contract criteria can apply.
 - **Outcome**: the desired result and where it will be accepted.
-- **Scope**: the affected domains, package or verification scope, and relevant exclusions.
+- **Scope**: the affected domains, package or verification scope, with relevant exclusions.
 - **Requirements and constraints**: applicable requirements, the originating proposal section, contracts, decisions and behaviour to preserve.
 - **Acceptance criteria**: observable criteria or an authoritative link. These define the definition of done.
 - **Verification**: the expected check or evidence, relevant revision and responsible activity, including the required seam, the source of the expected result and the setup.

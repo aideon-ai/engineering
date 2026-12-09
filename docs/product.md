@@ -4,7 +4,7 @@
 
 Make substantial software changes independently actionable and collectively verifiable. A planning session should leave a durable handoff a fresh session can implement with a smaller area of the codebase in context. The user chooses the models and execution environment.
 
-The unit of architectural reasoning is the [domain](methodology/domain-model.md). The unit of delivery tracking is the [work item](methodology/work-model.md). The unit of execution for repository changes is the branch and its [receiving branch](methodology/git-lifecycle.md). Domains persist across work items. Delivery and branch structure vary with the change.
+Architectural reasoning works on a [domain](methodology/domain-model.md). Delivery tracking works on a [work item](methodology/work-model.md). A repository change is made on a branch and merged into its [receiving branch](methodology/git-lifecycle.md). Domains persist across work items. Delivery and branch structure vary with the change.
 
 Engineering consists of seven specialist plugins of self-contained Markdown skills, with a Claude Code bundle that installs all seven. Each skill describes an activity and contains the rules and templates it uses. The [methodology documents](methodology/) define the common rules for the method as a whole. [Repository configuration](methodology/principles.md#discover-repository-configuration) connects these activities to Git, change review, work tracking and project checks. The tracker and review provider are configured independently.
 
@@ -16,13 +16,13 @@ Engineering consists of seven specialist plugins of self-contained Markdown skil
 | Proposed change needs design | Establish a [proposed specification](methodology/documentation-model.md) against a known revision. Design affected domains and contracts where needed. |
 | Work needs decomposition | Create only the levels that clarify the outcome or make implementation independently actionable. Capture dependencies and evidence requirements in the issues. |
 | Several issues can advance | Reconstruct dependencies and ownership from the configured tracker, review surface and Git. Coordinate independent implementation and assurance as work becomes ready. |
-| An issue is actionable | Implement and test in an isolated worktree. Submit a change request to the declared receiving branch. Evidence-only issues use an evidence handoff. |
+| An issue is ready for work | Implement and test in an isolated worktree. Submit a change request to the declared receiving branch. Evidence-only issues use an evidence handoff. |
 | A change request is ready | Review the implementation and verify the outcome against the applicable issues and contracts. Record findings and the revision examined. |
 | A change request has current review and verification evidence | The receiving owner uses [integrate](../plugins/engineering-assurance/skills/integrate/SKILL.md#accept-a-change-request) to accept a standalone, child or parent change request and confirm the issue disposition. |
 | Child changes are ready | Accept and merge into the parent as they become ready, then verify the combined outcome. Submit the parent change request to its own receiving branch for the next round of review and acceptance. |
 | Workstream ends or recurring friction emerges | Review delivery evidence and propose the smallest useful improvement. |
 
-A small defect can start with one Task and a regression check. A cross-domain change can start with a contract, then proceed as concurrent domain Tasks and progressively integrated parent acceptance. Current documentation travels with the affected change and becomes authoritative on the receiving branch after acceptance and merge.
+A small defect can start with one Task and a regression check. A cross-domain change can start with a contract, then proceed as concurrent domain Tasks and progressively integrated parent acceptance. Current documentation is updated in the affected change and becomes authoritative on the receiving branch after acceptance and merge.
 
 Apply [quality considerations](methodology/principles.md#establish-quality-throughout-delivery) throughout the activities needed for a change.
 

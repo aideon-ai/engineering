@@ -22,6 +22,6 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up directly or delegate the lookup when authorised. Ask the user only for facts you cannot obtain yourself. A pending investigation leaves its dependent questions unsettled. Ask the rest of the frontier while those questions wait. The _decisions_ are the user's: put each to them and wait.
+Finding _facts_ is your job. When a frontier question needs a fact from the environment (filesystem, tools, etc.), look it up directly or delegate the lookup when authorised. Ask the user only for facts you cannot obtain yourself. A pending investigation leaves its dependent questions unsettled. Ask the rest of the frontier while those questions wait. Put each _decision_ to the user and wait for the answer.
 
 The interview is done when every consequential branch in scope is resolved or explicitly deferred with an owner or next action. Recap the decisions and uncertainties for confirmation before handing them to an activity that acts on them.

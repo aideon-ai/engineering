@@ -1,6 +1,6 @@
 # Engineering release history
 
-Engineering began by adapting [AI Hero](UPSTREAM.md) to domain-oriented development in monorepos. It retains upstream techniques for questioning, investigation, design and implementation, and adds persistent work records, domain-bounded Tasks, independent assurance and recursive integration.
+Engineering began by adapting [AI Hero](UPSTREAM.md) to domain-oriented development in monorepos. It retains upstream techniques for questioning, investigation, design and implementation. It adds persistent work records, domain-bounded Tasks, independent assurance and recursive integration.
 
 | Release | What changed | Imported commit |
 | --- | --- | --- |
@@ -19,5 +19,6 @@ Engineering began by adapting [AI Hero](UPSTREAM.md) to domain-oriented developm
 | 0.7.2 | Planning blocks a Task or requirement on any open decision, and links the decision record without copying its proposed value. A planned Task records the command that found every path, symbol, field and requirement ID it uses. The category label may be a repository category in place of a nature label. Agents read tracker guidance from the default branch. Commands are unchanged from 0.7.1. | `v0.7.2` |
 | 0.7.3 | Agents no longer settle design questions alone. `specify` and `design-domains` record each unsettled choice and unconfirmed assumption as an open decision with a recommendation, and send it to grilling. Planning blocks work on it, triage does not mark blocked work `ready-for-agent`, `implement` does not start it, and `code-review` reports a change that settles one. Commands are unchanged from 0.7.2. | `v0.7.3` |
 | 0.7.4 | `define-stories` checks a new requirement identifier against those already in use or proposed, and checks what a Story says about the code before publishing. `plan-tasks` records prerequisites as native blocking links, and a separate session reviews Tasks planned in parallel. User-facing text is an open decision until its owner confirms it. Setup records the command that lists requirement identifiers. Commands are unchanged from 0.7.3. | `v0.7.4` |
+| 0.7.5 | Rewrote skill and documentation wording that the toolkit's AI-tell checks flagged, such as Oxford commas, semicolons, vague vocabulary and figurative verbs. The rules and their meaning are unchanged. Commands are unchanged from 0.7.4. | `v0.7.5` |
 
 The standalone marketplace imports the Engineering plugin and selected evaluation history from its original development repository. Git path filtering preserved the order, authorship and content of the relevant changes while producing new commit IDs. Evaluation records that identify private hosted fixtures remain in the original repository. The [0.5.0 remediation record](tests/engineering/quality-remediation.md) pins the unchanged plugin tree and distinguishes fixture results from production evidence.
