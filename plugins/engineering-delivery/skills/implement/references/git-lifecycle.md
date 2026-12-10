@@ -2,7 +2,7 @@
 
 ## Establish execution
 
-A repository-changing work item has an isolated worktree and an issue branch based on its declared receiving branch. Use the project default for root work unless another destination is agreed. For child work, use the parent branch. Use repository naming conventions, or a unique name such as `work/123-short-description`. Record the receiving branch with the work, and confirm it before creating or retargeting a change request.
+A repository-changing work item has an isolated worktree on its own branch, named in its **Branch** field. Create that branch from the branch in its **Receiving branch** field. Use both names as written. Do not work out a branch from a naming rule or another issue. The item is blocked until its receiving branch exists on the remote. The parent owner creates it. Confirm the receiving branch before creating or retargeting a change request.
 
 Read current Git refs before choosing a base. Fetch from the authoritative remote where one is configured. When resuming, reuse the work item's existing branch and worktree after checking for pending changes and other active authors. Use worktrees and branches for a short time only. Leave their removal until unpublished work, dependencies on the ref and required [historical records](current-documentation.md#historical-records) have been checked.
 

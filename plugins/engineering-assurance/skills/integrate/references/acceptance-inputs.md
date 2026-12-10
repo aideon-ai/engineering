@@ -6,7 +6,7 @@ A change request can be a hosted review or a durable record with a reachable bra
 
 - **Work**: the qualified work item and any applicable parent.
 - **Head**: the revision proposed for acceptance.
-- **Receiving branch**: the declared target branch. A local review record also supplies the examined base and a reachable ref or patch.
+- **Receiving branch**: the target branch, as recorded in the work item's **Receiving branch** field. A local review record also supplies the examined base and a reachable ref or patch.
 - **Change**: what changed and why, with any material scope limits.
 - **Developer evidence**: relevant checks and observations.
 - **Open checks and merge risks**: outstanding criteria, migration, compatibility, rollback or the impact of a failure.

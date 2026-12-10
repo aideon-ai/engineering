@@ -11,7 +11,7 @@ An implementer can start when it can locate:
 - the acceptance criteria, or an authoritative link to them
 - the applicable requirements, originating proposal section, contracts, decisions and behaviour to preserve
 - each prerequisite and the outcome it must supply, such as an accepted change, usable decision or verified contract
-- for a repository change, the receiving branch, declared or determinable from the recorded parent and Git conventions
+- for a repository change, the exact **Branch** and **Receiving branch** recorded on the work item
 - for evidence-only work, the examined state or the rule for selecting it
 - the expected check or evidence, with the required seam, the source of the expected result and setup when the links do not supply them
 

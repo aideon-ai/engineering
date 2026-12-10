@@ -35,7 +35,7 @@ The agent needs to know when it's done. Every agent brief must have concrete, te
 
 State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
 
-Use the [work item structure](../assets/work-item.md) for parent, prerequisite, domain and verification references. Include the declared receiving branch where known.
+Use the [work item structure](../assets/work-item.md) for parent, prerequisite, domain and verification references. For a repository change, include the exact **Branch** and **Receiving branch**.
 
 ## Template
 
