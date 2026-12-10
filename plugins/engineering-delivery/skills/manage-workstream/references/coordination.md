@@ -2,7 +2,7 @@
 
 ## Assignment readiness
 
-An implementer can start when it can locate the intended outcome, owned scope, acceptance criteria, applicable requirements and prerequisites, the receiving branch for a repository change, and the expected evidence. For evidence-only work, it also needs the examined state or the rule for selecting it. Existing records that supply these inputs are sufficient. Use native fields where they contain the same information.
+An implementer can start when it can locate the intended outcome, owned scope, acceptance criteria, applicable requirements and prerequisites, the **Branch** and **Receiving branch** for a repository change, and the expected evidence. For evidence-only work, it also needs the examined state or the rule for selecting it. Existing records that supply these inputs are sufficient. Use native fields where they contain the same information.
 
 A prerequisite is satisfied when its required outcome is usable, such as an accepted change, usable decision or verified contract. Check its disposition and supporting evidence, including when the item is closed. When the prerequisite is a deployment or compatibility observation, a merge or closed work item alone is insufficient.
 

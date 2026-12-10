@@ -4,6 +4,7 @@ Illustrative standalone Task in a repository that tracks work as Markdown and re
 
 **Work** `imports/014` · Task · Defect  
 **Domain** Imports  
+**Branch** `work/014-trim-lookup-keys`  
 **Receiving branch** `main`
 
 ## Outcome

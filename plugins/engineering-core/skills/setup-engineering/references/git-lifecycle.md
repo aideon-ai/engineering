@@ -4,7 +4,7 @@ Use these rules when drafting or revising the repository's Git workflow.
 
 ## Receiving branches and worktrees
 
-A repository-changing work item has an isolated worktree and an issue branch based on its declared receiving branch. Use the project default for root work unless another destination is agreed. For child work, use the parent branch. Establish a reachable parent branch before children need to branch from it. Use repository naming conventions, or a unique name such as `work/123-short-description`. Record the receiving branch with the work, and confirm it before creating or retargeting a change request.
+At every level, each work item that changes the repository has its own branch for the work that meets it. It also has an isolated worktree. The planner records the exact name in the item's **Branch** field, using repository naming conventions or a unique name such as `work/123-short-description`. The item's **Receiving branch** field holds its parent's exact **Branch**. Root work receives into the project default unless another destination is agreed. Agents use these fields as written and do not work out a branch from a naming rule or another issue. The parent owner creates a parent's branch from its receiving branch before any child starts. Until it exists, the children are blocked. Confirm the receiving branch before creating or retargeting a change request.
 
 Read current Git refs before choosing a base. Fetch from the authoritative remote where one is configured. Reuse a work item's existing branch and worktree when resuming, after checking for pending changes and other active authors. Keep worktrees and branches short-lived through progressive integration.
 

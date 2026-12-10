@@ -4,7 +4,7 @@
 
 **Authoritative repository and default branch** <repo or remote and branch>
 **Worktree and branch conventions** <paths, naming and publishing or sharing refs>
-**Receiving branches** <default for root work, how to resolve a child's parent branch, and who owns acceptance on each>
+**Receiving branches** <default for root work, and who owns acceptance on each. Each work item records its own **Branch** and its parent's **Branch** as its **Receiving branch**, and agents use those fields as written.>
 **Merge and history** <allowed strategies, retention refs and when it is safe to delete branches>
 
 ## Change review

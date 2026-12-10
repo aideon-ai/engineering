@@ -10,11 +10,14 @@ Seed one template for each level and for a defect, so people and agents start fr
 
 GitHub applies front-matter labels in the web form only. When creating an issue from the CLI or API, pass the labels explicitly, such as `gh issue create --template "Task" --label "level:task,nature:enhancement,area:<domain>"`.
 
-Start each template from the common body, and add the level's own sections after **Scope**.
+Start each template from the common body, and add the level's own sections after **Scope**. Epics, Features, Stories and Tasks each record their own **Branch** and their parent's **Branch** as their **Receiving branch**.
 
 ## Common body
 
 ```markdown
+**Branch** <exact branch name for this item's work>
+**Receiving branch** <parent's exact Branch, or the default branch for root work>
+
 ## Outcome
 <Desired result and where it will be accepted>
 
@@ -46,7 +49,7 @@ Start each template from the common body, and add the level's own sections after
 | Epic | `level:epic`, `needs-triage` | `## Increments` with sequencing and any transition or recovery criteria |
 | Feature | `level:feature`, `needs-triage` | `## Capability` naming the affected domains, shared contracts and where combined behaviour is verified |
 | Story | `level:story`, `needs-triage` | `## Requirement changes` listing each requirement added, amended or retired |
-| Task | `level:task`, `needs-triage` | `**Receiving branch** <target>` or `**Examined state** <revision or rule>` above the body |
+| Task | `level:task`, `needs-triage` | For evidence-only work, `**Examined state** <revision or rule>` in place of the branch fields |
 | Defect | `nature:defect`, `needs-triage` | `## Reproduction` and `## Expected behaviour`. Triage adds the level. |
 | Decision | `level:decision`, `needs-triage` | Replaces the common body with `## Question`, `## Options`, `## What the answer changes` and `**Owner** <who decides>` |
 
@@ -60,7 +63,8 @@ title: ""
 labels: level:task, needs-triage
 ---
 
-**Receiving branch** <target branch, or delete for evidence-only work>
+**Branch** <exact branch name for this item's work, or delete for evidence-only work>
+**Receiving branch** <parent's exact Branch, or the default branch for root work>
 
 ## Outcome
 <Desired result and where it will be accepted>

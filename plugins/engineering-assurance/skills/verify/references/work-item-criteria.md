@@ -14,7 +14,7 @@ Level-specific inputs:
 - **Epic**: the combined outcome, plus any transition or recovery criteria.
 - **Feature**: the supported capability, the affected domains and the point where combined behaviour can be verified, plus applicable shared contracts.
 - **Story**: the requirements added, amended or retired, with observable criteria for the change.
-- **Task**: for evidence-only work, the **Examined state** gives the revision or the rule for selecting it. For a repository change, the **Receiving branch** gives the target.
+- **Task**: for evidence-only work, the **Examined state** gives the revision or the rule for selecting it. For a repository change, **Branch** gives the work branch and **Receiving branch** gives the target, as written.
 - **Defect**: the observed state, reproduction steps and the expected behaviour with its source, or an unresolved decision.
 
 Record a missing input that blocks a verdict as a limitation. Leave the affected criterion unverified.

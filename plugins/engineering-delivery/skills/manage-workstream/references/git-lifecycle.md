@@ -2,7 +2,7 @@
 
 ## Execution and branch bases
 
-A repository-changing work item has an isolated worktree and an issue branch based on its declared receiving branch. Root work uses the project default unless another destination is agreed. Child work uses the parent branch. Establish a reachable parent branch before children need to branch from it. Record the receiving branch with the work. Read current Git refs before choosing a base, fetching from the authoritative remote where one is configured. Integrate progressively so that worktrees and branches are short-lived.
+At every level, each work item that changes the repository has its own branch for the work that meets it. It also has an isolated worktree. The planner records the exact name in the item's **Branch** field, using repository naming conventions or a unique name such as `work/123-short-description`. The item's **Receiving branch** field holds its parent's exact **Branch**. Root work receives into the project default unless another destination is agreed. Agents use these fields as written and do not work out a branch from a naming rule or another issue. The parent owner creates a parent's branch from its receiving branch before any child starts. Until it exists, the children are blocked. Confirm the receiving branch before creating or retargeting a change request. Read current Git refs before choosing a base, fetching from the authoritative remote where one is configured. Integrate progressively so that worktrees and branches are short-lived.
 
 ## Submit, accept and close
 
@@ -15,7 +15,7 @@ Treat a dependency as satisfied only after confirming the merge and disposition.
 
 ## Parent integration
 
-The parent owner accepts child changes progressively in dependency order. Each child targets the parent branch. After each batch of accepted changes, the combined state is reconciled and verified. The parent branch is the base for subsequent work. Once the required child work and parent criteria are satisfied, the parent change request goes to its own receiving branch for review, verification and acceptance at that level.
+The parent owner accepts each child change into the parent's **Branch** in dependency order. Accepting a child checks the child's criteria and the repository's checks on the candidate merge. Record an unmet parent criterion as incomplete until every required child is accepted. Continue with ready work. When every required child is accepted, reconcile contracts, code, tests and documentation. Then verify the combined state against the parent's criteria, and submit the parent change request from the parent's **Branch** to its **Receiving branch** for review, verification and acceptance at that level. A parent is accepted only after each required child is accepted and the parent's own criteria are verified on the combined state.
 
 Use an integration implementation Task for independently tracked repository changes such as composition, conflict remediation after a merge or shared documentation reconciliation. Branch it from the parent after the necessary prerequisites are merged, and submit it to that parent. Before acceptance, resolve routine merge conflicts on the relevant child branch. Parent acceptance by itself does not need an extra issue or branch.
 
